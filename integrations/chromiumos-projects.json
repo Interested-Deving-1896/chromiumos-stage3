@@ -25,7 +25,7 @@
     {
       "name": "Cross-compile-kernel-drivers",
       "url": "https://github.com/Interested-Deving-1896/Cross-compile-kernel-drivers",
-      "upstream": "(fork source to be revalidated)",
+      "upstream": "bhumikagoyal/Cross-compile-kernel-drivers",
       "revision": "bbe42e6d2251fab0696d18e20c647bae105d6072",
       "role": "Cross-architecture kernel driver build helper",
       "integration": "kernel-driver-build-adapter",
