@@ -1,28 +1,32 @@
 # Building the ChromiumOS Stage3
 
-### Requirements
+## Requirements
 
-- root access.  
-- `coreutils` and `git` packages.  
+- Root access
+- Git and coreutils
+- Approximately 10 GB of free disk space
+- A working network connection
 
-## Getting the source
+## Get the canonical fork
 
-Clone the main branch and enter the source directory:  
-
-```
-git clone -b main https://github.com/sebanc/chromiumos-stage3.git chromiumos-stage3
+```bash
+git clone -b main https://github.com/Interested-Deving-1896/chromiumos-stage3.git
 cd chromiumos-stage3
 ```
 
-## Building
+## Build
 
-To build the ChromiumOS Stage3, you need to have root access and 10 GB of free disk space available.  
-
-1. Launch the build:  
-```
+```bash
 sudo ./build.sh
 ```
-3. Make yourself a few coffees (the build will take several hours, it mostly depends on your cpu and hdd speed).  
 
-4. That's it. You should have a ChromiumOS Stage3 archive in your current directory.  
+The build takes several hours. On success, the builder creates an archive named
+`chromiumos_stage3_r<version>_<YYYYMMDD>.tar.gz` in the repository directory.
 
+## Incus-image-server release asset
+
+The GitHub Actions release workflow retains the original gzip archive and also
+creates a validated xz-compressed compatibility asset named
+`chromiumos-stage3-reven-r<version>-<YYYYMMDD>.tar.xz`. Incus-image-server
+consumes that second asset for its `reven` (amd64) backend. The compatibility
+step recompresses the same archive; it does not alter the stage3 filesystem.

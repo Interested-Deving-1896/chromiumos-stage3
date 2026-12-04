@@ -1,75 +1,44 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
 # chromiumos-stage3
 
-[![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/chromiumos-stage3)
+ChromiumOS stage3 builder based on the [sebanc/chromiumos-stage3](https://github.com/sebanc/chromiumos-stage3) project and maintained in this canonical fork.
 
-<!-- AI:start:what-it-does -->
-_Description pending._
-<!-- AI:end:what-it-does -->
+## Origin and downstream integration
 
-## Architecture
+This repository is the canonical Interested-Deving-1896 fork:
 
-<!-- AI:start:architecture -->
-_Architecture documentation pending._
-<!-- AI:end:architecture -->
+- Canonical source: https://github.com/Interested-Deving-1896/chromiumos-stage3
+- Upstream project: https://github.com/sebanc/chromiumos-stage3
+- Downstream consumer: https://github.com/Interested-Deving-1896/incus-image-server
 
-## Install
+The current upstream-derived builder produces the generic `reven` (amd64) stage3. The release workflow preserves its original `chromiumos_stage3_*.tar.gz` archive and additionally publishes an Incus-compatible `chromiumos-stage3-reven-*.tar.xz` asset. The latter is the artifact contract consumed by Incus-image-server's `reven` backend.
 
-<!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
+This compatibility asset is a recompression of the original stage3 tar archive; its contents are not rebuilt or modified by the packaging step. The release workflow validates the resulting xz archive before publishing it.
+
+## Build
+
+Requirements: root access, Git, curl, tar, gzip, xz, and approximately 10 GB of free disk space.
 
 ```bash
 git clone https://github.com/Interested-Deving-1896/chromiumos-stage3.git
 cd chromiumos-stage3
+sudo ./build.sh
 ```
 
-## Usage
+The build takes several hours and writes an archive named `chromiumos_stage3_r<version>_<YYYYMMDD>.tar.gz`.
 
-<!-- Add usage examples here. This section is yours — the AI will not modify it. -->
+## Releases and artifact contract
 
-## Configuration
+A push to `main` or a manual workflow dispatch runs the build and release workflow. Each successful release contains:
 
-<!-- Document configuration options here. This section is yours — the AI will not modify it. -->
+| Asset | Purpose |
+|---|---|
+| `chromiumos_stage3_r<version>_<YYYYMMDD>.tar.gz` | Original upstream-style build archive |
+| `chromiumos-stage3-reven-r<version>-<YYYYMMDD>.tar.xz` | Incus-image-server-compatible `reven` artifact |
 
-## CI
+The Incus backend resolves the latest release asset whose name contains `chromiumos-stage3-reven` and ends in `.tar.xz`. It does not require a GitHub token for public releases.
 
-<!-- AI:start:ci -->
-_CI documentation pending._
-<!-- AI:end:ci -->
-
-## Mirror chain
-
-<!-- AI:start:mirror-chain -->
-This repo is maintained in [`Interested-Deving-1896/chromiumos-stage3`](https://github.com/Interested-Deving-1896/chromiumos-stage3) and mirrored through:
-
-```
-Interested-Deving-1896/chromiumos-stage3  ──►  OpenOS-Project-OSP/chromiumos-stage3  ──►  OpenOS-Project-Ecosystem-OOC/chromiumos-stage3
-```
-
-Changes flow downstream automatically via the hourly mirror chain in
-[`fork-sync-all`](https://github.com/Interested-Deving-1896/fork-sync-all).
-Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-Deving-1896`.
-<!-- AI:end:mirror-chain -->
-
-## Contributors
-
-<!-- AI:start:contributors -->
-_Contributors pending._
-<!-- AI:end:contributors -->
-
-## Origins
-
-<!-- AI:start:origins -->
-_Original project — no upstream fork._
-<!-- AI:end:origins -->
-
-## Resources
-
-<!-- AI:start:resources -->
-_No additional resource files found._
-<!-- AI:end:resources -->
+The fork currently provides the `reven` amd64 build only. Incus-image-server's arm64 and hardware-specific boards remain built and published by its own integrated multi-board component; this release workflow does not replace or remove those extensions.
 
 ## License
 
-<!-- AI:start:license -->
-[GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 [Interested-Deving-1896](https://github.com/Interested-Deving-1896)
-<!-- AI:end:license -->
+See [LICENSE](LICENSE).
