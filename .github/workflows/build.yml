@@ -56,27 +56,49 @@ jobs:
         run: |
           echo "Free space:"
           df -h
+      - name: Install release packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes xz-utils
       - name: Download built artifacts
         uses: actions/download-artifact@v4
         with:
           name: chromiumos-stage3-build
-      - name: Generate release details
+      - name: Generate Incus-compatible release asset
         run: |
-          RELEASE_FILE=$(ls chromiumos_stage3_r*.tar.gz)
-          RELEASE_VERSION=$(echo "$RELEASE_FILE" | cut -d'.' -f1 | cut -d'_' -f3)
-          RELEASE_DATE=$(echo "$RELEASE_FILE" | cut -d'.' -f1 | cut -d'_' -f4)
-          echo "Found ChromiumOS Stage3 release: ${RELEASE_FILE} with version ${RELEASE_VERSION} and date ${RELEASE_DATE}"
-          echo "RELEASE_FILE=${RELEASE_FILE}" >> $GITHUB_ENV
-          echo "RELEASE_TAG=${RELEASE_VERSION}-${RELEASE_DATE}" >> $GITHUB_ENV
-          echo "RELEASE_NAME=ChromiumOS Stage3 ${RELEASE_VERSION} ${RELEASE_DATE}" >> $GITHUB_ENV
-          echo "RELEASE_SHA256=$(sha256sum chromiumos_stage3_${RELEASE_VERSION}_${RELEASE_DATE}.tar.gz | cut -d' ' -f1)" >> $GITHUB_ENV
-      - name: Create a release and upload artifacts as assets
+          set -Eeuo pipefail
+          RELEASE_FILE="$(find . -maxdepth 1 -type f -name 'chromiumos_stage3_r*.tar.gz' -print -quit)"
+          if [[ -z "${RELEASE_FILE}" ]]; then
+            echo "ERROR: expected chromiumos_stage3_r*.tar.gz build output was not found" >&2
+            exit 1
+          fi
+
+          RELEASE_BASENAME="$(basename "${RELEASE_FILE}" .tar.gz)"
+          RELEASE_VERSION="$(printf '%s' "${RELEASE_BASENAME}" | cut -d'_' -f3)"
+          RELEASE_DATE="$(printf '%s' "${RELEASE_BASENAME}" | cut -d'_' -f4)"
+          if [[ -z "${RELEASE_VERSION}" || -z "${RELEASE_DATE}" ]]; then
+            echo "ERROR: could not determine release version/date from ${RELEASE_FILE}" >&2
+            exit 1
+          fi
+
+          INCUS_RELEASE_FILE="chromiumos-stage3-reven-${RELEASE_VERSION}-${RELEASE_DATE}.tar.xz"
+          echo "Converting ${RELEASE_FILE} to ${INCUS_RELEASE_FILE}"
+          gzip -dc -- "${RELEASE_FILE}" | xz --threads=0 --check=crc64 --compress --stdout > "${INCUS_RELEASE_FILE}"
+          xz --test "${INCUS_RELEASE_FILE}"
+          echo "RELEASE_FILE=${RELEASE_FILE}" >> "${GITHUB_ENV}"
+          echo "RELEASE_VERSION=${RELEASE_VERSION}" >> "${GITHUB_ENV}"
+          echo "RELEASE_DATE=${RELEASE_DATE}" >> "${GITHUB_ENV}"
+          echo "INCUS_RELEASE_FILE=${INCUS_RELEASE_FILE}" >> "${GITHUB_ENV}"
+          echo "RELEASE_TAG=${RELEASE_VERSION}-${RELEASE_DATE}" >> "${GITHUB_ENV}"
+          echo "RELEASE_NAME=ChromiumOS Stage3 ${RELEASE_VERSION} ${RELEASE_DATE}" >> "${GITHUB_ENV}"
+          echo "RELEASE_SHA256=$(sha256sum "${INCUS_RELEASE_FILE}" | cut -d' ' -f1)" >> "${GITHUB_ENV}"
+      - name: Create a release and upload source and Incus-compatible assets
         uses: ncipollo/release-action@v1
         with:
-          artifacts: "${{ env.RELEASE_FILE }}"
+          artifacts: "${{ env.RELEASE_FILE }},${{ env.INCUS_RELEASE_FILE }}"
           token: ${{ secrets.GITHUB_TOKEN }}
           prerelease: false
           tag: "${{ env.RELEASE_TAG }}"
           name: "${{ env.RELEASE_NAME }}"
           commit: "${{ github.ref_name }}"
-          body: "${{ github.event.head_commit.message }}\n\nrelease_sha256sum=${{ env.RELEASE_SHA256 }}\n"
+          body: "Original build archive: ${{ env.RELEASE_FILE }}\nIncus-compatible reven asset: ${{ env.INCUS_RELEASE_FILE }}\nincus_asset_sha256=${{ env.RELEASE_SHA256 }}\n"
