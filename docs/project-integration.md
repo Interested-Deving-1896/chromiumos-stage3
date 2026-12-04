@@ -14,6 +14,7 @@ This plan records the 19 requested repositories in [`integrations/chromiumos-pro
 | Guest integration | `cros-guest-tools` | Optional packages for supported Fedora guests |
 | Recovery and metadata | `crosdl`, `chromeos-update-directory`, `cros-updates`, `crosreleasenotifier` | Download frontend, validated metadata, informational catalog and host notifications |
 | Experimental boot | `CrOS-Flex-NestedGPT` | Separate experimental profile; never the default ChromeOS boot path |
+| Recovery-image modification | `RecoMod` | Quarantined, metadata-only recovery tooling; excluded from builds and images pending key and security review |
 | Enrollment automation | `CrOSser`, `CrOSser-Flex`, `Cr3nroll` | External, manual-only utilities pending security and credential review |
 | Privilege modification | `sudoCrosh` | Security research only; excluded from production images |
 | Legacy distribution | `cros-distribution-system` | Isolated legacy review; not a ChromiumOS update service |
@@ -34,9 +35,10 @@ This plan records the 19 requested repositories in [`integrations/chromiumos-pro
 - **Firmware/EC:** build artifacts only. No flashing, write-protect changes, EC commands that mutate device state, or production signing-key access in CI.
 - **Enrollment and privilege tools:** `CrOSser` documents hardcoded credentials being typed through USB HID; `Cr3nroll` is an enrollment utility; `sudoCrosh` changes privilege boundaries. None may be auto-run or included in production images.
 - **Nested GPT:** its custom kernel/initramfs path remains a separate experiment. It must not bypass or replace ChromeOS verified boot, recovery, rollback or partition layout.
+- **RecoMod:** the pinned fork is stale (last commit 2023) and its tree contains numerous apparent private vboot, firmware and EC key files. Its scripts can disable rootfs verification, modify recovery images and GPT partitions, alter GBB/VPD/crossystem settings, write internal storage, and change ptrace policy. Treat embedded private-key material as exposed: never use or redistribute it; the key owner must determine provenance and rotate/revoke as appropriate. Do not clone into build jobs, execute, package, or flash anything from this project. Metadata-only quarantine remains until a complete offline audit, key cleanup, and explicit recovery workflow approval.
 - **Updates:** download/catalog/notification tools are not update trust roots. Validate signatures and provenance independently; do not connect legacy distribution infrastructure to device update channels.
 - **Platform2:** consume through a reviewed ChromiumOS manifest pin. A daily mirror is not automatically canonical upstream or a substitute for ChromiumOS source governance.
 
 ## Current status
 
-All 19 projects are inventoried with immutable fork-head revisions and proposed integration classes. The first implementation increment is intentionally limited to cataloguing and validation. No source repository has been copied into the Stage3 image, no project code is executed by `build.sh`, and no device, firmware, partition, signing key or update service is modified by this plan.
+All 20 projects are inventoried with immutable fork-head revisions and proposed integration classes. The first implementation increment is intentionally limited to cataloguing and validation. No source repository has been copied into the Stage3 image, no project code is executed by `build.sh`, and no device, firmware, partition, signing key or update service is modified by this plan.
