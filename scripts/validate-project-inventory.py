@@ -12,7 +12,7 @@ EXPECTED = {
     "crosreleasenotifier", "cros-guest-tools", "CrOS-Flex-NestedGPT",
     "crosh", "cros-firmware-builder", "crosec-rs", "crosdl", "sudoCrosh",
     "cros-bazel", "Cr3nroll", "cros-updates", "chromeos-update-directory",
-    "scripts", "cros-distribution-system", "chromiumos-platform2-daily-mirror",
+    "scripts", "cros-distribution-system", "chromiumos-platform2-daily-mirror", "RecoMod",
 }
 
 def fail(message: str) -> None:
