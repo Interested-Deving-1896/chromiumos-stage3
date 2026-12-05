@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "default_provider": "liqxanmod",
+  "provider_repository": "https://github.com/Interested-Deving-1896/liqxanmod",
+  "provider_revision": "b8beae53ad4cc916fc765574eb42b2cb70c6b317",
+  "provider_mode": "hybrid",
+  "target": {
+    "distribution": "chromiumos",
+    "release": "R144",
+    "board": "reven",
+    "kernel_source_authority": "google-chromiumos-kernel"
+  },
+  "integration_status": "declared-default-pending-chromiumos-adapter",
+  "build_policy": {
+    "build_only": true,
+    "host_install": false,
+    "target_architecture_must_be_explicit": true,
+    "upstream_inputs_must_be_locked": true
+  },
+  "boot_policy": {
+    "vboot_required": true,
+    "signed_kernel_slots_required": true,
+    "ab_pairing_required": true,
+    "rollback_required": true,
+    "recovery_required": true,
+    "production_activation": false
+  }
+}

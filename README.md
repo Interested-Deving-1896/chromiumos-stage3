@@ -24,7 +24,9 @@ cd chromiumos-stage3
 
 ## Usage
 
-<!-- Add usage examples here. This section is yours — the AI will not modify it. -->
+See [BUILDING.md](BUILDING.md) for the current build status and safety gate; the legacy build is disabled. See [docs/project-integration.md](docs/project-integration.md) for the adjacent ChromiumOS project architecture and safety boundaries. The pinned adjacent-project inventory is maintained in [integrations/chromiumos-projects.json](integrations/chromiumos-projects.json). Source endpoints and recovery artifact intake policy are defined in [integrations/source-acquisition.json](integrations/source-acquisition.json) and [docs/source-and-recovery-acquisition.md](docs/source-and-recovery-acquisition.md). The source fetcher is [scripts/acquire-current-sources.py](scripts/acquire-current-sources.py), and the quarantined recovery importer is [scripts/import-recovery-artifact.py](scripts/import-recovery-artifact.py).
+
+The Penguins-Eggs ChromiumOS capability assimilation is documented in [docs/penguins-eggs-chromiumos-assimilation.md](docs/penguins-eggs-chromiumos-assimilation.md), with a machine-readable [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json) and read-only [environment probe](scripts/chromiumos-capabilities.sh). The original Penguins-Eggs runtime image-writing/signing and browser-install routines are not enabled.
 
 ## Configuration
 

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Pinned inventory of adjacent ChromiumOS projects and their proposed integration boundaries. Cataloguing a repository does not vendor, execute, package, deploy, or endorse it.",
+  "integration_policy": {
+    "source_of_truth": "Each repository remains independently maintained; ChromiumOS-stage3 consumes only reviewed, pinned interfaces or build inputs.",
+    "pinning": "Every source entry records an immutable commit SHA. Updates require an explicit reviewed manifest change.",
+    "build_safety": "No repository is cloned or executed by the stage3 build until a dedicated adapter and CI contract exist.",
+    "device_safety": "No enrollment automation, privilege escalation, firmware flashing, partition writes, bootloader changes, or update-server deployment is run automatically.",
+    "verified_boot": "Any kernel, initramfs, firmware, or boot-path integration remains blocked until ChromeOS-compatible signing, vboot, A/B slot pairing, rollback, and recovery validation pass.",
+    "licensing": "Preserve each upstream license, notices, attribution, and source-offer obligations; perform per-component compatibility review before redistribution."
+  },
+  "projects": [
+    {
+      "name": "chromeos-update-directory",
+      "url": "https://github.com/Interested-Deving-1896/chromeos-update-directory",
+      "upstream": "jay0lee/chromeos-update-directory",
+      "revision": "aa66d5e8dc284eb3cfff50c936bdc9b35f920efe",
+      "role": "ChromeOS update/device metadata directory generator",
+      "integration": "update-metadata-source",
+      "status": "candidate",
+      "risk": "medium",
+      "notes": "Use as a data source after schema, freshness, provenance and board/model identity validation; do not trust metadata as an image signature."
+    },
+    {
+      "name": "chromiumos-platform2-daily-mirror",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-platform2-daily-mirror",
+      "upstream": "ArthurSonzogni/chromiumos-platform2 (mirror lineage; canonical upstream must be revalidated)",
+      "revision": "130ed154f23ff3e08526ffd6989b005757bc0468",
+      "role": "ChromiumOS platform2 source mirror",
+      "integration": "platform2-source-mirror",
+      "status": "candidate",
+      "risk": "high",
+      "notes": "Consume only through the ChromiumOS manifest/overlay and reviewed source pins; verify mirror freshness and canonical upstream before selecting components. Do not vendor the entire tree into the Stage3 archive."
+    },
+    {
+      "name": "Cr3nroll",
+      "url": "https://github.com/Interested-Deving-1896/Cr3nroll",
+      "upstream": "CrOSmium/Cr3nroll",
+      "revision": "950a97e5be906e9faf3d6bd02663ee00601b854c",
+      "role": "ChromeOS enrollment utility",
+      "integration": "manual-external-tool-only",
+      "status": "excluded-from-automatic-build",
+      "risk": "critical",
+      "notes": "Enrollment and shim-related behavior is security-sensitive. Do not package or execute automatically; require explicit scope, provenance and security review."
+    },
+    {
+      "name": "cro3",
+      "url": "https://github.com/Interested-Deving-1896/cro3",
+      "upstream": "google/cro3",
+      "revision": "40fd16a2060d5e114086ceaf23d561ebd007d036",
+      "role": "ChromiumOS developer workflow abstraction and CLI",
+      "integration": "developer-tool-adapter",
+      "status": "candidate",
+      "risk": "low",
+      "notes": "Evaluate as the primary developer workflow frontend; keep its own checkout/build semantics and validate compatibility with this repository's R144/reven workflow."
+    },
+    {
+      "name": "cros-bazel",
+      "url": "https://github.com/Interested-Deving-1896/cros-bazel",
+      "upstream": "nya3jp/cros-bazel",
+      "revision": "a28c7788b7a80795bb45db37cc1b0b09589dbae4",
+      "role": "Bazel-based ChromiumOS build implementation",
+      "integration": "build-system-adapter",
+      "status": "candidate",
+      "risk": "medium",
+      "notes": "Evaluate as an alternative/adjacent build backend; do not replace the current Portage/ChromiumOS build flow until parity and reproducibility are demonstrated."
+    },
+    {
+      "name": "cros-distribution-system",
+      "url": "https://github.com/Interested-Deving-1896/cros-distribution-system",
+      "upstream": "Alex313031/cros-distribution-system (source ancestry: Wayne-Incorporated/os-distribution-system)",
+      "revision": "7d804552c42d280556d9797795c3692bcb24cc01",
+      "role": "Legacy OS image distribution server/client",
+      "integration": "legacy-isolated-review",
+      "status": "not-for-chromiumos-core",
+      "risk": "high",
+      "notes": "Repository README describes a legacy Wayne OS distribution stack, not a ChromiumOS-native update service. Isolate from ChromeOS update infrastructure pending full code, data handling, license and security audit."
+    },
+    {
+      "name": "cros-firmware-builder",
+      "url": "https://github.com/Interested-Deving-1896/cros-firmware-builder",
+      "upstream": "WeirdTreeThing/cros-firmware-builder",
+      "revision": "95465ea2924911929f1f63eefb740b785dd58911",
+      "role": "ChromeOS firmware build tooling",
+      "integration": "isolated-firmware-build-tool",
+      "status": "candidate",
+      "risk": "critical",
+      "notes": "Build artifacts only in isolated CI; no firmware flashing, write-protection changes, signing-key access, or device mutation."
+    },
+    {
+      "name": "CrOS-Flex-NestedGPT",
+      "url": "https://github.com/Interested-Deving-1896/CrOS-Flex-NestedGPT",
+      "upstream": "supechicken/CrOS-Flex-NestedGPT",
+      "revision": "480e8c90b659055ad3e3b44b348e3048950664a1",
+      "role": "Experimental nested-GPT Flex kernel and initramfs boot path",
+      "integration": "isolated-experimental-boot-profile",
+      "status": "excluded-from-default-boot",
+      "risk": "critical",
+      "notes": "Separate experimental boot profile only; do not replace ChromeOS verified boot, partition layout, recovery, or production boot chain."
+    },
+    {
+      "name": "cros-guest-tools",
+      "url": "https://github.com/Interested-Deving-1896/cros-guest-tools",
+      "upstream": "mbkulik/cros-guest-tools",
+      "revision": "d719d59b42aac8128e628fb24a73bbd89efbfff0",
+      "role": "Fedora guest/container integration packages",
+      "integration": "guest-package-adapter",
+      "status": "candidate",
+      "risk": "medium",
+      "notes": "Package only for explicitly selected Fedora guest environments; validate source, package metadata, dependencies, and guest/host compatibility."
+    },
+    {
+      "name": "cros-updates",
+      "url": "https://github.com/Interested-Deving-1896/cros-updates",
+      "upstream": "skylartaylor/cros-updates",
+      "revision": "3abac4484c0f4ee00f8e8c4ce3c88141cadb7b99",
+      "role": "ChromeOS release/recovery/device information website",
+      "integration": "external-update-catalog",
+      "status": "candidate",
+      "risk": "medium",
+      "notes": "Treat as informational web/catalog service, not a device updater or trusted signing authority; validate scraped data and external feeds."
+    },
+    {
+      "name": "crosdl",
+      "url": "https://github.com/Interested-Deving-1896/crosdl",
+      "upstream": "Scaratech/crosdl",
+      "revision": "27f4233e24ab7e2d7d1da4f2b2d6fae5cc0ff83a",
+      "role": "ChromeOS recovery and RMA image downloader",
+      "integration": "artifact-download-adapter",
+      "status": "candidate",
+      "risk": "medium",
+      "notes": "Use as optional acquisition frontend only; verify provenance, checksums/signatures, board/model/version compatibility, and licensing before image use."
+    },
+    {
+      "name": "crosec-rs",
+      "url": "https://github.com/Interested-Deving-1896/crosec-rs",
+      "upstream": "FyraLabs/crosec-rs",
+      "revision": "e904785fa9388c9d591370bd4d9a8121bae85ec9",
+      "role": "Rust library and tools for ChromeOS Embedded Controller",
+      "integration": "optional-host-library",
+      "status": "candidate",
+      "risk": "high",
+      "notes": "Upstream README lists incomplete command coverage; require command allowlist, hardware-in-loop tests, and read-only default before device-facing integration."
+    },
+    {
+      "name": "crosh",
+      "url": "https://github.com/Interested-Deving-1896/crosh",
+      "upstream": "Ungoogled-ChromiumOS/crosh",
+      "revision": "396439d5e321beed64cb9ce11c5c38698176e603",
+      "role": "ChromiumOS shell and Rust command frontend",
+      "integration": "platform2-source-component",
+      "status": "candidate",
+      "risk": "high",
+      "notes": "Follow ChromiumOS crosh security guidance: privileged operations via reviewed debugd/D-Bus APIs; no new legacy shell commands or unreviewed modules."
+    },
+    {
+      "name": "crosreleasenotifier",
+      "url": "https://github.com/Interested-Deving-1896/crosreleasenotifier",
+      "upstream": "r58Playz/crosreleasenotifier",
+      "revision": "62fd85df6a592b47f9f39e718ff4e761ede0a3be",
+      "role": "ChromeOS release notification CLI and systemd timer",
+      "integration": "optional-host-tool",
+      "status": "candidate",
+      "risk": "low",
+      "notes": "Optional host-side notification utility; no effect on device update policy."
+    },
+    {
+      "name": "Cross-compile-kernel-drivers",
+      "url": "https://github.com/Interested-Deving-1896/Cross-compile-kernel-drivers",
+      "upstream": "bhumikagoyal/Cross-compile-kernel-drivers",
+      "revision": "bbe42e6d2251fab0696d18e20c647bae105d6072",
+      "role": "Cross-architecture kernel driver build helper",
+      "integration": "kernel-driver-build-adapter",
+      "status": "candidate",
+      "risk": "high",
+      "notes": "Require explicit target kernel commit, toolchain, Kconfig, headers, vermagic, signing, module ABI and architecture checks; never load produced modules automatically."
+    },
+    {
+      "name": "CrOSser",
+      "url": "https://github.com/Interested-Deving-1896/CrOSser",
+      "upstream": "marcexec/CrOSser",
+      "revision": "67170161fa048ab8db31aa4372d5534941b113ad",
+      "role": "USB keyboard-emulation enrollment automation",
+      "integration": "manual-external-tool-only",
+      "status": "excluded-from-automatic-build",
+      "risk": "critical",
+      "notes": "README documents hardcoded credentials typed as keystrokes. Do not bundle or execute in builds; requires credential removal, threat review, and explicit operator opt-in."
+    },
+    {
+      "name": "CrOSser-Flex",
+      "url": "https://github.com/Interested-Deving-1896/CrOSser-Flex",
+      "upstream": "marcexec/CrOSser-Flex",
+      "revision": "af8f6d19760e60759ede795c3d7fc7954862ded6",
+      "role": "ChromeOS Flex installation keyboard automation",
+      "integration": "manual-external-tool-only",
+      "status": "excluded-from-automatic-build",
+      "risk": "high",
+      "notes": "Hardware/firmware-dependent installation automation; keep separate from image build and require operator confirmation."
+    },
+    {
+      "name": "RecoMod",
+      "url": "https://github.com/Interested-Deving-1896/RecoMod",
+      "upstream": "MercuryWorkshop/RecoMod",
+      "revision": "84586f828903eaa27d30ef24fde5d7a30460012f",
+      "role": "ChromeOS recovery-image modification and emergency maintenance toolkit",
+      "integration": "quarantined-manual-recovery-tool",
+      "status": "excluded-from-build-and-image",
+      "risk": "critical",
+      "notes": "Fork is pinned to a stale 2023 commit. Source tree contains multiple apparent private vboot/firmware/EC signing-key files and scripts that disable rootfs verification, modify recovery images and partition tables, change GBB/VPD/crossystem settings, write internal storage, alter ptrace policy and invoke firmware utilities. Do not copy, execute, package, redistribute, or use embedded keys. Keep metadata-only until key provenance/exposure is resolved, secrets are removed or rotated by their owner, and a complete offline security and compatibility review approves a strictly isolated workflow."
+    },
+    {
+      "name": "scripts",
+      "url": "https://github.com/Interested-Deving-1896/scripts",
+      "upstream": "MrChromebox/scripts",
+      "revision": "ae9d49016ba448b5ec127da71001698dd29d8d75",
+      "role": "ChromeOS device setup, firmware and update scripts",
+      "integration": "opt-in-maintenance-tooling",
+      "status": "candidate",
+      "risk": "critical",
+      "notes": "Review each script individually; firmware, write-protection, partition, boot and update operations must remain manual, explicit and device-specific."
+    },
+    {
+      "name": "sudoCrosh",
+      "url": "https://github.com/Interested-Deving-1896/sudoCrosh",
+      "upstream": "shadowed1/sudoCrosh",
+      "revision": "59712ca6aa09986641922b2ddf1b0dba46b69c84",
+      "role": "Developer-mode crosh privilege escalation modification",
+      "integration": "security-research-only",
+      "status": "excluded-from-image",
+      "risk": "critical",
+      "notes": "Uses LD_PRELOAD/minijail modifications and enables sudo. Never ship, enable, or run in production images; separate security review required."
+    }
+  ]
+}
