@@ -21,7 +21,7 @@ require(caps["browser_flavours"].get("automatic_download") is False,"browser dow
 require(caps["browser_flavours"].get("automatic_build") is False,"browser build enabled")
 require(all(p.is_file() for p in (contract,doc,probe)),"assimilation file missing")
 text=doc.read_text(encoding="utf-8").lower()
-for phrase in ("development vboot keys","a/b","not imported or run"):
+for phrase in ("development vboot keys","a/b","image-writing/signing code is not imported or run"):
     require(phrase in text,"missing safety statement "+phrase)
 script=probe.read_text(encoding="utf-8")
 for forbidden in ("emerge --","crew install","dd if=","mount ","umount ","futility vbutil_kernel"):
