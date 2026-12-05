@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -49,13 +51,16 @@ def main() -> int:
         if shutil.which(tool) is None:
             raise SystemExit(f"required tool not found in PATH: {tool}")
 
-    workspace = args.workspace.expanduser().resolve()
-    workspace.mkdir(parents=True, exist_ok=True)
-    if workspace.is_symlink():
+    requested_workspace = args.workspace.expanduser()
+    if requested_workspace.is_symlink():
         raise SystemExit("workspace must not be a symlink")
+    requested_workspace.mkdir(parents=True, exist_ok=True)
+    workspace = requested_workspace.resolve()
     cros_dir = workspace / "chromiumos"
     chromium_dir = workspace / "chromium"
     for path in (cros_dir, chromium_dir):
+        if path.is_symlink():
+            raise SystemExit(f"refusing symlink source directory: {path}")
         if path.exists() and any(path.iterdir()):
             raise SystemExit(f"refusing to overwrite non-empty source directory: {path}")
         path.mkdir(parents=True, exist_ok=True)
@@ -65,6 +70,7 @@ def main() -> int:
     run(["repo", "sync", "-c", f"-j{args.jobs}"], cwd=cros_dir)
     pinned_manifest = cros_dir / "manifest-pinned.xml"
     run(["repo", "manifest", "-r", "-o", str(pinned_manifest)], cwd=cros_dir)
+    manifest_commit = run(["git", "rev-parse", "HEAD"], cwd=cros_dir / ".repo" / "manifests", capture=True)
 
     # depot_tools fetch resolves Chromium's DEPS graph; no hooks are executed.
     run(["fetch", "--nohooks", "chromium"], cwd=chromium_dir)
@@ -81,7 +87,8 @@ def main() -> int:
             "manifest_url": CHROMIUMOS_MANIFEST,
             "requested_ref": args.chromiumos_ref,
             "pinned_manifest_path": str(pinned_manifest),
-            "resolved_manifest_sha256": __import__("hashlib").sha256(pinned_manifest.read_bytes()).hexdigest(),
+            "manifest_commit": manifest_commit,
+            "resolved_manifest_sha256": hashlib.sha256(pinned_manifest.read_bytes()).hexdigest(),
         },
         "chromium": {
             "source_url": CHROMIUM_FETCH_URL,
@@ -96,12 +103,6 @@ def main() -> int:
     )
     print(json.dumps(snapshot, indent=2, sort_keys=True))
     return 0
-
-
-def os_geteuid() -> int:
-    # Kept behind a helper so the script fails closed on platforms without geteuid.
-    import os
-    return os.geteuid() if hasattr(os, "geteuid") else -1
 
 
 if __name__ == "__main__":
