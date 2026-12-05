@@ -5,8 +5,12 @@ on:
     paths:
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
+      - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
+      - "docs/penguins-eggs-chromiumos-assimilation.md"
       - "scripts/validate-project-inventory.py"
+      - "scripts/validate-penguins-eggs-assimilation.py"
+      - "scripts/chromiumos-capabilities.sh"
       - "scripts/import-recovery-artifact.py"
       - "scripts/acquire-current-sources.py"
       - "build.sh"
@@ -19,10 +23,14 @@ on:
     branches: [main]
     paths:
       - "integrations/chromiumos-projects.json"
-      - "scripts/acquire-current-sources.py"
       - "integrations/source-acquisition.json"
+      - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
+      - "docs/penguins-eggs-chromiumos-assimilation.md"
       - "scripts/validate-project-inventory.py"
+      - "scripts/validate-penguins-eggs-assimilation.py"
+      - "scripts/chromiumos-capabilities.sh"
+      - "scripts/acquire-current-sources.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -41,3 +49,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Validate pinned project inventory
         run: python3 scripts/validate-project-inventory.py
+      - name: Validate Penguins-Eggs ChromiumOS assimilation
+        run: python3 scripts/validate-penguins-eggs-assimilation.py
+      - name: Check read-only capability probe syntax
+        run: bash -n scripts/chromiumos-capabilities.sh
