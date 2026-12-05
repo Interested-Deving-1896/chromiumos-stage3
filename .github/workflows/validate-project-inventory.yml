@@ -12,6 +12,7 @@ on:
     paths:
       - "integrations/chromiumos-projects.json"
       - "scripts/validate-project-inventory.py"
+      - "docs/project-integration.md"
       - ".github/workflows/validate-project-inventory.yml"
 
 permissions:
