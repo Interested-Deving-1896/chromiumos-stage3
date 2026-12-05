@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate the pinned ChromiumOS adjacent-project inventory and build gate."""
+import ast
 import json
 import re
 import subprocess
@@ -100,6 +101,13 @@ syntax = subprocess.run(
 )
 if syntax.returncode:
     fail(f"legacy build script has invalid shell syntax: {syntax.stderr.strip()}")
+
+# Parse the recovery importer without executing it or creating bytecode.
+IMPORTER = ROOT / "scripts" / "import-recovery-artifact.py"
+try:
+    ast.parse(IMPORTER.read_text(encoding="utf-8"), filename=str(IMPORTER))
+except (OSError, SyntaxError) as exc:
+    fail(f"recovery importer has invalid Python syntax: {exc}")
 
 # Validate the source/recovery acquisition policy without performing network access.
 ACQUISITION_MANIFEST = ROOT / "integrations" / "source-acquisition.json"
