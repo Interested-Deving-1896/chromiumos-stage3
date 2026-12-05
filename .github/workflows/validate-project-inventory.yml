@@ -7,6 +7,7 @@ on:
       - "scripts/validate-project-inventory.py"
       - "build.sh"
       - "BUILDING.md"
+      - "README.md"
       - "docs/project-integration.md"
       - ".github/workflows/validate-project-inventory.yml"
       - ".github/workflows/build.yml"
