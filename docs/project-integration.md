@@ -39,7 +39,6 @@ This plan records the 20 requested repositories in [`integrations/chromiumos-pro
 - **Updates:** download/catalog/notification tools are not update trust roots. Validate signatures and provenance independently; do not connect legacy distribution infrastructure to device update channels.
 - **Platform2:** consume through a reviewed ChromiumOS manifest pin. A daily mirror is not automatically canonical upstream or a substitute for ChromiumOS source governance.
 
-
 ## Stage3 build and release security gate
 
 A read-only review of the current `build.sh` and `.github/workflows/build.yml` found issues that block expanding or treating the automated build/release path as production-safe:
@@ -52,7 +51,17 @@ A read-only review of the current `build.sh` and `.github/workflows/build.yml` f
 - Review disabled Portage sandbox-related protections, direct overlay/ebuild edits, hard-coded DNS, broad package mutations and cleanup/umount behavior. Prefer documented, patch-pinned changes and fail-closed cleanup.
 - The kernel provider manifest is declarative only. It must not affect build selection until a ChromeOS R144/reven adapter validates source authority, config, ABI, modules, signing, vboot, A/B pairing, rollback and recovery.
 
-**Required before automated build/release expansion:** eliminate fixed credentials and broad passwordless sudo; remove root execution of repository scripts; pin and verify actions and all source/toolchain inputs; separate build and release workflows; require protected release approval and provenance; add non-mutating CI checks for shell syntax, privilege hazards, workflow permissions, mutable action references and input pinning; and demonstrate a reproducible R144/reven build in an isolated ephemeral environment.
+### Containment applied in this PR
+
+The legacy workflow has now been changed to:
+- run only through manual `workflow_dispatch` (no push-to-`main` build trigger);
+- require the repository Actions variable `STAGE3_LEGACY_BUILD_ACK=true` before the build job can run;
+- use read-only repository permissions and immutable commit pins for the remaining checkout/artifact actions; and
+- omit the automatic GitHub Release job entirely.
+
+**Keep `STAGE3_LEGACY_BUILD_ACK` unset.** The opt-in exists only as an explicit containment switch; setting it still executes the unsafe legacy `sudo ./build.sh` path and is not an endorsement or production approval. The build script itself has not yet been remediated. This is a temporary fail-closed operational gate, not a completed secure build system.
+
+**Required before re-enabling builds:** eliminate fixed credentials and broad passwordless sudo; remove root execution of repository scripts; pin and verify actions and all source/toolchain inputs; separate build and release workflows; require protected release approval and provenance; add non-mutating CI checks for shell syntax, privilege hazards, workflow permissions, mutable action references and input pinning; and demonstrate a reproducible R144/reven build in an isolated ephemeral environment.
 
 This is a blocking audit record, not permission to flash devices, alter firmware/partitions/verified-boot policy, access production signing keys, change enrollment state, or deploy update services. No build was executed during this review.
 
