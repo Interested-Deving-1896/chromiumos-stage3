@@ -103,11 +103,12 @@ if syntax.returncode:
     fail(f"legacy build script has invalid shell syntax: {syntax.stderr.strip()}")
 
 # Parse the recovery importer without executing it or creating bytecode.
-IMPORTER = ROOT / "scripts" / "import-recovery-artifact.py"
-try:
-    ast.parse(IMPORTER.read_text(encoding="utf-8"), filename=str(IMPORTER))
-except (OSError, SyntaxError) as exc:
-    fail(f"recovery importer has invalid Python syntax: {exc}")
+for tool_path in ("scripts/import-recovery-artifact.py", "scripts/acquire-current-sources.py"):
+    candidate = ROOT / tool_path
+    try:
+        ast.parse(candidate.read_text(encoding="utf-8"), filename=str(candidate))
+    except (OSError, SyntaxError) as exc:
+        fail(f"{tool_path} has invalid Python syntax: {exc}")
 
 # Validate the source/recovery acquisition policy without performing network access.
 ACQUISITION_MANIFEST = ROOT / "integrations" / "source-acquisition.json"
