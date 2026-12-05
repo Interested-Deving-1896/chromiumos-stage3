@@ -1,45 +1,20 @@
-name: Legacy ChromiumOS Stage3 build (disabled by default)
+name: Legacy ChromiumOS Stage3 build (hard-disabled)
 
-# Temporary containment: this legacy build invokes repository-controlled code with
-# sudo and consumes moving external inputs. Do not enable the repository variable
-# until the build is replaced with an unprivileged, pinned, provenance-verified flow.
+# The legacy build is unsafe and must not be run by CI. This workflow is retained
+# as a visible, manually discoverable placeholder until a replacement exists.
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: legacy-stage3-build-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build-chromiumos-stage3:
-    name: Legacy Stage3 build (explicit opt-in only)
-    if: ${{ vars.STAGE3_LEGACY_BUILD_ACK == 'true' }}
+  legacy-build-blocked:
+    name: Legacy build intentionally blocked
+    if: ${{ false }}
     runs-on: ubuntu-24.04
     steps:
-      - name: Explain opt-in gate
+      - name: Explain the block
         run: |
-          echo "Legacy build is disabled unless STAGE3_LEGACY_BUILD_ACK=true."
-          echo "Enabling it accepts execution of the existing privileged legacy build."
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y git-core curl lvm2 thin-provisioning-tools python3-pkg-resources python3-virtualenv python3-oauth2client xz-utils
-      - name: Display disk space
-        run: df -h
-      - name: Free some disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
-          sudo apt-get clean
-      - name: Checkout ChromiumOS Stage3 source code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Build ChromiumOS Stage3
-        run: sudo ./build.sh
-      - name: Upload artifacts
-        uses: actions/upload-artifact@65c4c4a1ddee5b72f698fdd19549f0f0fb45cf08 # v4.6.2
-        with:
-          name: chromiumos-stage3-build
-          path: chromiumos_stage3_*.tar.gz
-          if-no-files-found: error
+          echo "The legacy build is hard-disabled."
+          echo "Use the future isolated, reproducible build pipeline instead."
