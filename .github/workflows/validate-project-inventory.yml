@@ -8,6 +8,7 @@ on:
       - "docs/source-and-recovery-acquisition.md"
       - "scripts/validate-project-inventory.py"
       - "scripts/import-recovery-artifact.py"
+      - "scripts/acquire-current-sources.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
