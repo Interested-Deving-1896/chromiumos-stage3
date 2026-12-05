@@ -2,12 +2,15 @@
 """Validate the pinned ChromiumOS adjacent-project inventory and build gate."""
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "integrations" / "chromiumos-projects.json"
 BUILD_WORKFLOW = ROOT / ".github" / "workflows" / "build.yml"
+BUILD_SCRIPT = ROOT / "build.sh"
+BUILDING_DOC = ROOT / "BUILDING.md"
 EXPECTED = {
     "cro3", "Cross-compile-kernel-drivers", "CrOSser", "CrOSser-Flex",
     "crosreleasenotifier", "cros-guest-tools", "CrOS-Flex-NestedGPT",
@@ -76,4 +79,26 @@ for action in re.findall(r"(?m)^\s+uses:\s+([^\s]+)", workflow):
     if not re.fullmatch(r".+@[0-9a-f]{40}", action):
         fail(f"workflow action must be pinned to an immutable commit SHA: {action}")
 
-print(f"Validated {len(projects)} pinned ChromiumOS project entries and the hard-disabled legacy build gate.")
+try:
+    building_doc = BUILDING_DOC.read_text(encoding="utf-8")
+except OSError as exc:
+    fail(f"cannot read build status documentation {BUILDING_DOC}: {exc}")
+if "**The legacy build is disabled and must not be run.**" not in building_doc:
+    fail("BUILDING.md must prominently state that the legacy build is disabled")
+if "There is currently no approved build or release procedure." not in building_doc:
+    fail("BUILDING.md must not describe the legacy script as an approved build procedure")
+
+# bash -n parses shell syntax without executing any command in build.sh.
+syntax = subprocess.run(
+    ["bash", "-n", str(BUILD_SCRIPT)],
+    check=False,
+    capture_output=True,
+    text=True,
+)
+if syntax.returncode:
+    fail(f"legacy build script has invalid shell syntax: {syntax.stderr.strip()}")
+
+print(
+    f"Validated {len(projects)} pinned ChromiumOS project entries, the hard-disabled "
+    "legacy build gate, build documentation, and non-executing shell syntax."
+)
