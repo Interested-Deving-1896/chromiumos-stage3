@@ -101,6 +101,53 @@ syntax = subprocess.run(
 if syntax.returncode:
     fail(f"legacy build script has invalid shell syntax: {syntax.stderr.strip()}")
 
+# Validate the source/recovery acquisition policy without performing network access.
+ACQUISITION_MANIFEST = ROOT / "integrations" / "source-acquisition.json"
+try:
+    acquisition = json.loads(ACQUISITION_MANIFEST.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError) as exc:
+    fail(f"cannot read valid source acquisition JSON from {ACQUISITION_MANIFEST}: {exc}")
+
+if acquisition.get("schema_version") != 1:
+    fail("source acquisition schema_version must be 1")
+policy = acquisition.get("policy", {})
+if policy.get("discovery_mode") != "continuous" or policy.get("promotion_mode") != "explicit":
+    fail("source acquisition must continuously discover but require explicit promotion")
+if policy.get("mutable_build_inputs") is not False:
+    fail("source acquisition must not mutate pinned build inputs")
+if policy.get("unverified_artifact_state") != "quarantined":
+    fail("unverified recovery artifacts must remain quarantined")
+if policy.get("sha256_required") is not True or policy.get("automatic_flash_or_firmware_write") is not False:
+    fail("source acquisition must require SHA-256 and prohibit automatic flashing/firmware writes")
+
+sources = acquisition.get("sources")
+if not isinstance(sources, list) or {item.get("id") for item in sources if isinstance(item, dict)} != {
+    "chromiumos-public-manifest", "chromium-browser-source"
+}:
+    fail("source acquisition must define ChromiumOS manifest and Chromium browser sources")
+expected_urls = {
+    "chromiumos-public-manifest": "https://chromium.googlesource.com/chromiumos/manifest",
+    "chromium-browser-source": "https://chromium.googlesource.com/chromium/src",
+}
+for source in sources:
+    if not isinstance(source, dict) or source.get("canonical_url") != expected_urls.get(source.get("id")):
+        fail("source acquisition contains an unexpected or non-canonical source endpoint")
+    if source.get("ref_policy") != "discover-current-record-immutable-commit":
+        fail(f"{source.get('id')}: moving refs must resolve to immutable commits")
+
+artifacts = acquisition.get("artifact_classes")
+if not isinstance(artifacts, list) or {item.get("id") for item in artifacts if isinstance(item, dict)} != {
+    "google-chromiumos-recovery", "oem-chromeos-recovery"
+}:
+    fail("source acquisition must define Google and OEM recovery artifact classes")
+for artifact in artifacts:
+    if not isinstance(artifact, dict):
+        fail("recovery artifact entries must be objects")
+    if artifact.get("initial_state") != "quarantined" or artifact.get("provenance_required") is not True:
+        fail(f"{artifact.get('id')}: recovery artifacts must require provenance and begin quarantined")
+    if artifact.get("sha256_required") is not True or artifact.get("license_review") != "required":
+        fail(f"{artifact.get('id')}: recovery artifacts must require SHA-256 and license review")
+
 print(
     f"Validated {len(projects)} pinned ChromiumOS project entries, the hard-disabled "
     "legacy build gate, build documentation, and non-executing shell syntax."
