@@ -4,7 +4,7 @@ set -euo pipefail
 read_release_value() {
   local key="$1" file="$2"
   if [[ -r "$file" ]]; then
-    sed -n "s/^\${key}=//p" "$file" | head -n 1 | tr -d '"'
+    awk -F= -v wanted="$key" '$1 == wanted { sub(/^[^=]*=/, ""); gsub(/"/, ""); print; exit }' "$file"
   fi
 }
 variant="unknown"; board="unknown"; release_name=""; release_version=""
