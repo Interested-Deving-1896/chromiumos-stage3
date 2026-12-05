@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the pinned ChromiumOS adjacent-project inventory."""
+"""Validate the pinned ChromiumOS adjacent-project inventory and build gate."""
 import json
 import re
 import sys
@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "integrations" / "chromiumos-projects.json"
+BUILD_WORKFLOW = ROOT / ".github" / "workflows" / "build.yml"
 EXPECTED = {
     "cro3", "Cross-compile-kernel-drivers", "CrOSser", "CrOSser-Flex",
     "crosreleasenotifier", "cros-guest-tools", "CrOS-Flex-NestedGPT",
@@ -15,9 +16,11 @@ EXPECTED = {
     "scripts", "cros-distribution-system", "chromiumos-platform2-daily-mirror", "RecoMod",
 }
 
+
 def fail(message: str) -> None:
     print(f"ERROR: {message}", file=sys.stderr)
     raise SystemExit(1)
+
 
 try:
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -50,4 +53,25 @@ for project in projects:
         if not isinstance(project.get(field), str) or not project[field].strip():
             fail(f"{name}: missing non-empty {field}")
 
-print(f"Validated {len(projects)} pinned ChromiumOS project entries.")
+try:
+    workflow = BUILD_WORKFLOW.read_text(encoding="utf-8")
+except OSError as exc:
+    fail(f"cannot read build workflow {BUILD_WORKFLOW}: {exc}")
+
+if not re.search(r"(?m)^on:\s*$", workflow):
+    fail("legacy build workflow must declare an explicit event block")
+if not re.search(r"(?m)^  workflow_dispatch:\s*$", workflow):
+    fail("legacy build workflow must be manual-dispatch only")
+if re.search(r"(?m)^  (push|pull_request|schedule):", workflow):
+    fail("legacy build workflow must not have automatic push/PR/schedule triggers")
+if "vars.STAGE3_LEGACY_BUILD_ACK == 'true'" not in workflow:
+    fail("legacy build job must require STAGE3_LEGACY_BUILD_ACK=true")
+if re.search(r"(?m)^  release:", workflow):
+    fail("legacy build workflow must not publish releases")
+if not re.search(r"(?m)^permissions:\n  contents: read\s*$", workflow):
+    fail("legacy build workflow must retain contents: read permissions only")
+for action in re.findall(r"(?m)^\s+uses:\s+([^\s]+)", workflow):
+    if not re.fullmatch(r".+@[0-9a-f]{40}", action):
+        fail(f"workflow action must be pinned to an immutable commit SHA: {action}")
+
+print(f"Validated {len(projects)} pinned ChromiumOS project entries and the legacy build containment gate.")
