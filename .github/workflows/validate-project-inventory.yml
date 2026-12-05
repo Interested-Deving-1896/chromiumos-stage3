@@ -7,6 +7,7 @@ on:
       - "integrations/source-acquisition.json"
       - "docs/source-and-recovery-acquisition.md"
       - "scripts/validate-project-inventory.py"
+      - "scripts/import-recovery-artifact.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
