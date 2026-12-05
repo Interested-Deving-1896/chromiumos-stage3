@@ -61,11 +61,13 @@ except OSError as exc:
 if not re.search(r"(?m)^on:\s*$", workflow):
     fail("legacy build workflow must declare an explicit event block")
 if not re.search(r"(?m)^  workflow_dispatch:\s*$", workflow):
-    fail("legacy build workflow must be manual-dispatch only")
+    fail("legacy build workflow must remain manually discoverable")
 if re.search(r"(?m)^  (push|pull_request|schedule):", workflow):
-    fail("legacy build workflow must not have automatic push/PR/schedule triggers")
-if "vars.STAGE3_LEGACY_BUILD_ACK == 'true'" not in workflow:
-    fail("legacy build job must require STAGE3_LEGACY_BUILD_ACK=true")
+    fail("legacy build workflow must not have automatic triggers")
+if not re.search(r"(?m)^    if: \$\{\{\s*false\s*\}\}\s*$", workflow):
+    fail("legacy build job must remain hard-disabled")
+if "sudo ./build.sh" in workflow:
+    fail("legacy build workflow must not invoke the privileged legacy script")
 if re.search(r"(?m)^  release:", workflow):
     fail("legacy build workflow must not publish releases")
 if not re.search(r"(?m)^permissions:\n  contents: read\s*$", workflow):
@@ -74,4 +76,4 @@ for action in re.findall(r"(?m)^\s+uses:\s+([^\s]+)", workflow):
     if not re.fullmatch(r".+@[0-9a-f]{40}", action):
         fail(f"workflow action must be pinned to an immutable commit SHA: {action}")
 
-print(f"Validated {len(projects)} pinned ChromiumOS project entries and the legacy build containment gate.")
+print(f"Validated {len(projects)} pinned ChromiumOS project entries and the hard-disabled legacy build gate.")
