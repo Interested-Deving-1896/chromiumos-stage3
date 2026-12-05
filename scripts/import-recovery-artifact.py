@@ -24,6 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--version", required=True)
     parser.add_argument("--source-url", default="operator-supplied")
     parser.add_argument("--license-status", choices=("pending", "permitted", "restricted"), default="pending")
+    parser.add_argument("--max-bytes", type=int, default=16 * 1024 * 1024 * 1024, help="maximum accepted file size (default: 16 GiB)")
     return parser.parse_args()
 
 
@@ -50,6 +51,8 @@ def main() -> int:
         info = os.fstat(fd)
         if not stat.S_ISREG(info.st_mode):
             raise SystemExit("input must be a regular file")
+        if info.st_size > args.max_bytes or args.max_bytes <= 0:
+            raise SystemExit("input exceeds the configured positive --max-bytes limit")
         with os.fdopen(fd, "rb", closefd=True) as incoming:
             with tempfile.NamedTemporaryFile(mode="wb", dir=store, prefix=".import-", delete=False) as outgoing:
                 temp_name = outgoing.name
@@ -57,8 +60,10 @@ def main() -> int:
                     block = incoming.read(1024 * 1024)
                     if not block:
                         break
-                    digest.update(block)
                     size += len(block)
+                    if size > args.max_bytes:
+                        raise SystemExit("input grew beyond the configured --max-bytes limit")
+                    digest.update(block)
                     outgoing.write(block)
                 outgoing.flush()
                 os.fsync(outgoing.fileno())
