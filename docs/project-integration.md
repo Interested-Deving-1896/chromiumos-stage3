@@ -1,6 +1,6 @@
 # ChromiumOS adjacent-project integration plan
 
-This plan records the 19 requested repositories in [`integrations/chromiumos-projects.json`](../integrations/chromiumos-projects.json). It is an integration inventory, not a vendoring instruction. Each project keeps its own upstream, license, release cadence and maintenance boundary.
+This plan records the 20 requested repositories in [`integrations/chromiumos-projects.json`](../integrations/chromiumos-projects.json). It is an integration inventory, not a vendoring instruction. Each project keeps its own upstream, license, release cadence and maintenance boundary.
 
 ## Integration layers
 
@@ -38,6 +38,23 @@ This plan records the 19 requested repositories in [`integrations/chromiumos-pro
 - **RecoMod:** the pinned fork is stale (last commit 2023) and its tree contains numerous apparent private vboot, firmware and EC key files. Its scripts can disable rootfs verification, modify recovery images and GPT partitions, alter GBB/VPD/crossystem settings, write internal storage, and change ptrace policy. Treat embedded private-key material as exposed: never use or redistribute it; the key owner must determine provenance and rotate/revoke as appropriate. Do not clone into build jobs, execute, package, or flash anything from this project. Metadata-only quarantine remains until a complete offline audit, key cleanup, and explicit recovery workflow approval.
 - **Updates:** download/catalog/notification tools are not update trust roots. Validate signatures and provenance independently; do not connect legacy distribution infrastructure to device update channels.
 - **Platform2:** consume through a reviewed ChromiumOS manifest pin. A daily mirror is not automatically canonical upstream or a substitute for ChromiumOS source governance.
+
+
+## Stage3 build and release security gate
+
+A read-only review of the current `build.sh` and `.github/workflows/build.yml` found issues that block expanding or treating the automated build/release path as production-safe:
+
+- `build.sh` creates a temporary account with a fixed password and grants it passwordless sudo. Remove fixed credentials and replace broad privilege escalation with a dedicated, unprivileged build identity and narrowly scoped setup.
+- The workflow runs `sudo ./build.sh`, giving repository-controlled shell code root privileges on the runner. Separate privileged runner provisioning from project build logic; do not execute repository-controlled build scripts as root.
+- The workflow references mutable third-party action tags, including a moving `@main` reference. Pin every external action to a reviewed immutable commit SHA or replace it with runner-native/first-party functionality.
+- The workflow builds on pushes to `main` and has a release job that publishes a non-prerelease release. Separate build validation from release publication; require explicit protected approval, immutable source identity, successful required checks, artifact provenance and verified checksums before publishing.
+- The build script resolves a ChromiumOS release branch dynamically, downloads a moving Arch bootstrap image, and clones external repositories without a complete immutable lock and verification contract. Pin exact revisions and verify trusted checksums/signatures.
+- Review disabled Portage sandbox-related protections, direct overlay/ebuild edits, hard-coded DNS, broad package mutations and cleanup/umount behavior. Prefer documented, patch-pinned changes and fail-closed cleanup.
+- The kernel provider manifest is declarative only. It must not affect build selection until a ChromeOS R144/reven adapter validates source authority, config, ABI, modules, signing, vboot, A/B pairing, rollback and recovery.
+
+**Required before automated build/release expansion:** eliminate fixed credentials and broad passwordless sudo; remove root execution of repository scripts; pin and verify actions and all source/toolchain inputs; separate build and release workflows; require protected release approval and provenance; add non-mutating CI checks for shell syntax, privilege hazards, workflow permissions, mutable action references and input pinning; and demonstrate a reproducible R144/reven build in an isolated ephemeral environment.
+
+This is a blocking audit record, not permission to flash devices, alter firmware/partitions/verified-boot policy, access production signing keys, change enrollment state, or deploy update services. No build was executed during this review.
 
 ## Current status
 
