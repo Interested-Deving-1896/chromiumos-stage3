@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "discovery_mode": "continuous",
+    "promotion_mode": "explicit",
+    "mutable_build_inputs": false,
+    "unverified_artifact_state": "quarantined",
+    "sha256_required": true,
+    "signature_verification_required_when_available": true,
+    "automatic_flash_or_firmware_write": false
+  },
+  "sources": [
+    {
+      "id": "chromiumos-public-manifest",
+      "kind": "repo-manifest",
+      "canonical_url": "https://chromium.googlesource.com/chromiumos/manifest",
+      "git_host": "https://chromium.googlesource.com/",
+      "ref_policy": "discover-current-record-immutable-commit",
+      "sync_tool": "repo",
+      "status": "configured",
+      "notes": "Canonical public ChromiumOS multi-repository manifest. Resolve the manifest commit and all project revisions before fetching; never treat a moving branch name as a reproducible build input."
+    },
+    {
+      "id": "chromium-browser-source",
+      "kind": "git-source",
+      "canonical_url": "https://chromium.googlesource.com/chromium/src",
+      "git_host": "https://chromium.googlesource.com/",
+      "ref_policy": "discover-current-record-immutable-commit",
+      "sync_tool": "gclient-depot-tools",
+      "status": "configured",
+      "notes": "Chromium browser source. Preserve DEPS/depot_tools dependency resolution and record all resolved dependency revisions separately from ChromiumOS manifest state."
+    }
+  ],
+  "artifact_classes": [
+    {
+      "id": "google-chromiumos-recovery",
+      "kind": "recovery-image-or-binary",
+      "publisher_class": "google",
+      "acquisition": "official-public-distribution-or-operator-supplied",
+      "provenance_required": true,
+      "sha256_required": true,
+      "signature_check": "verify-if-publisher-signature-or-trusted-metadata-is-available",
+      "license_review": "required",
+      "compatibility_fields": ["board", "model", "channel", "version"],
+      "initial_state": "quarantined"
+    },
+    {
+      "id": "oem-chromeos-recovery",
+      "kind": "recovery-image-or-binary",
+      "publisher_class": "oem",
+      "acquisition": "oem-published-public-source-or-operator-supplied",
+      "provenance_required": true,
+      "sha256_required": true,
+      "signature_check": "verify-if-publisher-signature-or-trusted-metadata-is-available",
+      "license_review": "required",
+      "compatibility_fields": ["oem", "board", "model", "channel", "version"],
+      "initial_state": "quarantined"
+    }
+  ],
+  "explicit_exclusions": [
+    "authenticated-or-internal-download-services-without-authorized-access",
+    "bypassing-access-controls-or-license-restrictions",
+    "unattributed-community-reuploads-as-official-images",
+    "automatic-flashing-or-firmware-writing",
+    "signing-key-extraction-or-use",
+    "automatic-promotion-of-unverified-artifacts"
+  ]
+}
