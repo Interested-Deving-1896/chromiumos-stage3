@@ -5,6 +5,8 @@ on:
     paths:
       - "integrations/chromiumos-projects.json"
       - "scripts/validate-project-inventory.py"
+      - "build.sh"
+      - "BUILDING.md"
       - "docs/project-integration.md"
       - ".github/workflows/validate-project-inventory.yml"
       - ".github/workflows/build.yml"
