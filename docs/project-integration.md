@@ -44,27 +44,27 @@ This plan records the 20 requested repositories in [`integrations/chromiumos-pro
 A read-only review of the current `build.sh` and `.github/workflows/build.yml` found issues that block expanding or treating the automated build/release path as production-safe:
 
 - `build.sh` creates a temporary account with a fixed password and grants it passwordless sudo. Remove fixed credentials and replace broad privilege escalation with a dedicated, unprivileged build identity and narrowly scoped setup.
-- The workflow runs `sudo ./build.sh`, giving repository-controlled shell code root privileges on the runner. Separate privileged runner provisioning from project build logic; do not execute repository-controlled build scripts as root.
-- The workflow references mutable third-party action tags, including a moving `@main` reference. Pin every external action to a reviewed immutable commit SHA or replace it with runner-native/first-party functionality.
-- The workflow builds on pushes to `main` and has a release job that publishes a non-prerelease release. Separate build validation from release publication; require explicit protected approval, immutable source identity, successful required checks, artifact provenance and verified checksums before publishing.
+- The legacy workflow previously ran `sudo ./build.sh`, giving repository-controlled shell code root privileges on the runner.
+- The workflow previously referenced mutable third-party action tags and could publish a non-prerelease release without a complete provenance gate.
 - The build script resolves a ChromiumOS release branch dynamically, downloads a moving Arch bootstrap image, and clones external repositories without a complete immutable lock and verification contract. Pin exact revisions and verify trusted checksums/signatures.
 - Review disabled Portage sandbox-related protections, direct overlay/ebuild edits, hard-coded DNS, broad package mutations and cleanup/umount behavior. Prefer documented, patch-pinned changes and fail-closed cleanup.
 - The kernel provider manifest is declarative only. It must not affect build selection until a ChromeOS R144/reven adapter validates source authority, config, ABI, modules, signing, vboot, A/B pairing, rollback and recovery.
 
 ### Containment applied in this PR
 
-The legacy workflow has now been changed to:
-- run only through manual `workflow_dispatch` (no push-to-`main` build trigger);
-- require the repository Actions variable `STAGE3_LEGACY_BUILD_ACK=true` before the build job can run;
-- use read-only repository permissions and immutable commit pins for the remaining checkout/artifact actions; and
-- omit the automatic GitHub Release job entirely.
+The legacy workflow is now **hard-disabled**:
+- it is retained only as a manually discoverable `workflow_dispatch` placeholder;
+- its only job has the unconditional GitHub Actions expression `if: ${{ false }}`;
+- it contains no checkout, build, artifact-upload, or release steps;
+- the validator rejects removal of the hard-disable condition or reintroduction of the privileged legacy invocation; and
+- workflow permissions remain read-only.
 
-**Keep `STAGE3_LEGACY_BUILD_ACK` unset.** The opt-in exists only as an explicit containment switch; setting it still executes the unsafe legacy `sudo ./build.sh` path and is not an endorsement or production approval. The build script itself has not yet been remediated. This is a temporary fail-closed operational gate, not a completed secure build system.
+Do not add a repository variable or manually enable the old build. The legacy `build.sh` remains unsafe and is not an approved build implementation. The previous variable-based gate was deliberately replaced because an operator could accidentally re-enable the unsafe script.
 
-**Required before re-enabling builds:** eliminate fixed credentials and broad passwordless sudo; remove root execution of repository scripts; pin and verify actions and all source/toolchain inputs; separate build and release workflows; require protected release approval and provenance; add non-mutating CI checks for shell syntax, privilege hazards, workflow permissions, mutable action references and input pinning; and demonstrate a reproducible R144/reven build in an isolated ephemeral environment.
+**Required before any build is enabled:** eliminate fixed credentials and broad passwordless sudo; remove root execution of repository scripts; pin and verify all source/toolchain inputs; restore and validate sandbox protections; separate build and release workflows; require protected release approval and provenance; add non-mutating CI checks for shell syntax, privilege hazards, workflow permissions, mutable action references and input pinning; and demonstrate a reproducible R144/reven build in an isolated ephemeral environment.
 
 This is a blocking audit record, not permission to flash devices, alter firmware/partitions/verified-boot policy, access production signing keys, change enrollment state, or deploy update services. No build was executed during this review.
 
 ## Current status
 
-All 20 projects are inventoried with immutable fork-head revisions and proposed integration classes. The first implementation increment is intentionally limited to cataloguing and validation. No source repository has been copied into the Stage3 image, no project code is executed by `build.sh`, and no device, firmware, partition, signing key or update service is modified by this plan.
+All 20 projects are inventoried with immutable fork-head revisions and proposed integration classes. The first implementation increment is intentionally limited to cataloguing and validation. No source repository has been copied into the Stage3 image, no project code is executed by this plan, and no device, firmware, partition, signing key or update service is modified.
