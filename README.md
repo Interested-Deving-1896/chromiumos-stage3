@@ -24,7 +24,7 @@ cd chromiumos-stage3
 
 ## Usage
 
-See [BUILDING.md](BUILDING.md) for the Stage3 build procedure. See [docs/project-integration.md](docs/project-integration.md) for the adjacent ChromiumOS project architecture and safety boundaries. The pinned source inventory is maintained in [integrations/chromiumos-projects.json](integrations/chromiumos-projects.json).
+See [BUILDING.md](BUILDING.md) for the current build status and safety gate; the legacy build is disabled. See [docs/project-integration.md](docs/project-integration.md) for the adjacent ChromiumOS project architecture and safety boundaries. The pinned source inventory is maintained in [integrations/chromiumos-projects.json](integrations/chromiumos-projects.json).
 
 
 ## Configuration
