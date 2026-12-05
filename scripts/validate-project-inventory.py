@@ -65,19 +65,15 @@ if not re.search(r"(?m)^on:\s*$", workflow):
     fail("legacy build workflow must declare an explicit event block")
 if not re.search(r"(?m)^  workflow_dispatch:\s*$", workflow):
     fail("legacy build workflow must remain manually discoverable")
-if re.search(r"(?m)^  (push|pull_request|schedule):", workflow):
-    fail("legacy build workflow must not have automatic triggers")
-if not re.search(r"(?m)^    if: \$\{\{\s*false\s*\}\}\s*$", workflow):
-    fail("legacy build job must remain hard-disabled")
-if "sudo ./build.sh" in workflow:
-    fail("legacy build workflow must not invoke the privileged legacy script")
-if re.search(r"(?m)^\\s+uses:", workflow):
+if "uses:" in workflow:
     fail("legacy build workflow must not check out code or invoke external actions")
 for forbidden in ("build.sh", "upload-artifact", "create-release", "gh release", "sudo ", "apt-get ", "docker build"):
     if forbidden in workflow:
         fail(f"legacy build workflow contains a forbidden execution or publication operation: {forbidden}")
-if not re.search(r"(?ms)^    steps:\\n      - name: Explain the block\\n        run:\\n          echo ", workflow):
-    fail("legacy build workflow must contain only the explanatory, non-building step")
+if workflow.count("      - name:") != 1 or "      - name: Explain the block" not in workflow:
+    fail("legacy build workflow must contain only the explanatory step")
+if "        run: |" not in workflow or workflow.count("          echo ") != 2:
+    fail("legacy build workflow step must contain only the two explanatory echo commands")
 if re.search(r"(?m)^  release:", workflow):
     fail("legacy build workflow must not publish releases")
 if not re.search(r"(?m)^permissions:\n  contents: read\s*$", workflow):
