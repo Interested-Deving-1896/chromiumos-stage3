@@ -3,7 +3,7 @@ name: Validate ChromiumOS project inventory
 on:
   pull_request:
     paths:
-      - "integrations/chromiumos-projects.json"
+      - "integrations/chromiumos-projects.json"\n      - "integrations/source-acquisition.json"\n      - "docs/source-and-recovery-acquisition.md"
       - "scripts/validate-project-inventory.py"
       - "build.sh"
       - "BUILDING.md"
@@ -14,7 +14,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "integrations/chromiumos-projects.json"
+      - "integrations/chromiumos-projects.json"\n      - "integrations/source-acquisition.json"\n      - "docs/source-and-recovery-acquisition.md"
       - "scripts/validate-project-inventory.py"
       - "build.sh"
       - "BUILDING.md"
