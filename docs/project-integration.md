@@ -73,3 +73,12 @@ All 20 projects are inventoried with immutable fork-head revisions and proposed 
 ## Qt source-engine integrations
 
 Two additional engines are defined in [`integrations/qt-source-engines.json`](../integrations/qt-source-engines.json) and documented in [`docs/chromium-qt-source-engines.md`](chromium-qt-source-engines.md): Chromium Browser Git-Source-to-Qt and ChromiumOS Git-Source-to-Qt. The first follows a Qt WebEngine release's matching Chromium snapshot and patch set. The second uses Qt 6 as a read-only source/workflow control-plane over pinned ChromiumOS manifest metadata while retaining canonical `repo`, GN/Ninja and Portage build authority. Neither engine currently builds or installs source. The 2022 Phoronix Qt WIP Gerrit changes are historical-only because they were marked DO NOT LAND. Four existing Interested-Deving-1896 Qt/Chromium repositories are recorded as pinned reference inputs, not trusted runtime dependencies.
+
+
+## KDE source-engine integrations
+
+Two KDE Plasma 6/KF6 developer-facing engines are defined in [`integrations/kde-source-engines.json`](../integrations/kde-source-engines.json) and documented in [`docs/chromium-kde-source-engines.md`](chromium-kde-source-engines.md): Chromium Browser Git-Source-to-KDE and ChromiumOS Git-Source-to-KDE. The browser path uses a KDE application layer over a Qt WebEngine release's exact compatible Chromium snapshot. The ChromiumOS path is a host-side source explorer/control-plane; it does not replace Ash, Chrome, `repo`, GN/Ninja, Portage, board workflows or verified boot.
+
+## KPort integration
+
+[KPort](https://github.com/Interested-Deving-1896/KPort) is pinned as a metadata-only downstream package/component integration in [`integrations/kport.json`](../integrations/kport.json), with its boundaries documented in [`docs/kport-integration.md`](kport-integration.md). BDFS remains responsible for source qualification, artifact integrity and provenance. KPort consumes verified compatible artifacts for its supported package targets; Pacstall/KDE Neon semantics do not replace ChromiumOS Portage/eBuild, and KPort does not build ChromiumOS images.
