@@ -4,8 +4,8 @@ set -euo pipefail
 
 # A rooted filesystem view makes the probe testable with fixtures. In normal use
 # the root is empty and the paths resolve to the live host filesystem.
-ROOT="\${CHROMEOS_STAGE3_ROOT:-}"
-rooted() { printf '%s%s' "\${ROOT%/}" "$1"; }
+ROOT="${CHROMEOS_STAGE3_ROOT:-}"
+rooted() { printf '%s%s' "${ROOT%/}" "$1"; }
 
 read_release_value() {
   local key="$1" file="$2"
@@ -40,7 +40,7 @@ cros_sdk=false
 [[ -e "$(rooted /etc/cros_chroot_version)" ]] && cros_sdk=true
 portage_tree=false
 [[ -d "$(rooted /var/db/repos/gentoo)" || -d "$(rooted /mnt/host/source/src/third_party/chromiumos-overlay)" || -d "$(rooted /build)" ]] && portage_tree=true
-architecture="\${CHROMEOS_STAGE3_ARCH:-$(uname -m)}"
+architecture="${CHROMEOS_STAGE3_ARCH:-$(uname -m)}"
 printf '{\n'
 printf '  "schema_version": 1,\n'
 printf '  "probe": "chromiumos-stage3-capabilities",\n'
