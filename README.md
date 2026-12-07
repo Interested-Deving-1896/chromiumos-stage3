@@ -16,7 +16,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json).
 - [Penguins-Eggs ChromiumOS capability assimilation](docs/penguins-eggs-chromiumos-assimilation.md), [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json), and read-only [environment probe](scripts/chromiumos-capabilities.sh).
 
-The Qt and KDE source engines currently define contracts and validators; they do not claim to build or install Chromium, ChromiumOS, Qt or KDE software. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage.
+The Git-source engines define contracts and validators; they do not claim to build or install Chromium or ChromiumOS. A small read-only Qt 6/KF6 metadata viewer prototype is in `apps/chromiumos-kde-control-plane` and is compiled in CI. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage.
 
 ## Install
 
