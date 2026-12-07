@@ -38,11 +38,11 @@ This is not a proposal to replace Ash, Chrome, the ChromiumOS system UI, device 
 
 1. **Contract and validation:** pin roles, source authorities, output schemas and safety boundaries; validate offline in CI.
 2. **Read-only model layer:** normalize manifest, project, board and provenance metadata into versioned JSON.
-3. **KDE 6/KF6 prototype:** build a small host-side source explorer against fixture JSON; no privileged device controls.
+3. **KDE 6/KF6 prototype:** a small Qt 6/KF6 host-side metadata explorer now reads the KDE, Qt and KPort JSON contracts. CI configures and compiles it; it is read-only and exposes no privileged device controls.
 4. **Allowlisted workflow adapters:** expose status, validation and explicitly approved developer commands without changing canonical build semantics.
 5. **Artifact integration:** consume only verified, typed artifacts with source/license/provenance records; keep image, firmware and signing operations outside the KDE UI.
 6. **Packaging and compatibility:** qualify Qt WebEngine/Chromium pairings and supported KDE Neon host targets before enabling build jobs.
 
 ## Safety and current status
 
-Both engines are **contract-only**. Automatic source builds, installs, device mutation and vboot/firmware signing are disabled. No ChromiumOS system UI replacement, device flashing, enrollment, firmware operation or production signing-key access is permitted. The existing legacy Stage3 build remains hard-disabled.
+The KDE control-plane has a **read-only metadata-viewer prototype**; the two Git-source engines themselves remain contract-only. The prototype reads pinned local JSON contracts and does not fetch upstream source or execute build commands. Automatic source builds, installs, device mutation and vboot/firmware signing are disabled. No ChromiumOS system UI replacement, device flashing, enrollment, firmware operation or production signing-key access is permitted. The existing legacy Stage3 build remains hard-disabled.
