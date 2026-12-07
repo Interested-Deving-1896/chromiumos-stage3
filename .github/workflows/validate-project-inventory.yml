@@ -6,18 +6,26 @@ on:
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
+      - "integrations/kde-source-engines.json"
+      - "integrations/kport.json"
       - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
       - "docs/penguins-eggs-chromiumos-assimilation.md"
       - "docs/chromium-qt-source-engines.md"
+      - "docs/chromium-kde-source-engines.md"
+      - "docs/kport-integration.md"
       - "scripts/validate-project-inventory.py"
       - "scripts/validate-qt-source-engines.py"
+      - "scripts/validate-kde-source-engines.py"
+      - "scripts/validate-kport-integration.py"
       - "scripts/validate-penguins-eggs-assimilation.py"
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/import-recovery-artifact.py"
       - "scripts/acquire-current-sources.py"
       - "tests/test_chromiumos_capabilities.py"
       - "tests/test_qt_source_engines.py"
+      - "tests/test_kde_source_engines.py"
+      - "tests/test_kport_integration.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -30,17 +38,25 @@ on:
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
+      - "integrations/kde-source-engines.json"
+      - "integrations/kport.json"
       - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
       - "docs/penguins-eggs-chromiumos-assimilation.md"
       - "docs/chromium-qt-source-engines.md"
+      - "docs/chromium-kde-source-engines.md"
+      - "docs/kport-integration.md"
       - "scripts/validate-project-inventory.py"
       - "scripts/validate-qt-source-engines.py"
+      - "scripts/validate-kde-source-engines.py"
+      - "scripts/validate-kport-integration.py"
       - "scripts/validate-penguins-eggs-assimilation.py"
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/acquire-current-sources.py"
       - "tests/test_chromiumos_capabilities.py"
       - "tests/test_qt_source_engines.py"
+      - "tests/test_kde_source_engines.py"
+      - "tests/test_kport_integration.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -61,6 +77,10 @@ jobs:
         run: python3 scripts/validate-project-inventory.py
       - name: Validate Qt source-engine contracts
         run: python3 scripts/validate-qt-source-engines.py
+      - name: Validate KDE source-engine contracts
+        run: python3 scripts/validate-kde-source-engines.py
+      - name: Validate KPort integration contract
+        run: python3 scripts/validate-kport-integration.py
       - name: Validate Penguins-Eggs ChromiumOS assimilation
         run: python3 scripts/validate-penguins-eggs-assimilation.py
       - name: Check read-only capability probe syntax
@@ -69,3 +89,7 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_chromiumos_capabilities.py' -v
       - name: Test Qt source-engine contracts
         run: python3 -m unittest discover -s tests -p 'test_qt_source_engines.py' -v
+      - name: Test KDE source-engine contracts
+        run: python3 -m unittest discover -s tests -p 'test_kde_source_engines.py' -v
+      - name: Test KPort integration contract
+        run: python3 -m unittest discover -s tests -p 'test_kport_integration.py' -v
