@@ -82,3 +82,6 @@ Two KDE Plasma 6/KF6 developer-facing engines are defined in [`integrations/kde-
 ## KPort integration
 
 [KPort](https://github.com/Interested-Deving-1896/KPort) is pinned as a metadata-only downstream package/component integration in [`integrations/kport.json`](../integrations/kport.json), with its boundaries documented in [`docs/kport-integration.md`](kport-integration.md). BDFS remains responsible for source qualification, artifact integrity and provenance. KPort consumes verified compatible artifacts for its supported package targets; Pacstall/KDE Neon semantics do not replace ChromiumOS Portage/eBuild, and KPort does not build ChromiumOS images.
+
+
+The KDE metadata viewer prototype is implemented in [`apps/chromiumos-kde-control-plane`](../apps/chromiumos-kde-control-plane). It loads the KDE, Qt and KPort JSON contracts as a local read-only view. It does not acquire source or invoke build/install/device commands. CI configures and compiles the Qt 6/KF6 application as a separate validation step.
