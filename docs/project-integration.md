@@ -85,3 +85,8 @@ Two KDE Plasma 6/KF6 developer-facing engines are defined in [`integrations/kde-
 
 
 The KDE metadata viewer prototype is implemented in [`apps/chromiumos-kde-control-plane`](../apps/chromiumos-kde-control-plane). It loads the KDE, Qt and KPort JSON contracts as a local read-only view. It does not acquire source or invoke build/install/device commands. CI configures and compiles the Qt 6/KF6 application as a separate validation step.
+
+
+## Chromium, GoogleChrome and ChromeOS upstream ecosystem
+
+The requested GitHub destinations are catalogued in [`integrations/upstream-ecosystem.json`](../integrations/upstream-ecosystem.json) and documented in [`docs/chromium-googlechrome-chromeos-upstreams.md`](chromium-googlechrome-chromeos-upstreams.md). The catalog distinguishes organization pages from repositories, treats `chromium/chromium` as a GitHub mirror of canonical Chromium source, and treats the `chromeos` organization as an adjacent project catalog rather than a replacement for the canonical ChromiumOS manifest. A small explicit seed allowlist covers Chromium, Chrome developer tooling, extension samples, a ChromeOS codec component candidate and ChromeOS developer documentation. No organization-wide clone or automatic source execution is enabled.
