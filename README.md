@@ -14,9 +14,10 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json).
+- [Chromium, GoogleChrome and ChromeOS upstream ecosystem](docs/chromium-googlechrome-chromeos-upstreams.md) with [allowlisted source catalog](integrations/upstream-ecosystem.json).
 - [Penguins-Eggs ChromiumOS capability assimilation](docs/penguins-eggs-chromiumos-assimilation.md), [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json), and read-only [environment probe](scripts/chromiumos-capabilities.sh).
 
-The Git-source engines define contracts and validators; they do not claim to build or install Chromium or ChromiumOS. A small read-only Qt 6/KF6 metadata viewer prototype is in `apps/chromiumos-kde-control-plane` and is compiled in CI. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage.
+The Git-source engines define contracts and validators; they do not claim to build or install Chromium or ChromiumOS. A small read-only Qt 6/KF6 metadata viewer prototype is in `apps/chromiumos-kde-control-plane` and is compiled in CI. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage. The upstream ecosystem catalog classifies the requested GitHub organizations and repositories without bulk-cloning them; Chromium and ChromiumOS source authority remains with their canonical googlesource repositories.
 
 ## Install
 
