@@ -33,5 +33,5 @@ class KDESourceEngineTests(unittest.TestCase):
         self.assertIn("does-not-replace-Ash", adapter["system_ui_policy"])
 
 
-if __(!0):
+if __name__ == "__main__":
     unittest.main()
