@@ -68,3 +68,8 @@ This is a blocking audit record, not permission to flash devices, alter firmware
 ## Current status
 
 All 20 projects are inventoried with immutable fork-head revisions and proposed integration classes. The first implementation increment is intentionally limited to cataloguing and validation. No source repository has been copied into the Stage3 image, no project code is executed by this plan, and no device, firmware, partition, signing key or update service is modified.
+
+
+## Qt source-engine integrations
+
+Two additional engines are defined in [`integrations/qt-source-engines.json`](../integrations/qt-source-engines.json) and documented in [`docs/chromium-qt-source-engines.md`](chromium-qt-source-engines.md): Chromium Browser Git-Source-to-Qt and ChromiumOS Git-Source-to-Qt. The first follows a Qt WebEngine release's matching Chromium snapshot and patch set. The second uses Qt 6 as a read-only source/workflow control-plane over pinned ChromiumOS manifest metadata while retaining canonical `repo`, GN/Ninja and Portage build authority. Neither engine currently builds or installs source. The 2022 Phoronix Qt WIP Gerrit changes are historical-only because they were marked DO NOT LAND. Four existing Interested-Deving-1896 Qt/Chromium repositories are recorded as pinned reference inputs, not trusted runtime dependencies.
