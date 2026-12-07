@@ -5,15 +5,19 @@ on:
     paths:
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
+      - "integrations/qt-source-engines.json"
       - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
       - "docs/penguins-eggs-chromiumos-assimilation.md"
+      - "docs/chromium-qt-source-engines.md"
       - "scripts/validate-project-inventory.py"
+      - "scripts/validate-qt-source-engines.py"
       - "scripts/validate-penguins-eggs-assimilation.py"
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/import-recovery-artifact.py"
       - "scripts/acquire-current-sources.py"
       - "tests/test_chromiumos_capabilities.py"
+      - "tests/test_qt_source_engines.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -25,14 +29,18 @@ on:
     paths:
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
+      - "integrations/qt-source-engines.json"
       - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
       - "docs/penguins-eggs-chromiumos-assimilation.md"
+      - "docs/chromium-qt-source-engines.md"
       - "scripts/validate-project-inventory.py"
+      - "scripts/validate-qt-source-engines.py"
       - "scripts/validate-penguins-eggs-assimilation.py"
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/acquire-current-sources.py"
       - "tests/test_chromiumos_capabilities.py"
+      - "tests/test_qt_source_engines.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -51,9 +59,13 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Validate pinned project inventory
         run: python3 scripts/validate-project-inventory.py
+      - name: Validate Qt source-engine contracts
+        run: python3 scripts/validate-qt-source-engines.py
       - name: Validate Penguins-Eggs ChromiumOS assimilation
         run: python3 scripts/validate-penguins-eggs-assimilation.py
       - name: Check read-only capability probe syntax
         run: bash -n scripts/chromiumos-capabilities.sh
       - name: Test read-only capability probe against fixtures
         run: python3 -m unittest discover -s tests -p 'test_chromiumos_capabilities.py' -v
+      - name: Test Qt source-engine contracts
+        run: python3 -m unittest discover -s tests -p 'test_qt_source_engines.py' -v
