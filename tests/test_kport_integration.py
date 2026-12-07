@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Tests for the KPort integration safety contract."""
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VALIDATOR = ROOT / "scripts" / "validate-kport-integration.py"
+MANIFEST = ROOT / "integrations" / "kport.json"
+
+
+class KPortIntegrationTests(unittest.TestCase):
+    def test_registry_passes(self):
+        result = subprocess.run(
+            [sys.executable, str(VALIDATOR)], capture_output=True, text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_kport_is_downstream_not_chromiumos_image_builder(self):
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        item = data["integration"]
+        self.assertEqual(item["status"], "pinned-reference-metadata-only")
+        self.assertIn("building-or-publishing-ChromiumOS-images", item["excluded_scope"])
+        self.assertIn("replacing-ChromiumOS-Portage-or-ebuild", item["excluded_scope"])
+
+    def test_mutating_operations_are_disabled(self):
+        data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        for key in ("automatic_build", "automatic_install", "automatic_device_mutation", "automatic_vboot_or_firmware_signing"):
+            self.assertFalse(data["policy"][key])
+
+
+if __name__ == "__main__":
+    unittest.main()
