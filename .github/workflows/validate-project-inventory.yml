@@ -8,6 +8,7 @@ on:
       - "integrations/qt-source-engines.json"
       - "integrations/kde-source-engines.json"
       - "integrations/kport.json"
+      - "apps/chromiumos-kde-control-plane/**"
       - "integrations/penguins-eggs/chromiumos-capabilities.json"
       - "docs/source-and-recovery-acquisition.md"
       - "docs/penguins-eggs-chromiumos-assimilation.md"
@@ -81,6 +82,14 @@ jobs:
         run: python3 scripts/validate-kde-source-engines.py
       - name: Validate KPort integration contract
         run: python3 scripts/validate-kport-integration.py
+      - name: Install Qt 6 and KDE Frameworks build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y cmake ninja-build qt6-base-dev extra-cmake-modules libkf6coreaddons-dev libkf6i18n-dev
+      - name: Configure KDE control-plane prototype
+        run: cmake -S apps/chromiumos-kde-control-plane -B build/kde-control-plane -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build KDE control-plane prototype
+        run: cmake --build build/kde-control-plane --parallel 2
       - name: Validate Penguins-Eggs ChromiumOS assimilation
         run: python3 scripts/validate-penguins-eggs-assimilation.py
       - name: Check read-only capability probe syntax
