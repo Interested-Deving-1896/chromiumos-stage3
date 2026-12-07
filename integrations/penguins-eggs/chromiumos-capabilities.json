@@ -12,15 +12,82 @@
     "note": "Preserve upstream attribution and verify per-file licensing before copying implementation."
   },
   "capabilities": {
-    "package_management": {"source":"src/classes/pacman.d/chromiumos.ts","upstream_blob":"e80b2b3695ab3ea5127386a25e807a99f926a775","providers":["portage-emerge","chromebrew-crew","var-db-pkg"],"detection":["cros-sdk-marker","portage-tree","chromebrew-command"],"policy":"read-only-discovery-first","automatic_mutation":false},
-    "dm_verity": {"source":"src/classes/ovary.d/cros_verity.ts","upstream_blob":"bce3e767eb0af434204dd2a9a3371b43ce48b476","concepts":["hash-tree-generation","root-hash-recording","verification","read-only-root-detection","overlay-snapshot-separation"],"policy":"design-only-until-verified-boot-integration","automatic_mutation":false},
-    "cros_image": {"source":"src/classes/ovary.d/cros_image.ts","upstream_blob":"4016e95d3d8c298225c2491c68ddbf9f0946c123","concepts":["GPT-layout-description","kernel-partition-packaging","rootfs-placement","EFI-fallback-planning"],"policy":"quarantined-design-reference","automatic_mutation":false,"rejected_shortcuts":["development-signing-key-defaults","direct-device-dd","unreviewed-partition-layout","unsigned-or-unverified-kernel-promotion"]},
-    "browser_flavours": {"source":"src/classes/ovary.d/cros_flavour.ts","upstream_blob":"965b16977f4b98e0d507b576d4e51ed2a7358db7","concepts":["browser-flavour-registry","source-origin-metadata","architecture-compatibility","image-branding-metadata"],"policy":"metadata-only","automatic_download":false,"automatic_build":false},
-    "gentoo_packaging": {"source":"packaging/gentoo","upstream_ebuild_blob":"be55debc1b982f4597a726b8c6d9e15b87f22253","concepts":["portage-overlay-layout","ebuild-metadata","dependency-declaration"],"policy":"reference-only-until-stage3-package-boundary-defined","automatic_install":false},
-    "chromiumos_packaging": {"source":"packaging/chromiumos","concepts":["chromebrew-recipe-location","chromiumos-overlay-location"],"policy":"inventory-required-before-import","automatic_install":false},
-    "documentation": {"source":"penguins-eggs-book/chromiumos/README.md","upstream_blob":"205b4a7b5514926e7b52683b8da0cbb964bf9f54","concepts":["derivative-matrix","architecture-matrix","directory-map","package-manager-model","image-production-model"],"policy":"adapt-and-reconcile-against-stage3-source-of-truth"}
+    "package_management": {
+      "source": "src/classes/pacman.d/chromiumos.ts",
+      "upstream_blob": "e80b2b3695ab3ea5127386a25e807a99f926a775",
+      "providers": ["portage-emerge", "chromebrew-crew", "var-db-pkg"],
+      "detection": ["cros-sdk-marker", "portage-tree", "chromebrew-command"],
+      "policy": "read-only-discovery-first",
+      "automatic_mutation": false
+    },
+    "dm_verity": {
+      "source": "src/classes/ovary.d/cros_verity.ts",
+      "upstream_blob": "bce3e767eb0af434204dd2a9a3371b43ce48b476",
+      "concepts": ["hash-tree-generation", "root-hash-recording", "verification", "read-only-root-detection", "overlay-snapshot-separation"],
+      "policy": "design-only-until-verified-boot-integration",
+      "automatic_mutation": false
+    },
+    "cros_image": {
+      "source": "src/classes/ovary.d/cros_image.ts",
+      "upstream_blob": "4016e95d3d8c298225c2491c68ddbf9f0946c123",
+      "concepts": ["GPT-layout-description", "kernel-partition-packaging", "rootfs-placement", "EFI-fallback-planning"],
+      "policy": "quarantined-design-reference",
+      "automatic_mutation": false,
+      "rejected_shortcuts": ["development-signing-key-defaults", "direct-device-dd", "unreviewed-partition-layout", "unsigned-or-unverified-kernel-promotion"]
+    },
+    "browser_flavours": {
+      "source": "src/classes/ovary.d/cros_flavour.ts",
+      "upstream_blob": "965b16977f4b98e0d507b576d4e51ed2a7358db7",
+      "concepts": ["browser-flavour-registry", "source-origin-metadata", "architecture-compatibility", "image-branding-metadata"],
+      "policy": "metadata-only",
+      "automatic_download": false,
+      "automatic_build": false
+    },
+    "gentoo_packaging": {
+      "source": "packaging/gentoo",
+      "upstream_ebuild_blob": "be55debc1b982f4597a726b8c6d9e15b87f22253",
+      "concepts": ["portage-overlay-layout", "ebuild-metadata", "dependency-declaration"],
+      "policy": "reference-only-until-stage3-package-boundary-defined",
+      "automatic_install": false
+    },
+    "chromiumos_packaging": {
+      "source": "packaging/chromiumos",
+      "files_audited": [
+        {
+          "path": "chromebrew/penguins_eggs.rb",
+          "blob": "639d00bc3e217e46e59e53d3a250c990584d01fc",
+          "purpose": "Penguins-Eggs remastering application package",
+          "finding": "source_sha256 is FIXME; x86_64-only; upstream release archive; not a Stage3 package",
+          "disposition": "rejected-until-digest-and-package-boundary-review"
+        },
+        {
+          "path": "overlay/app-misc/penguins-eggs/penguins-eggs-26.2.20.ebuild",
+          "blob": "5e74c6d5dfd915b30db96b698998ac2b0a02bf07",
+          "purpose": "Penguins-Eggs remastering application package",
+          "finding": "live-image and Node.js dependencies; post-install guidance; not a Stage3 base package",
+          "disposition": "reference-only"
+        },
+        {
+          "path": "overlay/app-misc/penguins-eggs/metadata.xml",
+          "blob": "6e012f5e578bb42a7c767c50ea680d1b3de2cb67",
+          "purpose": "Portage package maintainer and upstream metadata",
+          "finding": "descriptive metadata only; no Stage3-specific trust contract",
+          "disposition": "reference-only"
+        }
+      ],
+      "policy": "audited-reference-only",
+      "automatic_install": false
+    },
+    "documentation": {
+      "source": "penguins-eggs-book/chromiumos/README.md",
+      "upstream_blob": "205b4a7b5514926e7b52683b8da0cbb964bf9f54",
+      "pdf_blob": "0026a0c20e6803fd7935bbc0ac8da326870e4367",
+      "concepts": ["derivative-matrix", "architecture-matrix", "directory-map", "package-manager-model", "image-production-model"],
+      "policy": "adapt-and-reconcile-against-stage3-source-of-truth",
+      "pdf_status": "tracked-separately; markdown-readme-used-as-parsed-reference"
+    }
   },
-  "architecture": ["amd64","i386","arm64","riscv64"],
+  "architecture": ["amd64", "i386", "arm64", "riscv64"],
   "security_invariants": [
     "ChromiumOS upstream remains authoritative for board-specific kernel, firmware, verified-boot, recovery, and partition semantics.",
     "No production signing keys are imported, generated, copied, or exposed by this integration.",
