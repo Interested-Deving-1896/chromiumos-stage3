@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -12,10 +13,17 @@ PROBE = REPO / "scripts" / "chromiumos-capabilities.sh"
 
 
 class CapabilityProbeTests(unittest.TestCase):
+    def isolate_path(self, bin_dir: Path) -> None:
+        bin_dir.mkdir(exist_ok=True)
+        for command in ("awk", "sed", "tr", "uname"):
+            resolved = shutil.which(command)
+            if resolved:
+                (bin_dir / command).symlink_to(resolved)
+
     def run_probe(self, root: Path, arch: str = "test-arch") -> dict:
-        env = os.environ.copy()
         isolated_bin = root / "empty-bin"
-        isolated_bin.mkdir(exist_ok=True)
+        self.isolate_path(isolated_bin)
+        env = os.environ.copy()
         env["PATH"] = str(isolated_bin)
         env["CHROMEOS_STAGE3_ROOT"] = str(root)
         env["CHROMEOS_STAGE3_ARCH"] = arch
@@ -46,11 +54,11 @@ class CapabilityProbeTests(unittest.TestCase):
             (root / "var/db/repos/gentoo").mkdir(parents=True)
             (root / "mnt/host/source/src/third_party/chromiumos-overlay").mkdir(parents=True)
             fake_bin = root / "fake-bin"
-            fake_bin.mkdir()
+            self.isolate_path(fake_bin)
             for command in ("emerge", "crew"):
-                path = fake_bin / command
-                path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
-                path.chmod(0o755)
+                command_path = fake_bin / command
+                command_path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+                command_path.chmod(0o755)
             env = os.environ.copy()
             env["PATH"] = str(fake_bin)
             env["CHROMEOS_STAGE3_ROOT"] = str(root)
