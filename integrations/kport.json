@@ -10,7 +10,7 @@
     "stage3_role": "optional-downstream-package-and-component-integration-adapter",
     "relationship": {
       "chromiumos_stage3": "exports-reviewed-typed-source-and-artifact-descriptors-with-provenance",
-      "bdfs": "owns-source-qualification-reproducible-ingestion-content-addressed-artifacts-integrity-and-provenance",
+      "bdfs": "BDFS-owns-source-qualification-reproducible-ingestion-content-addressed-artifacts-integrity-and-provenance",
       "kport": "consumes-verified-compatible-artifacts-and-handles-KDE-Neon-or-other-explicitly-supported-package-targets",
       "kde_engines": "may-expose-KPort-package-and-hardware-compatibility-metadata-through-the-KDE-developer-control-plane"
     },
