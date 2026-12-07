@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Declarative contracts for two Git-source-to-Qt engines. This registry does not fetch, build, install, or execute upstream source.",
+  "policy": {
+    "source_discovery": "explicit-and-auditable",
+    "build_inputs": "immutable-commit-and-dependency-lock-required",
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "unverified_source_state": "quarantined",
+    "qt_integration": "separate-adapter-not-a-replacement-for-upstream-build-system"
+  },
+  "engines": [
+    {
+      "id": "chromium-browser-git-source-to-qt",
+      "name": "Chromium Browser Git-Source-to-Qt",
+      "source": {
+        "canonical_url": "https://chromium.googlesource.com/chromium/src",
+        "mirror_url": "https://github.com/chromium/chromium",
+        "checkout": "depot_tools-fetch-and-gclient",
+        "revision_policy": "resolve-to-immutable-commit-and-lock-DEPS",
+        "submodules_or_dependencies": "record-all-DEPS-and-toolchain-inputs"
+      },
+      "qt_adapter": {
+        "primary": "Qt-WebEngine-matched-Chromium-snapshot",
+        "project": "https://code.qt.io/cgit/qt/qtwebengine.git/",
+        "role": "Qt-native-browser-engine-API-and-embedding-layer",
+        "compatibility": "Qt-WebEngine-release-controls-its-Chromium-version-and-patchset",
+        "direct_chromium_qt_platform_backend": "experimental-reference-only"
+      },
+      "outputs": [
+        "immutable-source-descriptor",
+        "Qt-WebEngine-compatibility-record",
+        "Qt-project-adapter-metadata",
+        "license-and-provenance-report"
+      ],
+      "status": "contract-only-no-source-build",
+      "safety": [
+        "do-not-use-moving-main-or-latest-as-a-build-pin",
+        "do-not-assume-arbitrary-Chromium-revision-is-compatible-with-a-Qt-release",
+        "do-not-run-upstream-hooks-or-build-scripts-during-discovery",
+        "do-not-replace-Chromium-GN-Ninja-or-DEPS-with-CMake-by-assumption"
+      ]
+    },
+    {
+      "id": "chromiumos-git-source-to-qt",
+      "name": "ChromiumOS Git-Source-to-Qt",
+      "source": {
+        "canonical_url": "https://chromium.googlesource.com/chromiumos/manifest",
+        "checkout": "repo-manifest-and-pinned-project-revisions",
+        "revision_policy": "pin-manifest-commit-and-every-project-revision",
+        "dependencies": "manifest-projects-toolchains-overlays-and-board-metadata"
+      },
+      "qt_adapter": {
+        "primary": "Qt-6-development-control-plane",
+        "role": "Qt-based-source-browser-and-workflow-front-end",
+        "interface": "read-only-normalized-JSON-descriptors-and-explicit-CLI-adapters",
+        "build_backend": "canonical-ChromiumOS-repo-GN-Ninja-and-Portage-workflows",
+        "system_ui_policy": "does-not-replace-Ash-Chrome-or-ChromiumOS-system-UI"
+      },
+      "outputs": [
+        "immutable-manifest-and-project-lock",
+        "board-and-architecture-metadata",
+        "Qt-source-explorer-model",
+        "build-workflow-descriptor",
+        "license-and-provenance-report"
+      ],
+      "status": "contract-only-no-source-build",
+      "safety": [
+        "preserve-ChromiumOS-manifest-as-source-of-truth",
+        "Qt-front-end-must-not-bypass-ChromiumOS-build-and-signing-contracts",
+        "no-device-flashing-firmware-or-partition-write-actions",
+        "no-production-vboot-keys-or-enrollment-operations"
+      ]
+    }
+  ],
+  "historical_references": [
+    {
+      "name": "Phoronix Chromium Qt WIP",
+      "url": "https://www.phoronix.com/news/Chromium-Qt-WIP",
+      "published": "2022-04-14",
+      "disposition": "historical-research-only",
+      "reason": "The referenced Chromium Gerrit changes were labelled DO NOT LAND and work in progress; not a supported implementation baseline.",
+      "gerrit_changes": [
+        "https://chromium-review.googlesource.com/c/chromium/src/+/3583242",
+        "https://chromium-review.googlesource.com/c/chromium/src/+/3583297"
+      ]
+    }
+  ],
+  "user_repository_references": [
+    {
+      "repository": "Interested-Deving-1896/qt-chromium-based-browser",
+      "revision": "eca4d23b2e7d34e976bf107cf4a3447e89c2e00b",
+      "role": "Qt-based Chromium browser application reference",
+      "observed_head_commit_date": "2021-02-07",
+      "status": "historical-reference-only"
+    },
+    {
+      "repository": "Interested-Deving-1896/qt5-qtwebengine",
+      "revision": "26ff232b03d7a141550f92d15e57d6702fd7c84a",
+      "role": "QtWebEngine packaging/source integration reference",
+      "observed_head_commit_date": "2025-07-09",
+      "status": "reference-only-requires-upstream-refresh-and-license-audit"
+    },
+    {
+      "repository": "Interested-Deving-1896/ChromiumUpdaterQt",
+      "revision": "0c86fe7f46167ca0377be7d28b63add6605e547a",
+      "role": "Qt-based Chromium updater reference",
+      "observed_head_commit_date": "2016-03-16",
+      "status": "historical-reference-only"
+    },
+    {
+      "repository": "Interested-Deving-1896/QtCef",
+      "revision": "7384b99933d1a689b310633b719d6eeb51a7166e",
+      "role": "Qt plus Chromium Embedded Framework integration reference",
+      "observed_head_commit_date": "2021-11-09",
+      "status": "historical-reference-only"
+    }
+  ],
+  "explicit_exclusions": [
+    "blindly-applying-2022-DO-NOT-LAND-Chromium-Qt-patches",
+    "mixing-Qt-WebEngine-Chromium-snapshot-with-unmatched-Chromium-source",
+    "treating-Qt-Cef-as-the-same-engine-as-Qt-WebEngine",
+    "replacing-ChromiumOS-GN-Ninja-Portage-or-repo-build-logic-with-CMake",
+    "automatic-source-execution-installation-flashing-or-signing"
+  ]
+}
