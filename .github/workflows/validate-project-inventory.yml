@@ -13,6 +13,7 @@ on:
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/import-recovery-artifact.py"
       - "scripts/acquire-current-sources.py"
+      - "tests/test_chromiumos_capabilities.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -31,6 +32,7 @@ on:
       - "scripts/validate-penguins-eggs-assimilation.py"
       - "scripts/chromiumos-capabilities.sh"
       - "scripts/acquire-current-sources.py"
+      - "tests/test_chromiumos_capabilities.py"
       - "build.sh"
       - "BUILDING.md"
       - "README.md"
@@ -53,3 +55,5 @@ jobs:
         run: python3 scripts/validate-penguins-eggs-assimilation.py
       - name: Check read-only capability probe syntax
         run: bash -n scripts/chromiumos-capabilities.sh
+      - name: Test read-only capability probe against fixtures
+        run: python3 -m unittest discover -s tests -p 'test_chromiumos_capabilities.py' -v
