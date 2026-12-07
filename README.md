@@ -1,21 +1,24 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
 # chromiumos-stage3
 
 [![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/chromiumos-stage3)
 
-<!-- AI:start:what-it-does -->
-_Description pending._
-<!-- AI:end:what-it-does -->
+## Purpose
+
+ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-contract project. ChromiumOS remains authoritative for its source manifest, board workflows, kernel, firmware, verified boot, recovery and update semantics. Experimental and adjacent integrations are isolated behind pinned contracts and validation gates.
 
 ## Architecture
 
-<!-- AI:start:architecture -->
-_Architecture documentation pending._
-<!-- AI:end:architecture -->
+- [Build status and safety gate](BUILDING.md): the legacy build remains disabled pending a secure, reproducible replacement.
+- [Adjacent project integration plan](docs/project-integration.md) and [pinned inventory](integrations/chromiumos-projects.json).
+- [Source and recovery acquisition policy](docs/source-and-recovery-acquisition.md), [source registry](integrations/source-acquisition.json), [source fetcher](scripts/acquire-current-sources.py), and quarantined recovery importer.
+- [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
+- [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
+- [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json).
+- [Penguins-Eggs ChromiumOS capability assimilation](docs/penguins-eggs-chromiumos-assimilation.md), [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json), and read-only [environment probe](scripts/chromiumos-capabilities.sh).
+
+The Qt and KDE source engines currently define contracts and validators; they do not claim to build or install Chromium, ChromiumOS, Qt or KDE software. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage.
 
 ## Install
-
-<!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
 
 ```bash
 git clone https://github.com/Interested-Deving-1896/chromiumos-stage3.git
@@ -24,54 +27,12 @@ cd chromiumos-stage3
 
 ## Usage
 
-See [BUILDING.md](BUILDING.md) for the current build status and safety gate; the legacy build is disabled. See [docs/project-integration.md](docs/project-integration.md) for the adjacent ChromiumOS project architecture and safety boundaries. The pinned adjacent-project inventory is maintained in [integrations/chromiumos-projects.json](integrations/chromiumos-projects.json). Source endpoints and recovery artifact intake policy are defined in [integrations/source-acquisition.json](integrations/source-acquisition.json) and [docs/source-and-recovery-acquisition.md](docs/source-and-recovery-acquisition.md). The source fetcher is [scripts/acquire-current-sources.py](scripts/acquire-current-sources.py), and the quarantined recovery importer is [scripts/import-recovery-artifact.py](scripts/import-recovery-artifact.py).
-
-The Chromium Browser and ChromiumOS Git-source-to-Qt engines are documented in [docs/chromium-qt-source-engines.md](docs/chromium-qt-source-engines.md), with machine-readable contracts in [integrations/qt-source-engines.json](integrations/qt-source-engines.json). These are currently contract-only and do not build or install upstream sources.\n\nThe Penguins-Eggs ChromiumOS capability assimilation is documented in [docs/penguins-eggs-chromiumos-assimilation.md](docs/penguins-eggs-chromiumos-assimilation.md), with a machine-readable [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json) and read-only [environment probe](scripts/chromiumos-capabilities.sh). The original Penguins-Eggs runtime image-writing/signing and browser-install routines are not enabled.
-
-## Configuration
-
-<!-- Document configuration options here. This section is yours — the AI will not modify it. -->
-
-## CI
-
-<!-- AI:start:ci -->
-_CI documentation pending._
-<!-- AI:end:ci -->
+Review the documentation and pinned manifests before enabling any integration. No source-discovery contract authorizes execution of third-party scripts, installation, device mutation, firmware flashing, vboot signing or enrollment operations.
 
 ## Mirror chain
 
-<!-- AI:start:mirror-chain -->
-This repo is maintained in [`Interested-Deving-1896/chromiumos-stage3`](https://github.com/Interested-Deving-1896/chromiumos-stage3) and mirrored through:
-
-```
-Interested-Deving-1896/chromiumos-stage3  ──►  OpenOS-Project-OSP/chromiumos-stage3  ──►  OpenOS-Project-Ecosystem-OOC/chromiumos-stage3
-```
-
-Changes flow downstream automatically via the hourly mirror chain in
-[`fork-sync-all`](https://github.com/Interested-Deving-1896/fork-sync-all).
-Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-Deving-1896`.
-<!-- AI:end:mirror-chain -->
-
-## Contributors
-
-<!-- AI:start:contributors -->
-_Contributors pending._
-<!-- AI:end:contributors -->
-
-## Origins
-
-<!-- AI:start:origins -->
-_Original project — no upstream fork._
-<!-- AI:end:origins -->
-
-## Resources
-
-<!-- AI:start:resources -->
-_No additional resource files found._
-<!-- AI:end:resources -->
+This repository is maintained at [Interested-Deving-1896/chromiumos-stage3](https://github.com/Interested-Deving-1896/chromiumos-stage3) and mirrored through OpenOS-Project-OSP and OpenOS-Project-Ecosystem-OOC by [fork-sync-all](https://github.com/Interested-Deving-1896/fork-sync-all).
 
 ## License
 
-<!-- AI:start:license -->
-[GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 [Interested-Deving-1896](https://github.com/Interested-Deving-1896)
-<!-- AI:end:license -->
+[GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 Interested-Deving-1896
