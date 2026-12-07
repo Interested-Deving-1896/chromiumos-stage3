@@ -32,9 +32,9 @@ fi
 has_command() { command -v "$1" >/dev/null 2>&1 && printf true || printf false; }
 has_path() { [[ -e "$(rooted "$1")" ]] && printf true || printf false; }
 json_string() {
-  # Values originate in release metadata; escape JSON metacharacters and
-  # replace control characters rather than emitting invalid JSON.
-  printf '%s' "$1" | sed ':a;N;$!ba;s/\\/\\\\/g;s/"/\\"/g;s/\n/ /g;s/\r/ /g;s/\t/ /g'
+  # awk returns a single metadata field; escape JSON metacharacters and
+  # replace any horizontal control characters without dropping single lines.
+  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g; s/[\r\t]/ /g'
 }
 cros_sdk=false
 [[ -e "$(rooted /etc/cros_chroot_version)" ]] && cros_sdk=true
