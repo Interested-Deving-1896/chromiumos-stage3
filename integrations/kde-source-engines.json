@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Declarative contracts for KDE-facing Chromium and ChromiumOS source workflows. KDE is a developer interface and application integration layer, not a replacement platform build or boot authority.",
+  "policy": {
+    "source_discovery": "explicit-and-auditable",
+    "build_inputs": "immutable-commit-and-dependency-lock-required",
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "unverified_source_state": "quarantined",
+    "kde_role": "separate-developer-ui-and-application-layer"
+  },
+  "engines": [
+    {
+      "id": "chromium-browser-git-source-to-kde",
+      "name": "Chromium Browser Git-Source-to-KDE Engine",
+      "source": {
+        "canonical_url": "https://chromium.googlesource.com/chromium/src",
+        "mirror_url": "https://github.com/chromium/chromium",
+        "checkout": "depot_tools-fetch-and-gclient",
+        "revision_policy": "resolve-to-immutable-commit-and-lock-DEPS",
+        "dependencies": "record-DEPS-toolchain-and-Qt-WebEngine-compatibility-inputs"
+      },
+      "kde_adapter": {
+        "desktop_stack": "KDE-Plasma-6-and-KF6",
+        "application_path": "KDE-browser-application-or-browser-shell-consuming-Qt-WebEngine",
+        "browser_engine": "Qt-WebEngine-release-matched-Chromium-snapshot-and-patchset",
+        "optional_kde_integration": ["KIO", "KConfig", "KGlobalAccel", "Kirigami-or-Widgets-UI"],
+        "native_build_authority": "Chromium-GN-Ninja-and-Qt-WebEngine-integration"
+      },
+      "outputs": [
+        "immutable-Chromium-source-and-DEPS-lock",
+        "Qt-WebEngine-to-Chromium-compatibility-record",
+        "KDE-application-adapter-metadata",
+        "license-and-provenance-report"
+      ],
+      "status": "contract-only-no-source-build",
+      "safety": [
+        "do-not-assume-arbitrary-Chromium-revision-is-compatible-with-Qt-WebEngine",
+        "do-not-replace-Chromium-GN-Ninja-or-DEPS-with-KDE-build-tools",
+        "do-not-run-upstream-hooks-or-build-scripts-during-discovery",
+        "KDE-application-layer-must-not-claim-to-be-ChromiumOS-system-browser"
+      ]
+    },
+    {
+      "id": "chromiumos-git-source-to-kde",
+      "name": "ChromiumOS Git-Source-to-KDE Engine",
+      "source": {
+        "canonical_url": "https://chromium.googlesource.com/chromiumos/manifest",
+        "checkout": "repo-manifest-and-pinned-project-revisions",
+        "revision_policy": "pin-manifest-commit-and-every-project-revision",
+        "dependencies": "manifest-projects-toolchains-overlays-and-board-metadata"
+      },
+      "kde_adapter": {
+        "desktop_stack": "KDE-Plasma-6-and-KF6",
+        "role": "host-side-ChromiumOS-source-explorer-and-developer-control-plane",
+        "interface": "read-only-normalized-JSON-models-and-explicit-allowlisted-CLI-adapters",
+        "native_build_authority": "ChromiumOS-repo-GN-Ninja-Portage-and-board-workflows",
+        "system_ui_policy": "does-not-replace-Ash-Chrome-or-ChromiumOS-system-UI",
+        "deployment_policy": "host-or-KDE-Neon-developer-environment-only-until-separately-qualified"
+      },
+      "outputs": [
+        "immutable-manifest-and-project-lock",
+        "board-and-architecture-metadata",
+        "KDE-source-explorer-model",
+        "approved-build-and-test-workflow-descriptors",
+        "license-and-provenance-report"
+      ],
+      "status": "contract-only-no-source-build",
+      "safety": [
+        "preserve-ChromiumOS-manifest-as-source-of-truth",
+        "KDE-front-end-must-not-bypass-ChromiumOS-build-and-signing-contracts",
+        "no-device-flashing-firmware-or-partition-write-actions",
+        "no-production-vboot-keys-or-enrollment-operations",
+        "no-replacement-of-Ash-Chrome-or-ChromiumOS-system-UI"
+      ]
+    }
+  ],
+  "explicit_exclusions": [
+    "replacing-ChromiumOS-Ash-or-Chrome-with-KDE-Plasma",
+    "replacing-ChromiumOS-repo-GN-Ninja-Portage-or-board-build-workflows",
+    "treating-KDE-browser-shell-as-the-Chromium-browser-source-tree",
+    "automatic-source-execution-installation-flashing-or-signing",
+    "unmatched-Qt-WebEngine-and-Chromium-revision-pairings"
+  ]
+}
