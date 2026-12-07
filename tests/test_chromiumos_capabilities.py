@@ -14,10 +14,13 @@ PROBE = REPO / "scripts" / "chromiumos-capabilities.sh"
 class CapabilityProbeTests(unittest.TestCase):
     def run_probe(self, root: Path, arch: str = "test-arch") -> dict:
         env = os.environ.copy()
+        isolated_bin = root / "empty-bin"
+        isolated_bin.mkdir(exist_ok=True)
+        env["PATH"] = str(isolated_bin)
         env["CHROMEOS_STAGE3_ROOT"] = str(root)
         env["CHROMEOS_STAGE3_ARCH"] = arch
         result = subprocess.run(
-            ["bash", str(PROBE)], check=True, capture_output=True,
+            ["/bin/bash", str(PROBE)], check=True, capture_output=True,
             text=True, env=env,
         )
         payload = json.loads(result.stdout)
@@ -48,13 +51,12 @@ class CapabilityProbeTests(unittest.TestCase):
                 path = fake_bin / command
                 path.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
                 path.chmod(0o755)
-            env_path = os.environ.get("PATH", "")
             env = os.environ.copy()
-            env["PATH"] = f"{fake_bin}:{env_path}"
+            env["PATH"] = str(fake_bin)
             env["CHROMEOS_STAGE3_ROOT"] = str(root)
             env["CHROMEOS_STAGE3_ARCH"] = "x86_64-fixture"
             result = subprocess.run(
-                ["bash", str(PROBE)], check=True, capture_output=True,
+                ["/bin/bash", str(PROBE)], check=True, capture_output=True,
                 text=True, env=env,
             )
             data = json.loads(result.stdout)
