@@ -9,11 +9,25 @@
 #include <QLabel>
 #include <QMessageBox>
 #include <QTreeWidget>
+#include <QStandardPaths>
+#include <stdexcept>
 #include <QVBoxLayout>
 #include <QWidget>
 
 namespace
 {
+QString metadataPath(const QString &name)
+{
+    const auto installed = QStandardPaths::locate(
+        QStandardPaths::GenericDataLocation,
+        QStringLiteral("chromiumos-kde-control-plane/") + name,
+        QStandardPaths::LocateFile);
+    if (!installed.isEmpty()) {
+        return installed;
+    }
+    return QCoreApplication::applicationDirPath() + QStringLiteral("/") + name;
+}
+
 QJsonObject loadObject(const QString &path)
 {
     QFile file(path);
@@ -58,10 +72,9 @@ int main(int argc, char **argv)
     KAboutData::setApplicationData(aboutData);
 
     try {
-        const QString dataDir = QCoreApplication::applicationDirPath();
-        const auto kde = loadObject(dataDir + QStringLiteral("/kde-source-engines.json"));
-        const auto qt = loadObject(dataDir + QStringLiteral("/qt-source-engines.json"));
-        const auto kport = loadObject(dataDir + QStringLiteral("/kport.json"));
+        const auto kde = loadObject(metadataPath(QStringLiteral("kde-source-engines.json")));
+        const auto qt = loadObject(metadataPath(QStringLiteral("qt-source-engines.json")));
+        const auto kport = loadObject(metadataPath(QStringLiteral("kport.json")));
 
         QWidget window;
         window.setWindowTitle(i18n("ChromiumOS Stage3 — KDE Integration Explorer"));
