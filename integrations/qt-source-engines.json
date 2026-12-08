@@ -148,5 +148,11 @@
     "chromium-browser-git-source-to-qt",
     "chromiumos-git-source-to-qt"
   ],
-  "embedded_web_engine_policy": "Qt-WebEngine-only-primary-Qt-browser-engine-QtCef-and-QmlWeb-not-interchangeable"
+  "embedded_web_engine_policy": "Qt-WebEngine-only-primary-Qt-browser-engine-QtCef-and-QmlWeb-not-interchangeable",
+  "migration_reverse_engineering_registry": "integrations/migration-reverse-engineering-engine.json",
+  "migration_reverse_engineering_consumers": [
+    "chromium-browser-git-source-to-qt",
+    "chromiumos-git-source-to-qt"
+  ],
+  "migration_reverse_engineering_policy": "read-only-analysis-first-reviewable-adapters-three-profiles-no-blind-rewrite"
 }
