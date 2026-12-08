@@ -8,7 +8,7 @@
     "default_branch": "main",
     "integration_branch": "feat/chromiumos-stage3-reference-target",
     "integration_manifest": "integrations/chromiumos-stage3.json",
-    "pinned_commit": "078ba1cced10f9480335217de787d075cc831158",
+    "pinned_commit": "a32c96bb4dc30e198d37d3d5dc06324a7b2f117c",
     "upstream_neon": "https://invent.kde.org/neon"
   },
   "defaults": {
