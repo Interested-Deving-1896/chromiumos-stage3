@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "integration_id": "unified-platform-build-orchestration",
+  "project": "chromiumos-stage3",
+  "status": "architecture-contract-and-offline-validation",
+  "participants": {
+    "chromiumos_stage3": {
+      "role": "chromiumos-platform-adapter-and-target-profile",
+      "authority": [
+        "chromiumos-manifest-integration",
+        "board-target-selection",
+        "native-portage-ebuild-build-graph-adaptation",
+        "kernel-image-and-release-integration-contracts"
+      ],
+      "must_not_claim": [
+        "replacement-for-upstream-chromiumos-build-infrastructure"
+      ]
+    },
+    "bdfs": {
+      "repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "role": "blended-unified-namespace-and-artifact-lifecycle",
+      "authority": [
+        "immutable-source-and-artifact-identity",
+        "quarantine-and-qualification",
+        "content-addressed-storage",
+        "provenance-and-sbom",
+        "rootfs-and-dm-verity-artifact-metadata"
+      ],
+      "must_not_do": [
+        "silently-replace-board-sysroots-or-portage",
+        "make-mutable-btrfs-state-a-boot-or-recovery-dependency"
+      ]
+    },
+    "kport": {
+      "repository": "https://github.com/Interested-Deving-1896/KPort",
+      "role": "package-target-catalog-and-hardware-compatibility-adapter",
+      "authority": [
+        "downstream-package-metadata",
+        "dependency-and-feature-metadata",
+        "cpu-gpu-tpu-npu-compatibility-descriptors",
+        "supported-target-catalog"
+      ],
+      "must_not_do": [
+        "replace-chromiumos-portage-ebuild",
+        "install-pacstall-packages-directly-into-chromiumos-system-root",
+        "publish-or-promote-bdfs-artifacts"
+      ]
+    },
+    "kde_neon_editions": {
+      "repository": "https://github.com/Interested-Deving-1896/kde-neon-editions",
+      "role": "kde-qt-source-lineage-and-developer-reference",
+      "authority": [
+        "neon-edition-source-locks",
+        "qt-and-kde-source-recipes",
+        "kde-qt-abi-and-package-metadata",
+        "developer-and-test-fixtures"
+      ],
+      "must_not_do": [
+        "supply-a-neon-rootfs-as-chromiumos",
+        "override-chromiumos-board-toolchain-or-system-package-authority"
+      ]
+    },
+    "linux_distros_build_pipeline": {
+      "repository": null,
+      "role": "future-cross-distribution-build-orchestrator-monorepo",
+      "status": "planned-not-yet-integrated",
+      "authority": [
+        "shared-build-plan-and-target-matrix",
+        "distribution-specific-adapter-orchestration",
+        "common-provenance-and-artifact-contracts"
+      ],
+      "must_not_do": [
+        "flatten-distro-specific-package-managers-or-boot-models",
+        "assume-chromiumos-is-a-generic-linux-rootfs"
+      ]
+    }
+  },
+  "orchestration": {
+    "control_plane": "one-versioned-build-plan-coordinates-specialist-engines; it does not execute privileged host operations itself",
+    "data_plane": "isolated-distribution-and-board-specific-builders",
+    "artifact_plane": "BDFS Blended Unified Namespace with quarantine-verify-qualify-publish lifecycle",
+    "package_metadata_plane": "KPort catalog metadata plus native distribution package-manager adapters",
+    "source_plane": "immutable source, package snapshot, patchset and toolchain locks",
+    "build_stages": [
+      "resolve-and-lock-sources",
+      "select-distribution-board-architecture-and-release-profile",
+      "resolve-native-dependency-graph-and-package-manager-adapter",
+      "provision-disposable-board-matched-sysroot-and-toolchain",
+      "build-qt-and-kde-components-from-selected-neon-source-lineage",
+      "build-platform-services-and-kernel-through-native-target-adapters",
+      "assemble-rootfs-and-bootable-image-through-native-image-adapter",
+      "generate-provenance-sbom-and-integrity-metadata",
+      "qualify-artifacts-and-board-compatibility-in-bdfs",
+      "run-boot-update-recovery-and-regression-qualification",
+      "promote-identical-qualified-artifact-without-rebuild"
+    ],
+    "chromiumos_native_adapters": {
+      "package_graph": "Portage/eBuild remains authoritative; KPort may provide reviewed metadata or downstream package catalog input but cannot replace ebuild dependency resolution",
+      "board_configuration": "ChromiumOS board overlays, profiles and target configs remain authoritative",
+      "sysroots_and_toolchains": "created and selected by board-matched native build adapter; disposable, pinned and isolated",
+      "kernel": "selected through a versioned provider contract and must pass ChromiumOS config, ABI, module, firmware and board compatibility gates",
+      "image_assembly": "native ChromiumOS image/rootfs/partition and slot tooling remains authoritative",
+      "verified_boot": "native verified-boot policy and signing boundary remains authoritative; signing stays disabled until separately approved",
+      "release": "native update, recovery, rollback, channel metadata and promotion tooling remains authoritative"
+    },
+    "neon_channel_source_mapping": {
+      "stable": "user",
+      "dev": "developer",
+      "beta": "testing",
+      "canary": "unstable"
+    },
+    "promotion": {
+      "same_artifact_only": true,
+      "rebuild_on_promotion": false,
+      "cross_lane_requires_identical_source_lock_and_build_provenance": true
+    }
+  },
+  "interfaces": {
+    "build_plan_schema": "schemas/platform-build-plan.schema.json",
+    "source_lock": "immutable-commit-tarball-package-snapshot-and-toolchain-digests",
+    "dependency_graph": "native-package-manager-graph-plus-normalized-cross-distro-metadata",
+    "artifact_exchange": "versioned-BDFS-descriptors-only",
+    "kport_exchange": "static-untrusted-package-hardware-and-feature-metadata; BDFS-and-native-adapter-revalidate",
+    "neon_exchange": "edition-resolved-Qt-KDE-source-locks-and-build-recipe-inputs",
+    "pipeline_exchange": "future-monorepo-adapter-contract; no live endpoint assumed"
+  },
+  "security": {
+    "fail_closed_on_missing_provenance_or_compatibility": true,
+    "no_moving_refs_in_release_builds": true,
+    "no_execution_of_unreviewed_pacscripts_or_upstream_bootstrap_scripts": true,
+    "no_shared_privileged_credentials_between_repositories": true,
+    "build_workers_are_ephemeral_unprivileged_and_target_isolated": true,
+    "host_and_device_mutation_disabled": true,
+    "firmware_flashing_disabled": true,
+    "production_vboot_signing_disabled": true,
+    "enrollment_and_production_release_disabled": true,
+    "automatic_installation_disabled": true,
+    "legacy_stage3_build_script_must_remain_disabled": true
+  },
+  "implementation_gates": {
+    "phase_0_contract_and_static_validation": "in-progress",
+    "phase_1_cross_project_schema_and_adapter_conformance": "not-started",
+    "phase_2_read_only_source_and_dependency_resolution": "not-started",
+    "phase_3_unprivileged_reproducible_component_builds": "not-started",
+    "phase_4_board_sysroot_kernel_and_image_builds": "not-started",
+    "phase_5_bdfs_artifact_qualification_and_reproducibility": "not-started",
+    "phase_6_boot_update_recovery_and_board_qualification": "not-started",
+    "phase_7_signing_and_production_release": "disabled-requires-separate-authorization"
+  }
+}
