@@ -4,8 +4,11 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from validate_migration_reverse_engineering_engine import validate
+import importlib.util
+SPEC = importlib.util.spec_from_file_location("mree_validator", ROOT / "scripts/validate-migration-reverse-engineering-engine.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+validate = MODULE.validate
 
 class MigrationReverseEngineeringEngineTests(unittest.TestCase):
     @classmethod
