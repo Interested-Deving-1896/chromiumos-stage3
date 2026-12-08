@@ -123,9 +123,6 @@
     "chromiumos-git-source-to-kde": [
       "qt-webengine"
     ],
-    "headless-chromium-automation": [
-      "qt-webengine"
-    ],
     "qtcef": [
       "historical-reference-only-no-enabled-pipeline"
     ],
