@@ -25,7 +25,7 @@ assert "neon-edition-source-locks" in participants["kde_neon_editions"]["authori
 
 native = contract["orchestration"]["chromiumos_native_adapters"]
 for key in ("package_graph", "board_configuration", "image_assembly", "verified_boot", "release"):
-    assert "remains authoritative" in native[key], key
+    assert ("remains authoritative" in native[key] or "remain authoritative" in native[key]), key
 assert contract["orchestration"]["promotion"]["same_artifact_only"] is True
 assert contract["orchestration"]["promotion"]["rebuild_on_promotion"] is False
 
