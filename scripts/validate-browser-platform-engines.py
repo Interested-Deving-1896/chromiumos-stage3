@@ -44,7 +44,7 @@ def validate(registry, lacros):
         errors.append("ChromeOS AutoStart must remain quarantined")
     if by_id.get("linux-chromeos-kernel", {}).get("status") != "historical-and-board-specific-reference-quarantine":
         errors.append("downstream kernel must remain quarantined")
-    if "ChromeOS-AutoStart-is-not-a-deployment-or-startup-engine" not in registry.get("explicit_exclusions", []):
+    if "chromeos-autostart-is-not-a-deployment-or-startup-engine" not in registry.get("explicit_exclusions", []):
         errors.append("ChromeOS AutoStart deployment exclusion missing")
     required_pipelines = {
         "chromium-browser-git-source-to-qt",
