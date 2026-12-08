@@ -29,7 +29,7 @@
       "device-flashing-enrollment-or-production-signing",
       "unreviewed-execution-of-KPort-scripts-or-workflows"
     ],
-    "status": "contract-and-fixture-validation-only",
+    "status": "pinned-reference-metadata-only",
     "risk": "medium",
     "notes": "KPort is a downstream package/component consumer, not a ChromiumOS image builder. Its native Pacstall/KDE Neon package semantics remain distinct from ChromiumOS Portage/eBuild. Any shared source lifecycle must preserve BDFS provenance and typed artifact boundaries; no package-manager or OS-image conflation is permitted.",
     "bidirectional_bdfs_exchange": {
