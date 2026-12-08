@@ -36,12 +36,19 @@
       "protocol": "1.0",
       "stage3_to_bdfs": "source-snapshot artifact-candidate and rootfs-metadata-candidate submissions",
       "bdfs_to_stage3": "qualification-result verified-artifact-descriptor and provenance-reference responses",
-      "kport_to_bdfs": "untrusted package dependency hardware-compatibility and target-requirement metadata",
+      "kport_to_bdfs": "static-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata-for-BDFS-revalidation",
       "kport_to_stage3": "reviewed target-compatibility and artifact-consumption feedback",
-      "authority_rule": "BDFS revalidates KPort returns and alone controls namespace object identity and trust promotion"
+      "authority_rule": "BDFS revalidates KPort returns and alone controls namespace object identity and trust promotion",
+      "bdfs_to_kport": "verified-BDFS-artifact-descriptors-and-provenance-for-supported-KPort-targets"
     },
     "namespace_target": "BDFS Blended Unified Namespace",
-    "namespace_target_id": "bdfs-blended-unified-namespace"
+    "namespace_target_id": "bdfs-blended-unified-namespace",
+    "bdfs_implementation": {
+      "repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "revision": "7e38f8ab69b4bf7f010f5d03a8be1f260a7b3fd2",
+      "namespace_model": "BTRFS-upper-plus-DwarFS-lower-blended-filesystem",
+      "mount_owner": "BDFS"
+    }
   },
   "policy": {
     "automatic_build": false,
