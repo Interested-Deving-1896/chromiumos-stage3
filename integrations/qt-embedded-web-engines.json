@@ -28,7 +28,7 @@
       "observed_commit_date": "2025-08-19",
       "observed_chromium_base": "134.0.6998.208",
       "observed_chromium_security_patch_level": "139.0.7258.67",
-      "upstream_observation": "The canonical qt/qtwebengine parent had newer commits on 2026-12-07; this owned fork is stale relative to its parent and must be refreshed before adoption.",
+      "upstream_observation": "Read-only snapshot 2026-12-08: canonical qt/qtwebengine dev at 486388002b34b70dbfe16ddabb034312a3712d13 is 655 commits ahead and zero behind the owned fork head 00492b7d4f895901e19476ac7373409daba488c7 (the merge base). Canonical CHROMIUM_VERSION reports 146.0.7680.216; the owned fork reports 134.0.6998.208 with security patches through 139.0.7258.67. The fork head is an ancestor, not a demonstrated downstream-only patch set. Full source, patch, dependency, license and security audit remains required.",
       "role": "primary-supported-Qt-browser-engine-and-embedding-API-candidate",
       "relationship": "Qt-WebEngine-controls-the-Chromium-snapshot-and-Qt-specific-patchset; consume-the-matched-release-pair-only",
       "license": "BSD-3-Clause-repository-metadata-with-REUSE-and-Chromium-third-party-license-inventory; verify-all-component-notices-before-redistribution",
@@ -39,7 +39,8 @@
         "refresh-owned-fork-from-canonical-Qt-upstream",
         "pin-all-Qt-module-dependencies-and-toolchain",
         "audit-REUSE-LICENSES-and-Chromium-third-party-notices",
-        "verify-Chromium-security-fixes-against-current-upstream"
+        "verify-Chromium-security-fixes-against-current-upstream",
+        "refresh-on-a-separate-review-branch-without-force-updating-dev"
       ],
       "risks": [
         "observed-fork-is-stale",
