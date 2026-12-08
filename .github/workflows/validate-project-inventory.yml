@@ -57,6 +57,11 @@ on:
       - "integrations/kport.json"
       - "integrations/owned-chromium-repositories.json"
       - "integrations/desktop-session-engines.json"
+      - "integrations/browser-platform-engines.json"
+      - "integrations/lacros-lifecycle.json"
+      - "docs/chromiumos-browser-firmware-kernel-and-lacros.md"
+      - "scripts/validate-browser-platform-engines.py"
+      - "tests/test_browser_platform_engines.py"
       - "docs/owned-chromium-desktop-integration.md"
       - "scripts/validate-desktop-session-engines.py"
       - "tests/test_desktop_session_engines.py"
@@ -105,6 +110,8 @@ jobs:
         run: python3 scripts/validate-upstream-ecosystem.py
       - name: Validate owned Chromium and desktop session integration
         run: python3 scripts/validate-desktop-session-engines.py
+      - name: Validate browser/platform and Lacros lifecycle contracts
+        run: python3 scripts/validate-browser-platform-engines.py
       - name: Install Qt 6 and KDE Frameworks build dependencies
         run: |
           sudo apt-get update
@@ -129,3 +136,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_upstream_ecosystem.py' -v
       - name: Test owned Chromium and desktop session integration
         run: python3 -m unittest discover -s tests -p 'test_desktop_session_engines.py' -v
+      - name: Test browser/platform and Lacros lifecycle contracts
+        run: python3 -m unittest discover -s tests -p 'test_browser_platform_engines.py' -v
