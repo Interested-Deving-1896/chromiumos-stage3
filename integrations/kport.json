@@ -53,7 +53,7 @@
       "repository": "https://github.com/Interested-Deving-1896/KPort",
       "pull_request": 101,
       "branch": "feat/bdfs-metadata-bridge",
-      "revision": "d3da150997ece6ee122531b1396b9a23a058909c",
+      "revision": "c236e52b15cd6db268a233a3e0f843d3ab283854",
       "paths": [
         "scripts/bdfs-namespace-bridge.py",
         "tests/test_bdfs_namespace_bridge.py",
@@ -63,7 +63,7 @@
         "kport_to_bdfs": "static literal pacscript metadata; quarantined; explicit confirmation; immutable source revision",
         "bdfs_to_kport": "eligible and license-reviewed verified-artifact-descriptor JSON only"
       },
-      "status": "draft-adapter-pending-CI-and-review"
+      "status": "draft-adapter-fixture-CI-passed-review-pending"
     }
   },
   "policy": {
