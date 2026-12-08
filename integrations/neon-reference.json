@@ -8,7 +8,7 @@
     "default_branch": "main",
     "integration_branch": "feat/chromiumos-stage3-reference-target",
     "integration_manifest": "integrations/chromiumos-stage3.json",
-    "pinned_commit": "PENDING_FINAL_NEON_BRANCH_HEAD",
+    "pinned_commit": "a15c3aae3c56e6d4c2d0c7374cb726456aed84c5",
     "upstream_neon": "https://invent.kde.org/neon"
   },
   "defaults": {
@@ -47,5 +47,5 @@
     "qtwebengine_chromium_pairing_must_match_exact_release": true,
     "chromiumos_ash_chrome_and_verified_boot_authority_preserved": true
   },
-  "status": "draft-pinned-contract-validation-pending"
+  "status": "draft-contract-pinned-to-neon-integration-branch-not-production-enabled"
 }
