@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "integration_id": "kde-neon-reference-host",
+  "purpose": "Use KDE Neon Developer Edition Stable as the default host-side reference, planning, templating and primary test environment for Qt6/KDE6 ChromiumOS-stage3 development.",
+  "upstream": {
+    "repository": "https://github.com/Interested-Deving-1896/kde-neon-editions",
+    "default_branch": "main",
+    "integration_branch": "feat/chromiumos-stage3-reference-target",
+    "integration_manifest": "integrations/chromiumos-stage3.json",
+    "pinned_commit": "PENDING_FINAL_NEON_BRANCH_HEAD",
+    "upstream_neon": "https://invent.kde.org/neon"
+  },
+  "defaults": {
+    "edition": "neon-developer-stable",
+    "host_baseline": "KDE Neon Developer Edition Stable",
+    "desktop": "KDE-Plasma-6-KF6",
+    "toolkit": "Qt-6",
+    "qt_browser_engine": "Qt-WebEngine-with-matched-Chromium-snapshot"
+  },
+  "matrix": {
+    "primary": [
+      "neon-developer-stable"
+    ],
+    "regression": [
+      "neon-testing",
+      "neon-user"
+    ],
+    "forward_compatibility": [
+      "neon-developer-unstable"
+    ]
+  },
+  "responsibilities": {
+    "neon": "host-development-environment-desktop-frameworks-templates-and-host-side-packaging",
+    "chromiumos_stage3": "canonical-ChromiumOS-source-manifest-boards-toolchains-Portage-image-and-release-workflows",
+    "bdfs": "BDFS-Blended-Unified-Namespace-source-provenance-integrity-and-artifact-qualification",
+    "kport": "downstream-package-and-compatibility-metadata-not-Portage-replacement"
+  },
+  "policies": {
+    "neon_is_not_chromiumos_base_image": true,
+    "no_copying_neon_rootfs_or_packages_into_chromiumos_without_board_sysroot_qualification": true,
+    "no_automatic_build_or_install": true,
+    "no_device_mutation_or_firmware_or_vboot_signing": true,
+    "no_privileged_neon_ci_runner_activation": true,
+    "no_production_secrets_or_signing_keys": true,
+    "bdfs_artifacts_must_be_independently_qualified": true,
+    "qtwebengine_chromium_pairing_must_match_exact_release": true,
+    "chromiumos_ash_chrome_and_verified_boot_authority_preserved": true
+  },
+  "status": "draft-pinned-contract-validation-pending"
+}
