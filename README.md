@@ -12,6 +12,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Adjacent project integration plan](docs/project-integration.md) and [pinned inventory](integrations/chromiumos-projects.json).
 - [Source and recovery acquisition policy](docs/source-and-recovery-acquisition.md), [source registry](integrations/source-acquisition.json), [source fetcher](scripts/acquire-current-sources.py), and quarantined recovery importer.
 - [Complete ChromiumOS source ingestion and Qt/QML/KDE downstream architecture](docs/chromiumos-qt-qml-kde-downstream.md), [machine-readable downstream policy](integrations/chromiumos-qt-qml-kde-downstream.json), and [complete source snapshot schema](schemas/chromiumos-source-snapshot.schema.json): full immutable `repo` manifest and Chromium `DEPS` graph, with KDE Plasma 6 / Qt 6 / QML as the intended Stage3 defaults.
+- [Gentoo KDE packaging, NodeGui, Node.qml, node-3d/qml and Canonic integration](docs/gentoo-kde-nodegui-node-qml-canonic.md) with [machine-readable source roles and safety contract](integrations/gentoo-kde-nodegui-node-qml-canonic.json).
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
@@ -51,9 +52,7 @@ This repository is maintained at [Interested-Deving-1896/chromiumos-stage3](http
 
 Qt WebEngine is the primary Qt browser-engine path but the owned fork requires refresh against canonical Qt upstream. QtCef is a separate, legacy Windows/CEF sample and remains quarantined; QmlWeb is an older JavaScript QML-in-browser compatibility layer, not a browser engine. Neither is automatically built, installed or launched.
 
-
 - [Migration & Reverse Engineering Engine](docs/migration-reverse-engineering-engine.md) with [machine-readable pipeline contract](integrations/migration-reverse-engineering-engine.json). MREE maps canonical Chromium and ChromiumOS source into reviewable Qt 6/KDE 6 frontend, native-service backend-adapter and headless profiles; it does not blindly rewrite source or replace native build/runtime authority.
-
 
 The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. Stage3↔BDFS exchange is bidirectional, and KPort returns package/dependency and hardware-compatibility metadata for BDFS revalidation; the current implementation is contract- and fixture-tested, not a live connector.
 
