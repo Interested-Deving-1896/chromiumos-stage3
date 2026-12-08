@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "integration_id": "gentoo-kde-nodegui-node-qml-canonic",
+  "status": "architecture-contract-and-source-triage",
+  "purpose": "Integrate Gentoo KDE packaging knowledge and selected Node.js/Qt/QML application technologies into the Qt6/QML/KDE6 ChromiumOS-stage3 downstream without confusing package references, UI frameworks, browser prototypes or production browser engines.",
+  "sources": [
+    {
+      "id": "gentoo-kde-wiki",
+      "role": "packaging-and-operations-reference",
+      "url": "https://wiki.gentoo.org/wiki/KDE",
+      "canonicality": "Gentoo wiki",
+      "target_use": [
+        "Plasma-6-profile-and-USE-flag-guidance",
+        "Qt6-KF6-KDE-Gear-package-dependency-map",
+        "graphics-Wayland-DRM-and-session-prerequisites"
+      ],
+      "constraints": [
+        "not-a-ChromiumOS-build-recipe",
+        "validate-every-ebuild-against-ChromiumOS-eclasses-board-sysroot-and-toolchain"
+      ]
+    },
+    {
+      "id": "gentoo-kde-testing-overlay",
+      "role": "experimental-KDE-ebuild-reference",
+      "url": "https://github.com/gentoo/kde",
+      "official_remote": "https://gitweb.gentoo.org/proj/kde.git",
+      "mirror": "https://github.com/Interested-Deving-1896/kde-gentoo-overlay-mirror",
+      "constraints": [
+        "official-Gentoo-overlay-is-source-authority",
+        "owned-repository-is-verified-replica-only",
+        "no-blanket-overlay-import",
+        "review-live-ebuilds-masks-keywords-USE-flags-and-licenses"
+      ]
+    },
+    {
+      "id": "nodegui",
+      "role": "optional-NodeJS-native-widget-application-framework",
+      "upstream": "https://github.com/nodegui/nodegui",
+      "fork": "https://github.com/Interested-Deving-1896/nodegui",
+      "technology": [
+        "Node.js",
+        "Qt6",
+        "native-Qt-widgets",
+        "CSS-like-styling"
+      ],
+      "status": "candidate-requires-fork-diff-and-Qt6-ABI-qualification",
+      "constraints": [
+        "not-QML",
+        "not-Plasma-shell",
+        "build-native-components-from-reviewed-source",
+        "audit-npm-lockfiles-and-lifecycle-scripts"
+      ]
+    },
+    {
+      "id": "node-3d-qml",
+      "role": "preferred-NodeJS-to-QML-interoperation-prototype",
+      "upstream": "https://github.com/node-3d/qml",
+      "fork": "https://github.com/Interested-Deving-1896/qml",
+      "technology": [
+        "Qt6.8.0",
+        "Node-API-N-API",
+        "offscreen-QML",
+        "OpenGL-texture-bridge"
+      ],
+      "status": "prototype-candidate-not-production-qualified",
+      "constraints": [
+        "pin-Qt-Node-ABI-and-graphics-stack",
+        "prefer-source-build-over-precompiled-binaries",
+        "verify-attestations-and-hashes",
+        "no-untrusted-QML-or-plugin-loading"
+      ]
+    },
+    {
+      "id": "trollixx-node-qml",
+      "role": "historical-NodeJS-QML-compatibility-research",
+      "upstream": "https://github.com/trollixx/node.qml",
+      "fork": "https://github.com/Interested-Deving-1896/node.qml",
+      "technology": [
+        "Qt5.5-development-snapshot",
+        "QML-plugin",
+        "C++-integration-library"
+      ],
+      "status": "quarantined-not-practical-use",
+      "license": "LGPL-3.0",
+      "constraints": [
+        "not-Qt6-compatible-by-assumption",
+        "no-runtime-dependency",
+        "research-only"
+      ]
+    },
+    {
+      "id": "canonic",
+      "role": "experimental-QML-browser-research",
+      "upstream": "https://github.com/canonic/canonic",
+      "fork": "https://github.com/Interested-Deving-1896/canonic",
+      "technology": [
+        "Qt",
+        "QML",
+        "WebAssembly"
+      ],
+      "status": "quarantined-security-research-only",
+      "license": "GPL-3.0",
+      "constraints": [
+        "missing-modern-browser-sandbox-controls",
+        "no-native-production-browser-use",
+        "no-arbitrary-web-or-QML-loading",
+        "not-a-Chromium-or-QtWebEngine-replacement"
+      ]
+    }
+  ],
+  "defaults": {
+    "desktop_session": "KDE-Plasma-6",
+    "declarative_ui": "Qt6-QML-QtQuick-Kirigami",
+    "KDE_frameworks": "KDE-Frameworks-6",
+    "embedded_browser": "Qt-WebEngine-version-matched-to-Chromium",
+    "optional_javascript_ui": "NodeGui-for-selected-standalone-native-widget-apps",
+    "optional_node_qml_bridge": "node-3d-qml-after-ABI-and-security-qualification"
+  },
+  "package_policy": {
+    "source_authority": "ChromiumOS-native-package-and-board-build-system",
+    "gentoo_overlay_policy": "reference-and-selective-qualified-ebuild-adaptation-only",
+    "require": [
+      "immutable-source-revision",
+      "canonical-remote-and-fork-ancestry",
+      "license-and-notice-inventory",
+      "target-eclass-and-ABI-review",
+      "board-sysroot-build",
+      "SBOM-and-provenance"
+    ],
+    "forbidden": [
+      "blind-overlay-import",
+      "unreviewed-ebuild-execution",
+      "unreviewed-npm-lifecycle-scripts",
+      "opaque-prebuilt-runtime-binaries"
+    ]
+  },
+  "security": {
+    "canonic_native_runtime": "disabled",
+    "arbitrary_remote_qml": "disabled",
+    "untrusted_plugins": "disabled",
+    "npm_install_scripts_during_discovery": "disabled",
+    "third_party_hooks_during_discovery": "disabled",
+    "device_mutation": "disabled",
+    "firmware_flashing": "disabled",
+    "production_vboot_signing": "disabled",
+    "production_enrollment": "disabled"
+  },
+  "phases": [
+    "read-only-upstream-and-fork-audit",
+    "Gentoo-KDE-package-map",
+    "NodeGui-and-node-3d-qml-isolated-build-qualification",
+    "historical-and-browser-research-quarantine",
+    "unprivileged-prototypes",
+    "ChromiumOS-board-sysroot-qualification",
+    "BDFS-source-and-artifact-provenance-publication"
+  ]
+}
