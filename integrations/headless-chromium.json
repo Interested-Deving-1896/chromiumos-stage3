@@ -27,24 +27,50 @@
       "role": "upstream-native-browser-runtime-and-protocol",
       "source": "https://chromium.googlesource.com/chromium/src",
       "status": "canonical",
-      "allowed_use": ["headless page rendering", "DOM and metadata inspection", "screenshots", "PDF rendering", "automated browser tests"],
-      "qualification": ["immutable Chromium revision", "matching browser binary and protocol client", "sandbox and process-isolation validation"]
+      "allowed_use": [
+        "headless page rendering",
+        "DOM and metadata inspection",
+        "screenshots",
+        "PDF rendering",
+        "automated browser tests"
+      ],
+      "qualification": [
+        "immutable Chromium revision",
+        "matching browser binary and protocol client",
+        "sandbox and process-isolation validation"
+      ]
     },
     {
       "id": "puppeteer",
       "role": "primary-javascript-automation-client",
       "source": "https://pptr.dev/",
       "status": "supported-client-candidate",
-      "allowed_use": ["CDP automation", "browser tests", "screenshots and PDFs"],
-      "qualification": ["lockfile-pinned dependencies", "browser/client version compatibility", "isolated test profile"]
+      "allowed_use": [
+        "CDP automation",
+        "browser tests",
+        "screenshots and PDFs"
+      ],
+      "qualification": [
+        "lockfile-pinned dependencies",
+        "browser/client version compatibility",
+        "isolated test profile"
+      ]
     },
     {
       "id": "playwright",
       "role": "alternative-automation-client",
       "source": "https://playwright.dev/",
       "status": "supported-client-candidate",
-      "allowed_use": ["CDP-compatible Chromium testing", "isolated browser contexts", "cross-browser test orchestration where explicitly needed"],
-      "qualification": ["lockfile-pinned dependencies", "browser/client version compatibility", "isolated test profile"]
+      "allowed_use": [
+        "CDP-compatible Chromium testing",
+        "isolated browser contexts",
+        "cross-browser test orchestration where explicitly needed"
+      ],
+      "qualification": [
+        "lockfile-pinned dependencies",
+        "browser/client version compatibility",
+        "isolated test profile"
+      ]
     },
     {
       "id": "headless-chrome-rust",
@@ -53,8 +79,17 @@
       "crate": "headless_chrome",
       "observed_documented_version": "1.0.22",
       "status": "optional-client-candidate",
-      "allowed_use": ["Rust-driven CDP browser tests", "DOM interaction", "screenshots and PDF workflows"],
-      "qualification": ["Cargo.lock pinning", "crate and transitive dependency audit", "explicit verified browser binary path", "no implicit unverified browser download in release or privileged CI"]
+      "allowed_use": [
+        "Rust-driven CDP browser tests",
+        "DOM interaction",
+        "screenshots and PDF workflows"
+      ],
+      "qualification": [
+        "Cargo.lock pinning",
+        "crate and transitive dependency audit",
+        "explicit verified browser binary path",
+        "no implicit unverified browser download in release or privileged CI"
+      ]
     },
     {
       "id": "browserless-remote-browser",
@@ -62,15 +97,36 @@
       "source": "https://www.browserless.io/",
       "reference_article": "https://www.browserless.io/blog/headless-chrome",
       "status": "optional-provider-adapter-not-required",
-      "allowed_use": ["explicitly configured remote browser sessions", "load-managed browser automation where policy permits"],
-      "qualification": ["user-provided endpoint and credentials", "secret-store-only credential handling", "data-residency and retention review", "network allowlist", "provider outage and rate-limit handling"]
+      "allowed_use": [
+        "explicitly configured remote browser sessions",
+        "load-managed browser automation where policy permits"
+      ],
+      "qualification": [
+        "user-provided endpoint and credentials",
+        "secret-store-only credential handling",
+        "data-residency and retention review",
+        "network allowlist",
+        "provider outage and rate-limit handling"
+      ]
     }
   ],
   "pipelines": {
-    "chromium-browser-git-source-to-qt": {"consumer": "host-side-Qt-browser-testing-and-rendering", "enabled": false},
-    "chromiumos-git-source-to-qt": {"consumer": "host-side-ChromiumOS-developer-and-test-automation", "enabled": false},
-    "chromium-browser-git-source-to-kde": {"consumer": "host-side-KDE-browser-testing-and-rendering", "enabled": false},
-    "chromiumos-git-source-to-kde": {"consumer": "host-side-KDE-ChromiumOS-developer-and-test-automation", "enabled": false}
+    "chromium-browser-git-source-to-qt": {
+      "consumer": "host-side-Qt-browser-testing-and-rendering",
+      "enabled": false
+    },
+    "chromiumos-git-source-to-qt": {
+      "consumer": "host-side-ChromiumOS-developer-and-test-automation",
+      "enabled": false
+    },
+    "chromium-browser-git-source-to-kde": {
+      "consumer": "host-side-KDE-browser-testing-and-rendering",
+      "enabled": false
+    },
+    "chromiumos-git-source-to-kde": {
+      "consumer": "host-side-KDE-ChromiumOS-developer-and-test-automation",
+      "enabled": false
+    }
   },
   "security": {
     "default_execution": "disabled-until-isolated-runner-qualified",
@@ -98,6 +154,17 @@
   "validation": {
     "contract_only": true,
     "runtime_smoke_test_enabled": false,
-    "runtime_enablement_requires": ["pinned browser binary and SHA-256", "SBOM and license review", "sandboxed unprivileged runner", "loopback-only CDP test", "network and filesystem isolation tests", "bounded resource and timeout tests", "browser process cleanup tests"]
-  }
+    "runtime_enablement_requires": [
+      "pinned browser binary and SHA-256",
+      "SBOM and license review",
+      "sandboxed unprivileged runner",
+      "loopback-only CDP test",
+      "network and filesystem isolation tests",
+      "bounded resource and timeout tests",
+      "browser process cleanup tests"
+    ]
+  },
+  "migration_reverse_engineering_registry": "integrations/migration-reverse-engineering-engine.json",
+  "migration_reverse_engineering_consumer": "headless-chromium-automation",
+  "migration_reverse_engineering_policy": "headless-profile-consumes-pinned-Chromium-artifacts-through-isolated-CDP-adapters"
 }
