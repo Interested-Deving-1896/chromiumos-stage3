@@ -48,3 +48,17 @@ Live adapter implementation requires the actual BDFS Blended Unified Namespace A
 
 - **BDFS → KPort:** BDFS provides verified artifact descriptors and provenance for supported downstream targets.
 - **KPort → BDFS:** KPort returns static package metadata (dependencies, USE flags, CPU/GPU/NPU requirements and target constraints). Pacscripts are parsed as data and never sourced or executed. BDFS validates these records before any acceptance.
+
+
+## Guarded file-based exchange adapter
+
+[`scripts/bdfs-namespace-publish.py`](../scripts/bdfs-namespace-publish.py) provides an explicit metadata-only publishing path after the read-only probe confirms an existing BDFS blend mount. It requires `--confirm-write`, accepts only typed JSON records for the selected direction, refuses symlinked or missing exchange directories, creates new files exclusively (never overwrites), and writes no binaries or filesystem images.
+
+| Direction | Existing directory under the BDFS mount | Trust gate |
+|---|---|---|
+| Stage3 → BDFS | `exchange/stage3/inbound` | `quarantined` source/artifact/rootfs candidates |
+| BDFS → Stage3 | `exchange/stage3/outbound` | qualification/provenance responses |
+| BDFS → KPort | `exchange/kport/outbound` | verified/eligible artifact descriptors only |
+| KPort → BDFS | `exchange/kport/inbound` | quarantined package metadata only |
+
+The destination directories must be provisioned by the BDFS administrator; the adapter will not create them. A publish command writes only one JSON record and does not promote trust. BDFS remains responsible for validating inbound metadata and changing trust state. CI exercises all four safety boundaries with temporary fixture directories and a fake BDFS CLI; it does not write to a real BDFS mount.
