@@ -12,8 +12,10 @@ on:
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
       - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
       - "schemas/chromiumos-source-snapshot.schema.json"
       - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
       - "scripts/validate-chromiumos-qt-qml-kde.py"
       - "scripts/acquire-current-sources.py"
       - "scripts/test-acquire-current-sources.py"
@@ -30,8 +32,10 @@ on:
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
       - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
       - "schemas/chromiumos-source-snapshot.schema.json"
       - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
       - "scripts/validate-chromiumos-qt-qml-kde.py"
       - "scripts/acquire-current-sources.py"
       - "scripts/test-acquire-current-sources.py"
@@ -56,5 +60,7 @@ jobs:
         run: python3 scripts/validate-chromiumos-qt-qml-kde.py
       - name: Syntax-check source acquisition utility without running it
         run: python3 -m py_compile scripts/acquire-current-sources.py
+      - name: Validate Gentoo KDE and Node/QML integration JSON
+        run: python3 -m json.tool integrations/gentoo-kde-nodegui-node-qml-canonic.json > /dev/null
       - name: Test complete manifest project locking with temporary Git fixtures
         run: python3 scripts/test-acquire-current-sources.py
