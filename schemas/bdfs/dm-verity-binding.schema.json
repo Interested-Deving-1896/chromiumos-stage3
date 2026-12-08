@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/bdfs/dm-verity-binding.schema.json",
+  "title": "BDFS rootfs and dm-verity binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "hash_algorithm", "salt", "data_block_size", "hash_block_size", "data_size_bytes", "root_hash", "verity_tree_digest", "kernel_command_line_binding", "slot", "board", "release", "source_revision"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "hash_algorithm": {"enum": ["sha256", "sha512"]},
+    "salt": {"type": "string", "pattern": "^[0-9a-f]*$"},
+    "data_block_size": {"type": "integer", "minimum": 512},
+    "hash_block_size": {"type": "integer", "minimum": 512},
+    "data_size_bytes": {"type": "integer", "minimum": 1},
+    "root_hash": {"type": "string", "pattern": "^[0-9a-f]{64,128}$"},
+    "verity_tree_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "kernel_command_line_binding": {"type": "string", "minLength": 1},
+    "slot": {"enum": ["A", "B", "recovery", "unassigned"]},
+    "board": {"type": "string", "minLength": 1},
+    "release": {"type": "string", "minLength": 1},
+    "source_revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"}
+  }
+}
