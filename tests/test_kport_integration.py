@@ -30,7 +30,7 @@ class KPortIntegrationTests(unittest.TestCase):
         item = json.loads(MANIFEST.read_text(encoding="utf-8"))["integration"]
         self.assertEqual(item["namespace_target"], "BDFS Blended Unified Namespace")
         exchange = item["bidirectional_bdfs_exchange"]
-        for key in ("stage3_to_bdfs", "bdfs_to_stage3", "kport_to_bdfs", "kport_to_stage3", "authority_rule"):
+        for key in ("stage3_to_bdfs", "bdfs_to_stage3", "bdfs_to_kport", "kport_to_bdfs", "kport_to_stage3", "authority_rule"):
             self.assertTrue(exchange[key])
         self.assertIn("revalidates", exchange["authority_rule"])
 
