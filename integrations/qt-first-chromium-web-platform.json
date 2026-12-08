@@ -122,7 +122,10 @@
     "disposition": "refresh-required-review-branch-only-no-force-push-no-build",
     "qt_module_dependency_file": "dependencies.yaml",
     "canonical_qt_minimum_observed": "Qt 6.8 BuildInternals in top-level CMake",
-    "license_policy": "canonical-REUSE-and-per-file-SPDX-plus-Chromium-third-party-notices-authoritative-GitHub-repository-license-metadata-is-not-sufficient"
+    "license_policy": "canonical-REUSE-and-per-file-SPDX-plus-Chromium-third-party-notices-authoritative-GitHub-repository-license-metadata-is-not-sufficient",
+    "canonical_chromium_submodule_commit": "8fe71d05006c5a63af9a37705e565849de4793fb",
+    "fork_chromium_submodule_commit": "e94c0f365f3fb987670f082365628000bf59eb4d",
+    "submodule_update": "canonical-qt-webengine-src-3rdparty-gitlink-advances-from-owned-fork-gitlink"
   },
   "compatibility_tuple": [
     "qt-webengine-release-tag-and-source-commit",
