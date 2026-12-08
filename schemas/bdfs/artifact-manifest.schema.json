@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/bdfs/artifact-manifest.schema.json",
+  "title": "BDFS content-addressed artifact manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact_id", "sha256", "format", "architecture", "board", "release", "source_revision", "source_tree_digest", "license_status", "producer", "trust_state"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "artifact_id": {"type": "string", "minLength": 1},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "format": {"type": "string", "minLength": 1},
+    "architecture": {"type": "string", "minLength": 1},
+    "board": {"type": "string", "minLength": 1},
+    "release": {"type": "string", "minLength": 1},
+    "source_revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+    "source_tree_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "license_status": {"enum": ["reviewed", "pending", "rejected"]},
+    "producer": {"type": "string", "minLength": 1},
+    "sbom_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "trust_state": {"enum": ["quarantined", "verified", "eligible"]}
+  }
+}
