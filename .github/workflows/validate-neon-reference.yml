@@ -1,0 +1,28 @@
+name: Validate KDE Neon reference contract
+
+on:
+  pull_request:
+    paths:
+      - "integrations/neon-reference.json"
+      - "scripts/validate-neon-reference.py"
+      - ".github/workflows/validate-neon-reference.yml"
+  push:
+    branches: ['**']
+    paths:
+      - "integrations/neon-reference.json"
+      - "scripts/validate-neon-reference.py"
+      - ".github/workflows/validate-neon-reference.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-neon-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate pinned Neon contract
+        run: python3 scripts/validate-neon-reference.py
