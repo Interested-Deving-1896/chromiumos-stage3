@@ -59,3 +59,6 @@ The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. St
 The Stage3 BDFS integration is pinned to the BDFS blended filesystem implementation and recognizes its kernel `bdfs_blend` and userspace FUSE-overlay backends. Stage3 only inspects an existing BDFS-managed mount; it does not mount, unmount or mutate the namespace.
 
 The optional BDFS exchange publisher writes only typed JSON metadata into pre-existing BDFS namespace exchange directories, and only with an explicit `--confirm-write` flag. It never overwrites records or promotes quarantined data.
+
+
+- [Ash, Aura, MUS/Mash, Pychrome and ChromiumOS serving-build integration](docs/ash-aura-mus-pychrome-serving-builds.md) with [machine-readable architecture and safety contract](integrations/ash-aura-mus-pychrome-serving-builds.json). Ash remains the separately selectable ChromeOS compatibility shell while Plasma 6 is the Stage3 default; Aura remains a Chromium windowing foundation; MUS/Mash is historical; Pychrome is a license-unverified PyQt5 browser prototype in quarantine; Chromium Dash serving builds are a read-only device/build reference, not a source manifest or flashing authorization.
