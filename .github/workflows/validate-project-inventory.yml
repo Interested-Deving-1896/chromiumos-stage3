@@ -67,6 +67,11 @@ on:
   push:
     branches: [main]
     paths:
+      - "integrations/bdfs.json"
+      - "schemas/bdfs/**"
+      - "docs/bdfs-integration.md"
+      - "scripts/validate-bdfs-integration.py"
+      - "tests/test_bdfs_integration.py"
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
