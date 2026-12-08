@@ -30,7 +30,8 @@ class KDESourceEngineTests(unittest.TestCase):
         engine = next(item for item in data["engines"] if item["id"] == "chromiumos-git-source-to-kde")
         adapter = engine["kde_adapter"]
         self.assertIn("repo-GN-Ninja-Portage", adapter["native_build_authority"])
-        self.assertIn("does-not-replace-Ash", adapter["system_ui_policy"])
+        self.assertIn("KDE-Plasma-6-is-the-intended-default-Stage3-downstream-session", adapter["system_ui_policy"])
+        self.assertIn("Ash-remains-a-selectable-compatibility-session", adapter["system_ui_policy"])
 
 
 if __name__ == "__main__":
