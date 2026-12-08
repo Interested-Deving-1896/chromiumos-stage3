@@ -14,7 +14,8 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
-- [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json).
+- [BDFS Blended Unified Namespace integration](docs/bdfs-integration.md) with [Stage3 BDFS engine contract](integrations/bdfs.json), [source/artifact/dm-verity schemas](schemas/bdfs/), validator and fixture tests.
+- [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json) and bidirectional BDFS exchange.
 - [Chromium, GoogleChrome and ChromeOS upstream ecosystem](docs/chromium-googlechrome-chromeos-upstreams.md) with [allowlisted source catalog](integrations/upstream-ecosystem.json).
 - [Browser/platform and Lacros lifecycle audit](docs/chromiumos-browser-firmware-kernel-and-lacros.md), [pinned browser/platform registry](integrations/browser-platform-engines.json), and [Lacros lifecycle policy](integrations/lacros-lifecycle.json).
 - [Owned Chromium/ChromiumOS repository search inventory](integrations/owned-chromium-repositories.json) and [Qt/KDE desktop-session integration contract](integrations/desktop-session-engines.json), with security and pipeline mapping documented [here](docs/owned-chromium-desktop-integration.md).
@@ -49,3 +50,6 @@ Qt WebEngine is the primary Qt browser-engine path but the owned fork requires r
 
 
 - [Migration & Reverse Engineering Engine](docs/migration-reverse-engineering-engine.md) with [machine-readable pipeline contract](integrations/migration-reverse-engineering-engine.json). MREE maps canonical Chromium and ChromiumOS source into reviewable Qt 6/KDE 6 frontend, native-service backend-adapter and headless profiles; it does not blindly rewrite source or replace native build/runtime authority.
+
+
+The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. Stage3↔BDFS exchange is bidirectional, and KPort returns package/dependency and hardware-compatibility metadata for BDFS revalidation; the current implementation is contract- and fixture-tested, not a live connector.
