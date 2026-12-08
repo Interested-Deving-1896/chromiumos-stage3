@@ -31,11 +31,18 @@ class BDFSIntegrationTests(unittest.TestCase):
         self.assertTrue(target["mount_or_write_enabled"] is False)
         self.assertTrue(self.data["engine"]["namespace_layout"]["no_private_mountpoint_or_parallel_stage3_namespace"])
 
+    def test_bdfs_upstream_blend_implementation_is_pinned(self):
+        upstream = self.data["engine"]["upstream_implementation"]
+        self.assertEqual(upstream["repository"], "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework")
+        self.assertEqual(upstream["kernel_filesystem_type"], "bdfs_blend")
+        self.assertEqual(upstream["mount_owner"], "BDFS")
+        self.assertEqual(upstream["backends"], ["kernel-bdfs_blend", "userspace-fuse-overlayfs"])
+
     def test_bdfs_exchange_is_bidirectional(self):
         exchange = self.data["engine"]["bidirectional_exchange"]
         self.assertEqual(exchange["stage3_to_bdfs"]["direction"], "ChromiumOS-stage3 -> BDFS")
         self.assertEqual(exchange["bdfs_to_stage3"]["direction"], "BDFS -> ChromiumOS-stage3")
-        self.assertTrue(exchange["kport_exchange"]["bdfs_revalidates_all_kport_returns"])
+        self.assertTrue(exchange["kport_exchange"]["bdfs_revalidates_all_kport_returns"])\n        self.assertEqual(exchange["bdfs_to_kport"]["direction"], "BDFS -> KPort")\n        self.assertEqual(exchange["kport_to_bdfs"]["direction"], "KPort -> BDFS")
 
     def test_authority_boundaries_and_safety_gates(self):
         engine = self.data["engine"]
