@@ -58,8 +58,10 @@ def publish(args):
         flags |= os.O_NOFOLLOW
     data = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
     fd = None
+    created = False
     try:
         fd = os.open(target, flags, 0o600)
+        created = True
         with os.fdopen(fd, "wb") as stream:
             fd = None
             stream.write(data)
@@ -68,10 +70,11 @@ def publish(args):
     except OSError as exc:
         if fd is not None:
             os.close(fd)
-        try:
-            target.unlink()
-        except OSError:
-            pass
+        if created:
+            try:
+                target.unlink()
+            except OSError:
+                pass
         raise ValueError(f"cannot publish exchange record: {exc}") from exc
     return {"published": True, "direction": args.direction, "path": str(target), "bytes": len(data), "trust_state": payload["trust_state"]}
 
