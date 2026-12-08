@@ -10,7 +10,7 @@ def load(path):
 
 reference = load("integrations/neon-reference.json")
 assert reference["schema_version"] == 1
-assert reference["defaults"]["edition"] == "neon-developer-stable"
+assert reference["defaults"]["edition"] == "neon-developer"
 assert len(reference["upstream"]["pinned_commit"]) == 40
 
 matrix = load("integrations/chromiumos-neon-channel-matrix.json")
