@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Shared, non-executing integration contract for the user-owned Qt/KDE desktop and ChromeOS-session repositories across the Chromium Browser and ChromiumOS Git-Source-to-Qt/KDE pipelines.",
+  "policy": {
+    "source_mode": "metadata-and-reviewed-assets-only",
+    "build_from_these_repositories": false,
+    "run_upstream_installers": false,
+    "install_into_chromiumos_image": false,
+    "install_into_host_automatically": false,
+    "automatic_device_mutation": false,
+    "unverified_source_state": "quarantined",
+    "immutable_revision_required_for_any_future_build": true,
+    "license_and_provenance_review_required": true
+  },
+  "pipeline_consumers": {
+    "chromium-browser-git-source-to-qt": [
+      "union"
+    ],
+    "chromiumos-git-source-to-qt": [
+      "union",
+      "ChromeOS-kde",
+      "Chrome-OS-kde"
+    ],
+    "chromium-browser-git-source-to-kde": [
+      "union",
+      "ChromeOS-kde",
+      "Chrome-OS-kde"
+    ],
+    "chromiumos-git-source-to-kde": [
+      "union",
+      "ChromeOS-kde",
+      "Chrome-OS-kde"
+    ]
+  },
+  "repositories": [
+    {
+      "id": "union",
+      "full_name": "Interested-Deving-1896/union",
+      "url": "https://github.com/Interested-Deving-1896/union",
+      "default_branch": "master",
+      "observed_head": "6eb46c54e157949dcf2de7b2697610f46f36dee6",
+      "observed_head_date": "2026-06-09T11:04:51Z",
+      "role": "Qt 6 / KDE Frameworks style library for QtQuick and QtWidgets",
+      "license": "BSD-2-Clause per REUSE metadata; per-file SPDX verification required",
+      "classification": "candidate-qt-kde-ui-dependency",
+      "use": {
+        "chromium_browser": "optional UI styling only; not Chromium engine or browser source",
+        "chromiumos": "optional host-side Qt/KDE control-plane styling only; not ChromiumOS system UI"
+      },
+      "status": "metadata-pinned-not-built",
+      "notes": [
+        "CMake project requires Qt 6.9 and KDE Frameworks 6 components; dependency availability must be checked before enabling a build.",
+        "Do not vendor into Chromium or ChromiumOS source trees; consume as a separately versioned optional library."
+      ]
+    },
+    {
+      "id": "chromeos-session",
+      "full_name": "Interested-Deving-1896/chromeos-session",
+      "url": "https://github.com/Interested-Deving-1896/chromeos-session",
+      "default_branch": "master",
+      "observed_head": "18b26c4ab80e37208e08dcfcb4ff64c4a5274cc2",
+      "observed_head_date": "2023-01-06T03:22:23Z",
+      "role": "legacy GNU/Linux package exposing a ChromiumOS-flavoured browser binary as a desktop session",
+      "license": "BSD-3-Clause-style Chromium license text observed; verify complete notices and package provenance",
+      "classification": "security-quarantine-no-runtime-consumption",
+      "status": "quarantined-security-findings",
+      "findings": [
+        "README explicitly warns its lock function accepts arbitrary passwords/PINs and must not be used for sensitive data.",
+        "Debian postinst downloads a moving LAST_CHANGE artifact over HTTP and unpacks it as root under /opt/google.",
+        "The package uses privileged filesystem ownership changes and is amd64-only per its control metadata."
+      ],
+      "allowed_use": "read-only security research and design reference only",
+      "prohibited": [
+        "do not execute Makefile everything target (it invokes sudo dpkg install/purge)",
+        "do not execute debian maintainer scripts",
+        "do not install or package into ChromiumOS or host systems",
+        "do not use its session lock as an authentication boundary"
+      ]
+    },
+    {
+      "id": "ChromeOS-kde",
+      "full_name": "Interested-Deving-1896/ChromeOS-kde",
+      "url": "https://github.com/Interested-Deving-1896/ChromeOS-kde",
+      "default_branch": "master",
+      "observed_head": "8f73fc6cf040adb1e078929510b2b1b8010b33f5",
+      "observed_head_date": "2026-06-03T05:49:36Z",
+      "role": "KDE Plasma themes, Aurorae decoration, color schemes, Kvantum assets, layouts and wallpapers",
+      "license": "GPL-3.0 LICENSE observed; audit third-party assets separately",
+      "classification": "host-kde-theme-assets-candidate",
+      "status": "metadata-pinned-no-installer-execution",
+      "use": {
+        "chromium_browser": "optional theme reference for a KDE-hosted browser shell only",
+        "chromiumos": "optional theme assets for host-side developer control-plane only"
+      },
+      "findings": [
+        "install.sh can write under /usr/share when run as root and deletes existing matching theme paths before copying.",
+        "uninstall.sh recursively removes matching paths; do not run either script."
+      ],
+      "allowed_next_step": "extract and review individual assets, verify notices and package with collision-safe manifests and uninstall ownership records"
+    },
+    {
+      "id": "Chrome-OS-kde",
+      "full_name": "Interested-Deving-1896/Chrome-OS-kde",
+      "url": "https://github.com/Interested-Deving-1896/Chrome-OS-kde",
+      "default_branch": "master",
+      "observed_head": "b5ded062db870f9a2cabc18bb59052e7045fccb5",
+      "observed_head_date": "2019-12-10T13:34:14Z",
+      "role": "legacy Plasma/Latte layout, widget, theme and wallpaper configuration",
+      "license": "not detected in repository root; license and third-party asset provenance unresolved",
+      "classification": "historical-visual-reference-only",
+      "status": "historical-reference-no-install",
+      "findings": [
+        "Latte layout references third-party plasmoids, themes and a user-specific absolute icon path.",
+        "Latte Dock is legacy/obsolete in current Plasma environments; compatibility must be checked before any reuse."
+      ],
+      "allowed_next_step": "use screenshots/configuration as design inspiration only until assets, dependencies and licenses are qualified"
+    }
+  ]
+}
