@@ -11,6 +11,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Build status and safety gate](BUILDING.md): the legacy build remains disabled pending a secure, reproducible replacement.
 - [Adjacent project integration plan](docs/project-integration.md) and [pinned inventory](integrations/chromiumos-projects.json).
 - [Source and recovery acquisition policy](docs/source-and-recovery-acquisition.md), [source registry](integrations/source-acquisition.json), [source fetcher](scripts/acquire-current-sources.py), and quarantined recovery importer.
+- [Complete ChromiumOS source ingestion and Qt/QML/KDE downstream architecture](docs/chromiumos-qt-qml-kde-downstream.md), [machine-readable downstream policy](integrations/chromiumos-qt-qml-kde-downstream.json), and [complete source snapshot schema](schemas/chromiumos-source-snapshot.schema.json): full immutable `repo` manifest and Chromium `DEPS` graph, with KDE Plasma 6 / Qt 6 / QML as the intended Stage3 defaults.
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
