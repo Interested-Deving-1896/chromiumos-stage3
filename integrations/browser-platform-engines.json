@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Pinned, risk-classified references for ChromeOS-like Linux desktops, ChromeOS-derived Linux browser builds, firmware tooling, kernel trees and startup automation. This registry is discovery and qualification metadata; it does not authorize execution or deployment.",
+  "policy": {
+    "source_discovery": "explicit-and-auditable",
+    "build_inputs": "immutable-commit-license-and-provenance-review-required",
+    "automatic_clone": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_startup_command_execution": false,
+    "automatic_kernel_activation": false,
+    "automatic_firmware_flash": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "device_mutation": false,
+    "unverified_source_state": "quarantined",
+    "canonical_chromium_source": "https://chromium.googlesource.com/chromium/src",
+    "canonical_chromiumos_manifest": "https://chromium.googlesource.com/chromiumos/manifest"
+  },
+  "repositories": [
+    {
+      "id": "chromex-linux-desktop-shell",
+      "repository": "Interested-Deving-1896/ChromeX",
+      "url": "https://github.com/Interested-Deving-1896/ChromeX",
+      "revision": "38a47cb85ec73cac369415549fb761372967bc39",
+      "default_branch": "main",
+      "observed_commit_date": "2025-10-26T22:20:49Z",
+      "parent_repository": "catdeal3r/ChromeX",
+      "license": "NOASSERTION",
+      "role": "ChromeOS-inspired Linux desktop UX reference built with Quickshell on niri",
+      "status": "design-reference-only",
+      "risk": "medium",
+      "findings": [
+        "README describes the project as incomplete and says development is winding down",
+        "README says installation is TODO",
+        "README disclaims Google affiliation and frames design as aesthetic inspiration",
+        "not Chromium Browser source, ChromeOS source, or a supported ChromeOS system UI"
+      ],
+      "allowed_use": [
+        "read-only UX and layout research"
+      ],
+      "prohibited_use": [
+        "treating as ChromiumOS Ash or Chrome browser implementation",
+        "automatic build or deployment",
+        "copying assets without per-file license and provenance review"
+      ]
+    },
+    {
+      "id": "chromeos-linux-x11",
+      "repository": "Interested-Deving-1896/ChromeOS-Linux",
+      "url": "https://github.com/Interested-Deving-1896/ChromeOS-Linux",
+      "revision": "6bab0862ce2ec9169ac9dfba3128a11905c95f27",
+      "default_branch": "main",
+      "observed_commit_date": "2021-12-10T15:26:50Z",
+      "parent_repository": "Alex313031/ChromeOS-Linux",
+      "license": "GPL-3.0",
+      "role": "legacy Linux-hosted ChromiumOS system-UI/browser build reference",
+      "status": "historical-reference-only",
+      "risk": "high",
+      "findings": [
+        "README describes linux-chromeos running ChromiumOS system UI in an X11 window on Linux",
+        "last observed upstream fork commit is from 2021",
+        "build instructions use Chromium GN args and source layout; this is not the current canonical ChromiumOS platform build"
+      ],
+      "allowed_use": [
+        "historical architecture and build-configuration research"
+      ],
+      "prohibited_use": [
+        "production browser or OS package",
+        "assuming current security support or ABI compatibility",
+        "using as canonical Chromium/ChromiumOS source"
+      ]
+    },
+    {
+      "id": "cros-firmware-builder",
+      "repository": "Interested-Deving-1896/cros-firmware-builder",
+      "url": "https://github.com/Interested-Deving-1896/cros-firmware-builder",
+      "revision": "95465ea2924911929f1f63eefb740b785dd58911",
+      "default_branch": "main",
+      "observed_commit_date": "2025-03-25T02:21:25Z",
+      "parent_repository": "WeirdTreeThing/cros-firmware-builder",
+      "license": "BSD-3-Clause",
+      "role": "board-specific Coreboot/Depthcharge/EC/firmware build tooling reference",
+      "status": "security-quarantine-build-only-design-review-required",
+      "risk": "critical",
+      "findings": [
+        "builder.sh sources multiple component scripts and creates board-specific firmware images",
+        "Makefile builds a Docker image, invokes builder.sh for QEMU and launches QEMU with the resulting ROM",
+        "boards.json maps board names to Coreboot, EC, libpayload, BMPBLK and Depthcharge targets",
+        "firmware build inputs and board mappings require independent review; build output is not automatically trusted"
+      ],
+      "allowed_use": [
+        "read-only source and board-mapping review",
+        "design of an isolated firmware-build contract"
+      ],
+      "prohibited_use": [
+        "running Makefile, Docker, builder.sh or component scripts in Stage3 CI",
+        "firmware flashing or write-protect changes",
+        "EC mutation, production signing, or distribution of firmware artifacts without separate approval and verification"
+      ]
+    },
+    {
+      "id": "chromeos-autostart",
+      "repository": "Interested-Deving-1896/ChromeOS-AutoStart",
+      "url": "https://github.com/Interested-Deving-1896/ChromeOS-AutoStart",
+      "revision": "864f30d51325232a105b9d3be9c2d844625ae56a",
+      "default_branch": "main",
+      "observed_commit_date": "2025-08-11T15:39:59Z",
+      "parent_repository": "supechicken/ChromeOS-AutoStart",
+      "license": "GPL-3.0",
+      "role": "ChromeOS startup command extension reference",
+      "status": "security-quarantine-no-deployment",
+      "risk": "critical",
+      "findings": [
+        "manifest requests the privileged terminalPrivate API and embeds the Secure Shell extension public key to assume its extension identity",
+        "service worker opens a minimized startup window to run configured commands at login",
+        "README documents crosh and developer-mode command execution paths",
+        "this relies on privileged extension API access and crosses a sensitive command-execution boundary"
+      ],
+      "allowed_use": [
+        "read-only threat-model and architecture review"
+      ],
+      "prohibited_use": [
+        "installing or enabling the extension",
+        "copying privileged extension identity/key material",
+        "executing startup commands or using this as a Stage3 autostart mechanism"
+      ]
+    },
+    {
+      "id": "linux-chromeos-kernel",
+      "repository": "Interested-Deving-1896/linux-chromeos-kernel",
+      "url": "https://github.com/Interested-Deving-1896/linux-chromeos-kernel",
+      "revision": "e046cf1b83e3d8c279312a782f4f67a1cca049f5",
+      "default_branch": "main",
+      "observed_commit_date": "2025-06-26T18:08:45Z",
+      "parent_repository": "hexdump0815/linux-chromeos-kernel",
+      "license": "NOASSERTION",
+      "role": "downstream ARM64 Chromebook kernel/configuration research",
+      "status": "historical-and-board-specific-reference-quarantine",
+      "risk": "critical",
+      "findings": [
+        "repository contains multiple board-family kernel configs and historical ChromeOS kernel branches",
+        "readme.rru explicitly marks the RRU 6.6.76 build work in progress and not ready to use",
+        "sample build instructions copy artifacts into /boot and invoke vbutil_kernel using development keys",
+        "board, kernel, device-tree, module ABI and signing compatibility are not established for Stage3 targets"
+      ],
+      "allowed_use": [
+        "read-only board/kernel config comparison",
+        "metadata extraction after license and provenance review"
+      ],
+      "prohibited_use": [
+        "selecting as a Stage3 kernel provider",
+        "building or installing kernel artifacts",
+        "using embedded or development signing keys",
+        "boot, partition, firmware or vboot changes"
+      ]
+    },
+    {
+      "id": "chromeos-linux-nixos",
+      "repository": "Interested-Deving-1896/chromeos-linux-nixos",
+      "url": "https://github.com/Interested-Deving-1896/chromeos-linux-nixos",
+      "revision": "3e9b664bf0e733b3f5878a971512c0b46fd4c04e",
+      "default_branch": "main",
+      "observed_commit_date": "2026-05-22T18:16:57Z",
+      "parent_repository": "vitalyavolyn/chromeos-linux",
+      "license": "NOASSERTION",
+      "role": "experimental NixOS host integration for prebuilt ChromiumOS Ash with Linux D-Bus service bridges",
+      "status": "experimental-host-integration-reference",
+      "risk": "high",
+      "findings": [
+        "README describes a prebuilt ChromiumOS Chrome/Ash binary running on NixOS with compatibility D-Bus bridges",
+        "the project describes itself as rough-edged and not Chromebook-grade",
+        "flake and bridge integration are separate from native ChromiumOS manifest, board, firmware and verified-boot flows"
+      ],
+      "allowed_use": [
+        "read-only NixOS/Ash compatibility architecture research",
+        "separate host-side experiment after license, binary provenance and sandbox review"
+      ],
+      "prohibited_use": [
+        "treating as ChromiumOS distribution or native ChromeOS build",
+        "installing prebuilt ChromeOS binaries into Stage3 images",
+        "replacing Ash/Chrome, ChromiumOS services or boot/update mechanisms"
+      ]
+    }
+  ],
+  "pipeline_roles": {
+    "chromium-browser-git-source-to-qt": [
+      "chromeos-linux-x11"
+    ],
+    "chromiumos-git-source-to-qt": [
+      "chromeos-linux-x11",
+      "chromeos-linux-nixos"
+    ],
+    "chromium-browser-git-source-to-kde": [
+      "chromex-linux-desktop-shell",
+      "chromeos-linux-x11"
+    ],
+    "chromiumos-git-source-to-kde": [
+      "chromex-linux-desktop-shell",
+      "chromeos-linux-x11",
+      "chromeos-linux-nixos"
+    ],
+    "chromiumos-firmware-design-review": [
+      "cros-firmware-builder"
+    ],
+    "chromiumos-kernel-board-research": [
+      "linux-chromeos-kernel"
+    ],
+    "chromiumos-startup-automation-security-review": [
+      "chromeos-autostart"
+    ]
+  },
+  "explicit_exclusions": [
+    "firmware-builder-is-not-a-flashing-or-signing-engine",
+    "downstream-kernel-is-not-an-approved-kernel-provider",
+    "chromeos-autostart-is-not-a-deployment-or-startup-engine",
+    "ChromeX-is-not-Ash-or-ChromiumOS",
+    "NixOS-Ash-is-not-a-ChromiumOS-image-builder",
+    "no-Lacros-revival-or-enablement"
+  ]
+}

@@ -1,0 +1,1534 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Read-only inventory of repositories returned by the owner's GitHub repository searches for Chromium and Chromiumos. Search matching is discovery metadata, not a declaration that every result is an upstream dependency or suitable for ingestion.",
+  "owner": "Interested-Deving-1896",
+  "searches": [
+    {
+      "query": "Chromium",
+      "scope": "owner",
+      "result_count": 119,
+      "pages": 2
+    },
+    {
+      "query": "Chromiumos",
+      "scope": "owner",
+      "result_count": 33,
+      "pages": 1
+    }
+  ],
+  "policy": {
+    "source_ingestion": "explicit-allowlist-only",
+    "automatic_clone": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "immutable_revision_required_for_build": true,
+    "license_and_provenance_review_required": true,
+    "search_match_means_dependency": false
+  },
+  "repositories": [
+    {
+      "full_name": "Interested-Deving-1896/chromium",
+      "name": "chromium",
+      "url": "https://github.com/Interested-Deving-1896/chromium",
+      "default_branch": "main",
+      "size_kib": 60883660,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ChromiumManager",
+      "name": "ChromiumManager",
+      "url": "https://github.com/Interested-Deving-1896/ChromiumManager",
+      "default_branch": "main",
+      "size_kib": 406,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/systemd-chromiumos-actions-build",
+      "name": "systemd-chromiumos-actions-build",
+      "url": "https://github.com/Interested-Deving-1896/systemd-chromiumos-actions-build",
+      "default_branch": "main",
+      "size_kib": 3,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ChromiumOS.dev",
+      "name": "ChromiumOS.dev",
+      "url": "https://github.com/Interested-Deving-1896/ChromiumOS.dev",
+      "default_branch": "main",
+      "size_kib": 309964,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ChromiumUpdaterQt",
+      "name": "ChromiumUpdaterQt",
+      "url": "https://github.com/Interested-Deving-1896/ChromiumUpdaterQt",
+      "default_branch": "master",
+      "size_kib": 32,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumoxide",
+      "name": "chromiumoxide",
+      "url": "https://github.com/Interested-Deving-1896/chromiumoxide",
+      "default_branch": "main",
+      "size_kib": 923,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/docker-chromium",
+      "name": "docker-chromium",
+      "url": "https://github.com/Interested-Deving-1896/docker-chromium",
+      "default_branch": "master",
+      "size_kib": 661,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Chromium_Clang",
+      "name": "Chromium_Clang",
+      "url": "https://github.com/Interested-Deving-1896/Chromium_Clang",
+      "default_branch": "main",
+      "size_kib": 2146,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cog-chromium",
+      "name": "cog-chromium",
+      "url": "https://github.com/Interested-Deving-1896/cog-chromium",
+      "default_branch": "master",
+      "size_kib": 2964,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Chromium-Preload",
+      "name": "Chromium-Preload",
+      "url": "https://github.com/Interested-Deving-1896/Chromium-Preload",
+      "default_branch": "main",
+      "size_kib": 64,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ungoogled-chromium",
+      "name": "ungoogled-chromium",
+      "url": "https://github.com/Interested-Deving-1896/ungoogled-chromium",
+      "default_branch": "master",
+      "size_kib": 17118,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium_downloader",
+      "name": "chromium_downloader",
+      "url": "https://github.com/Interested-Deving-1896/chromium_downloader",
+      "default_branch": "main",
+      "size_kib": 792,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/vs-chromium",
+      "name": "vs-chromium",
+      "url": "https://github.com/Interested-Deving-1896/vs-chromium",
+      "default_branch": "master",
+      "size_kib": 18571,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-flatpak",
+      "name": "chromiumos-flatpak",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-flatpak",
+      "default_branch": "master",
+      "size_kib": 9,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-installer",
+      "name": "chromium-installer",
+      "url": "https://github.com/Interested-Deving-1896/chromium-installer",
+      "default_branch": "master",
+      "size_kib": 186,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-automation",
+      "name": "chromium-automation",
+      "url": "https://github.com/Interested-Deving-1896/chromium-automation",
+      "default_branch": "main",
+      "size_kib": 556,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-win64",
+      "name": "chromium-win64",
+      "url": "https://github.com/Interested-Deving-1896/chromium-win64",
+      "default_branch": "master",
+      "size_kib": 63,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-platform2",
+      "name": "chromiumos-platform2",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-platform2",
+      "default_branch": "master",
+      "size_kib": 100751,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Chromium-Dev-Editor",
+      "name": "Chromium-Dev-Editor",
+      "url": "https://github.com/Interested-Deving-1896/Chromium-Dev-Editor",
+      "default_branch": "main",
+      "size_kib": 88467,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-lambda-build",
+      "name": "chromium-lambda-build",
+      "url": "https://github.com/Interested-Deving-1896/chromium-lambda-build",
+      "default_branch": "master",
+      "size_kib": 12,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-sdk-overlay",
+      "name": "chromiumos-sdk-overlay",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-sdk-overlay",
+      "default_branch": "main",
+      "size_kib": 107,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-pak-util",
+      "name": "chromium-pak-util",
+      "url": "https://github.com/Interested-Deving-1896/chromium-pak-util",
+      "default_branch": "develop",
+      "size_kib": 2872,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/kwin-chromium-patch",
+      "name": "kwin-chromium-patch",
+      "url": "https://github.com/Interested-Deving-1896/kwin-chromium-patch",
+      "default_branch": "packages/packages/kwin",
+      "size_kib": 275,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-stealth-builds",
+      "name": "chromium-stealth-builds",
+      "url": "https://github.com/Interested-Deving-1896/chromium-stealth-builds",
+      "default_branch": "main",
+      "size_kib": 4,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-stage3",
+      "name": "chromiumos-stage3",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-stage3",
+      "default_branch": "main",
+      "size_kib": 109,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/TwitchChatChromium",
+      "name": "TwitchChatChromium",
+      "url": "https://github.com/Interested-Deving-1896/TwitchChatChromium",
+      "default_branch": "main",
+      "size_kib": 6709,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos_touch_keyboard",
+      "name": "chromiumos_touch_keyboard",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos_touch_keyboard",
+      "default_branch": "master",
+      "size_kib": 147,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-latest-linux",
+      "name": "chromium-latest-linux",
+      "url": "https://github.com/Interested-Deving-1896/chromium-latest-linux",
+      "default_branch": "master",
+      "size_kib": 6,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-kernel-rpm",
+      "name": "chromiumos-kernel-rpm",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-kernel-rpm",
+      "default_branch": "main",
+      "size_kib": 230,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/download-chromium-thorium",
+      "name": "download-chromium-thorium",
+      "url": "https://github.com/Interested-Deving-1896/download-chromium-thorium",
+      "default_branch": "master",
+      "size_kib": 231,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chrupd",
+      "name": "chrupd",
+      "url": "https://github.com/Interested-Deving-1896/chrupd",
+      "default_branch": "master",
+      "size_kib": 634,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium_os-riscv64",
+      "name": "chromium_os-riscv64",
+      "url": "https://github.com/Interested-Deving-1896/chromium_os-riscv64",
+      "default_branch": "WIP",
+      "size_kib": 2009,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Cloudflare-Bybass-CDP-Chromium",
+      "name": "Cloudflare-Bybass-CDP-Chromium",
+      "url": "https://github.com/Interested-Deving-1896/Cloudflare-Bybass-CDP-Chromium",
+      "default_branch": "main",
+      "size_kib": 9,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromium-for-serverless-platforms",
+      "name": "chromium-for-serverless-platforms",
+      "url": "https://github.com/Interested-Deving-1896/chromium-for-serverless-platforms",
+      "default_branch": "master",
+      "size_kib": 1271,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos_user-recovery-tools",
+      "name": "chromiumos_user-recovery-tools",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos_user-recovery-tools",
+      "default_branch": "master",
+      "size_kib": 519,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/qt-chromium-based-browser",
+      "name": "qt-chromium-based-browser",
+      "url": "https://github.com/Interested-Deving-1896/qt-chromium-based-browser",
+      "default_branch": "master",
+      "size_kib": 6324,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/browser_fingerprint",
+      "name": "browser_fingerprint",
+      "url": "https://github.com/Interested-Deving-1896/browser_fingerprint",
+      "default_branch": "main",
+      "size_kib": 115,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromiumos-platform2-daily-mirror",
+      "name": "chromiumos-platform2-daily-mirror",
+      "url": "https://github.com/Interested-Deving-1896/chromiumos-platform2-daily-mirror",
+      "default_branch": "main",
+      "size_kib": 164354,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/YouTubeTwitch-Enhancer-Chromium",
+      "name": "YouTubeTwitch-Enhancer-Chromium",
+      "url": "https://github.com/Interested-Deving-1896/YouTubeTwitch-Enhancer-Chromium",
+      "default_branch": "main",
+      "size_kib": 5465,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/android_external_chromium-webview_patches",
+      "name": "android_external_chromium-webview_patches",
+      "url": "https://github.com/Interested-Deving-1896/android_external_chromium-webview_patches",
+      "default_branch": "main",
+      "size_kib": 415,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ghostsplit-twitch-chat-chromium-extension",
+      "name": "ghostsplit-twitch-chat-chromium-extension",
+      "url": "https://github.com/Interested-Deving-1896/ghostsplit-twitch-chat-chromium-extension",
+      "default_branch": "main",
+      "size_kib": 183,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/YeyeOS",
+      "name": "YeyeOS",
+      "url": "https://github.com/Interested-Deving-1896/YeyeOS",
+      "default_branch": "main",
+      "size_kib": 14,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/omaha-server",
+      "name": "omaha-server",
+      "url": "https://github.com/Interested-Deving-1896/omaha-server",
+      "default_branch": "master",
+      "size_kib": 14460,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/blink-git-problems",
+      "name": "blink-git-problems",
+      "url": "https://github.com/Interested-Deving-1896/blink-git-problems",
+      "default_branch": "master",
+      "size_kib": 1201052,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/merge-migration-monorepo-chromium-electron-nwjs-node",
+      "name": "merge-migration-monorepo-chromium-electron-nwjs-node",
+      "url": "https://github.com/Interested-Deving-1896/merge-migration-monorepo-chromium-electron-nwjs-node",
+      "default_branch": "main",
+      "size_kib": 16,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cef",
+      "name": "cef",
+      "url": "https://github.com/Interested-Deving-1896/cef",
+      "default_branch": "master",
+      "size_kib": 44764,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ozone-wayland-webOS",
+      "name": "ozone-wayland-webOS",
+      "url": "https://github.com/Interested-Deving-1896/ozone-wayland-webOS",
+      "default_branch": "webOS_3.0_base",
+      "size_kib": 2252,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/gn",
+      "name": "gn",
+      "url": "https://github.com/Interested-Deving-1896/gn",
+      "default_branch": "master",
+      "size_kib": 27585,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/electron-devtools",
+      "name": "electron-devtools",
+      "url": "https://github.com/Interested-Deving-1896/electron-devtools",
+      "default_branch": "main",
+      "size_kib": 400,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/openFyde",
+      "name": "openFyde",
+      "url": "https://github.com/Interested-Deving-1896/openFyde",
+      "default_branch": "main",
+      "size_kib": 2,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/thePrivator",
+      "name": "thePrivator",
+      "url": "https://github.com/Interested-Deving-1896/thePrivator",
+      "default_branch": "master",
+      "size_kib": 377,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/qt5-qtwebengine",
+      "name": "qt5-qtwebengine",
+      "url": "https://github.com/Interested-Deving-1896/qt5-qtwebengine",
+      "default_branch": "master",
+      "size_kib": 409,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/CyberBrowser",
+      "name": "CyberBrowser",
+      "url": "https://github.com/Interested-Deving-1896/CyberBrowser",
+      "default_branch": "main",
+      "size_kib": 26,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/gchromium",
+      "name": "gchromium",
+      "url": "https://github.com/Interested-Deving-1896/gchromium",
+      "default_branch": "ghost-browser",
+      "size_kib": 1269181,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cros-bazel",
+      "name": "cros-bazel",
+      "url": "https://github.com/Interested-Deving-1896/cros-bazel",
+      "default_branch": "main",
+      "size_kib": 13108,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromebrew-scripts",
+      "name": "chromebrew-scripts",
+      "url": "https://github.com/Interested-Deving-1896/chromebrew-scripts",
+      "default_branch": "master",
+      "size_kib": 7,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/gn-build",
+      "name": "gn-build",
+      "url": "https://github.com/Interested-Deving-1896/gn-build",
+      "default_branch": "alex313031",
+      "size_kib": 10702,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/crumpet",
+      "name": "crumpet",
+      "url": "https://github.com/Interested-Deving-1896/crumpet",
+      "default_branch": "master",
+      "size_kib": 27,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/crosware",
+      "name": "crosware",
+      "url": "https://github.com/Interested-Deving-1896/crosware",
+      "default_branch": "master",
+      "size_kib": 8859,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chrlauncher",
+      "name": "chrlauncher",
+      "url": "https://github.com/Interested-Deving-1896/chrlauncher",
+      "default_branch": "master",
+      "size_kib": 2383,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/QtCef",
+      "name": "QtCef",
+      "url": "https://github.com/Interested-Deving-1896/QtCef",
+      "default_branch": "main",
+      "size_kib": 109494,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Chrome-OS-Multiboot",
+      "name": "Chrome-OS-Multiboot",
+      "url": "https://github.com/Interested-Deving-1896/Chrome-OS-Multiboot",
+      "default_branch": "master",
+      "size_kib": 170,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/WebAppManager",
+      "name": "WebAppManager",
+      "url": "https://github.com/Interested-Deving-1896/WebAppManager",
+      "default_branch": "master",
+      "size_kib": 355,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ChromeXt",
+      "name": "ChromeXt",
+      "url": "https://github.com/Interested-Deving-1896/ChromeXt",
+      "default_branch": "master",
+      "size_kib": 12612,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/twitch-history",
+      "name": "twitch-history",
+      "url": "https://github.com/Interested-Deving-1896/twitch-history",
+      "default_branch": "main",
+      "size_kib": 381,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ice",
+      "name": "ice",
+      "url": "https://github.com/Interested-Deving-1896/ice",
+      "default_branch": "master",
+      "size_kib": 287,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cr_base",
+      "name": "cr_base",
+      "url": "https://github.com/Interested-Deving-1896/cr_base",
+      "default_branch": "cxx17",
+      "size_kib": 840,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Arcadia",
+      "name": "Arcadia",
+      "url": "https://github.com/Interested-Deving-1896/Arcadia",
+      "default_branch": "master",
+      "size_kib": 104,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Universal-Book-Downloader",
+      "name": "Universal-Book-Downloader",
+      "url": "https://github.com/Interested-Deving-1896/Universal-Book-Downloader",
+      "default_branch": "master",
+      "size_kib": 1609,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/plasmium",
+      "name": "plasmium",
+      "url": "https://github.com/Interested-Deving-1896/plasmium",
+      "default_branch": "master",
+      "size_kib": 36,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/normal-browser",
+      "name": "normal-browser",
+      "url": "https://github.com/Interested-Deving-1896/normal-browser",
+      "default_branch": "main",
+      "size_kib": 173,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/twitch-multi-accounts",
+      "name": "twitch-multi-accounts",
+      "url": "https://github.com/Interested-Deving-1896/twitch-multi-accounts",
+      "default_branch": "main",
+      "size_kib": 65,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Blinker-fluid",
+      "name": "Blinker-fluid",
+      "url": "https://github.com/Interested-Deving-1896/Blinker-fluid",
+      "default_branch": "main",
+      "size_kib": 613,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/firmware1",
+      "name": "firmware1",
+      "url": "https://github.com/Interested-Deving-1896/firmware1",
+      "default_branch": "master",
+      "size_kib": 341889,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/webview_cef",
+      "name": "webview_cef",
+      "url": "https://github.com/Interested-Deving-1896/webview_cef",
+      "default_branch": "main",
+      "size_kib": 1528,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/src.next",
+      "name": "src.next",
+      "url": "https://github.com/Interested-Deving-1896/src.next",
+      "default_branch": "kiwi",
+      "size_kib": 29805,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/crosvm-google",
+      "name": "crosvm-google",
+      "url": "https://github.com/Interested-Deving-1896/crosvm-google",
+      "default_branch": "main",
+      "size_kib": 51317,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/depot_tools-rust-skia",
+      "name": "depot_tools-rust-skia",
+      "url": "https://github.com/Interested-Deving-1896/depot_tools-rust-skia",
+      "default_branch": "master",
+      "size_kib": 60919,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/webex-video-downloader",
+      "name": "webex-video-downloader",
+      "url": "https://github.com/Interested-Deving-1896/webex-video-downloader",
+      "default_branch": "master",
+      "size_kib": 454,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/TTV-AB",
+      "name": "TTV-AB",
+      "url": "https://github.com/Interested-Deving-1896/TTV-AB",
+      "default_branch": "main",
+      "size_kib": 6874,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Resources-Saver",
+      "name": "Resources-Saver",
+      "url": "https://github.com/Interested-Deving-1896/Resources-Saver",
+      "default_branch": "main",
+      "size_kib": 451,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/browser-interface",
+      "name": "browser-interface",
+      "url": "https://github.com/Interested-Deving-1896/browser-interface",
+      "default_branch": "main",
+      "size_kib": 552,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ExtensionEnabler",
+      "name": "ExtensionEnabler",
+      "url": "https://github.com/Interested-Deving-1896/ExtensionEnabler",
+      "default_branch": "main",
+      "size_kib": 69,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/bromite",
+      "name": "bromite",
+      "url": "https://github.com/Interested-Deving-1896/bromite",
+      "default_branch": "master",
+      "size_kib": 26434,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/NanoBrowser",
+      "name": "NanoBrowser",
+      "url": "https://github.com/Interested-Deving-1896/NanoBrowser",
+      "default_branch": "main",
+      "size_kib": 25,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/pydoll",
+      "name": "pydoll",
+      "url": "https://github.com/Interested-Deving-1896/pydoll",
+      "default_branch": "main",
+      "size_kib": 61166,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/twitch-block-chrome-extension",
+      "name": "twitch-block-chrome-extension",
+      "url": "https://github.com/Interested-Deving-1896/twitch-block-chrome-extension",
+      "default_branch": "master",
+      "size_kib": 716,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/dart_cef",
+      "name": "dart_cef",
+      "url": "https://github.com/Interested-Deving-1896/dart_cef",
+      "default_branch": "master",
+      "size_kib": 1732,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/tast",
+      "name": "tast",
+      "url": "https://github.com/Interested-Deving-1896/tast",
+      "default_branch": "main",
+      "size_kib": 9244,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/depthcharge",
+      "name": "depthcharge",
+      "url": "https://github.com/Interested-Deving-1896/depthcharge",
+      "default_branch": "main",
+      "size_kib": 11814,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chrome-ec",
+      "name": "chrome-ec",
+      "url": "https://github.com/Interested-Deving-1896/chrome-ec",
+      "default_branch": "main",
+      "size_kib": 185348,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/playwright-anti-fingerprinter",
+      "name": "playwright-anti-fingerprinter",
+      "url": "https://github.com/Interested-Deving-1896/playwright-anti-fingerprinter",
+      "default_branch": "master",
+      "size_kib": 31449,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Facebook-messenger-voice-message-downloader",
+      "name": "Facebook-messenger-voice-message-downloader",
+      "url": "https://github.com/Interested-Deving-1896/Facebook-messenger-voice-message-downloader",
+      "default_branch": "main",
+      "size_kib": 3,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/fortress",
+      "name": "fortress",
+      "url": "https://github.com/Interested-Deving-1896/fortress",
+      "default_branch": "main",
+      "size_kib": 42675,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/flutter_linux_webview",
+      "name": "flutter_linux_webview",
+      "url": "https://github.com/Interested-Deving-1896/flutter_linux_webview",
+      "default_branch": "main",
+      "size_kib": 4294,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/tast-tests",
+      "name": "tast-tests",
+      "url": "https://github.com/Interested-Deving-1896/tast-tests",
+      "default_branch": "main",
+      "size_kib": 744939,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/vboot",
+      "name": "vboot",
+      "url": "https://github.com/Interested-Deving-1896/vboot",
+      "default_branch": "main",
+      "size_kib": 104159,
+      "archived": false,
+      "matched_queries": [
+        "Chromium",
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/CacheStream",
+      "name": "CacheStream",
+      "url": "https://github.com/Interested-Deving-1896/CacheStream",
+      "default_branch": "main",
+      "size_kib": 902,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/blink-browser-ios",
+      "name": "blink-browser-ios",
+      "url": "https://github.com/Interested-Deving-1896/blink-browser-ios",
+      "default_branch": "main",
+      "size_kib": 25,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromeos-session",
+      "name": "chromeos-session",
+      "url": "https://github.com/Interested-Deving-1896/chromeos-session",
+      "default_branch": "master",
+      "size_kib": 57,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/CloakBrowser",
+      "name": "CloakBrowser",
+      "url": "https://github.com/Interested-Deving-1896/CloakBrowser",
+      "default_branch": "main",
+      "size_kib": 6841,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/wayne-os",
+      "name": "wayne-os",
+      "url": "https://github.com/Interested-Deving-1896/wayne-os",
+      "default_branch": "main",
+      "size_kib": 352245,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Blink-browser-engine",
+      "name": "Blink-browser-engine",
+      "url": "https://github.com/Interested-Deving-1896/Blink-browser-engine",
+      "default_branch": "main",
+      "size_kib": 15,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/udevme",
+      "name": "udevme",
+      "url": "https://github.com/Interested-Deving-1896/udevme",
+      "default_branch": "main",
+      "size_kib": 46,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/v8z",
+      "name": "v8z",
+      "url": "https://github.com/Interested-Deving-1896/v8z",
+      "default_branch": "master",
+      "size_kib": 348789,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/browser_oxide",
+      "name": "browser_oxide",
+      "url": "https://github.com/Interested-Deving-1896/browser_oxide",
+      "default_branch": "main",
+      "size_kib": 3820,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Chrome-WebDrivers-Downloader",
+      "name": "Chrome-WebDrivers-Downloader",
+      "url": "https://github.com/Interested-Deving-1896/Chrome-WebDrivers-Downloader",
+      "default_branch": "main",
+      "size_kib": 6,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ninjabuild-example",
+      "name": "ninjabuild-example",
+      "url": "https://github.com/Interested-Deving-1896/ninjabuild-example",
+      "default_branch": "main",
+      "size_kib": 123389,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/thorium",
+      "name": "thorium",
+      "url": "https://github.com/Interested-Deving-1896/thorium",
+      "default_branch": "main",
+      "size_kib": 330079,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Auto-Stealth-Twitch-Bot",
+      "name": "Auto-Stealth-Twitch-Bot",
+      "url": "https://github.com/Interested-Deving-1896/Auto-Stealth-Twitch-Bot",
+      "default_branch": "master",
+      "size_kib": 46,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/kameleo",
+      "name": "kameleo",
+      "url": "https://github.com/Interested-Deving-1896/kameleo",
+      "default_branch": "master",
+      "size_kib": 226159,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/damru",
+      "name": "damru",
+      "url": "https://github.com/Interested-Deving-1896/damru",
+      "default_branch": "main",
+      "size_kib": 41170,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/qt-webapp",
+      "name": "qt-webapp",
+      "url": "https://github.com/Interested-Deving-1896/qt-webapp",
+      "default_branch": "master",
+      "size_kib": 17,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ShardBrowser",
+      "name": "ShardBrowser",
+      "url": "https://github.com/Interested-Deving-1896/ShardBrowser",
+      "default_branch": "main",
+      "size_kib": 4960,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Vanadium",
+      "name": "Vanadium",
+      "url": "https://github.com/Interested-Deving-1896/Vanadium",
+      "default_branch": "main",
+      "size_kib": 318769,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/NovaBrowser",
+      "name": "NovaBrowser",
+      "url": "https://github.com/Interested-Deving-1896/NovaBrowser",
+      "default_branch": "main",
+      "size_kib": 237,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/undetectable-fingerprint-browser",
+      "name": "undetectable-fingerprint-browser",
+      "url": "https://github.com/Interested-Deving-1896/undetectable-fingerprint-browser",
+      "default_branch": "main",
+      "size_kib": 2318,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/instagram-downloader",
+      "name": "instagram-downloader",
+      "url": "https://github.com/Interested-Deving-1896/instagram-downloader",
+      "default_branch": "main",
+      "size_kib": 16,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Pychrome",
+      "name": "Pychrome",
+      "url": "https://github.com/Interested-Deving-1896/Pychrome",
+      "default_branch": "main",
+      "size_kib": 4,
+      "archived": false,
+      "matched_queries": [
+        "Chromium"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cro3",
+      "name": "cro3",
+      "url": "https://github.com/Interested-Deving-1896/cro3",
+      "default_branch": "main",
+      "size_kib": 2192,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/crosh",
+      "name": "crosh",
+      "url": "https://github.com/Interested-Deving-1896/crosh",
+      "default_branch": "main",
+      "size_kib": 85,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/cros-distribution-system",
+      "name": "cros-distribution-system",
+      "url": "https://github.com/Interested-Deving-1896/cros-distribution-system",
+      "default_branch": "main",
+      "size_kib": 150403,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromeos-convert-live",
+      "name": "chromeos-convert-live",
+      "url": "https://github.com/Interested-Deving-1896/chromeos-convert-live",
+      "default_branch": "switch",
+      "size_kib": 15,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/libgestures",
+      "name": "libgestures",
+      "url": "https://github.com/Interested-Deving-1896/libgestures",
+      "default_branch": "master",
+      "size_kib": 2,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/crloader",
+      "name": "crloader",
+      "url": "https://github.com/Interested-Deving-1896/crloader",
+      "default_branch": "main",
+      "size_kib": 38696,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/claudemods-chromeoscloner",
+      "name": "claudemods-chromeoscloner",
+      "url": "https://github.com/Interested-Deving-1896/claudemods-chromeoscloner",
+      "default_branch": "main",
+      "size_kib": 44006,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/lightdm-login-chromeos",
+      "name": "lightdm-login-chromeos",
+      "url": "https://github.com/Interested-Deving-1896/lightdm-login-chromeos",
+      "default_branch": "master",
+      "size_kib": 277,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/dz0ny",
+      "name": "dz0ny",
+      "url": "https://github.com/Interested-Deving-1896/dz0ny",
+      "default_branch": "main",
+      "size_kib": 7580,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/incus-image-server",
+      "name": "incus-image-server",
+      "url": "https://github.com/Interested-Deving-1896/incus-image-server",
+      "default_branch": "main",
+      "size_kib": 1192,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/aurora-NodeOS",
+      "name": "aurora-NodeOS",
+      "url": "https://github.com/Interested-Deving-1896/aurora-NodeOS",
+      "default_branch": "master",
+      "size_kib": 12051,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/chromebook_kernel_builder",
+      "name": "chromebook_kernel_builder",
+      "url": "https://github.com/Interested-Deving-1896/chromebook_kernel_builder",
+      "default_branch": "main",
+      "size_kib": 47,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/pkg-installer",
+      "name": "pkg-installer",
+      "url": "https://github.com/Interested-Deving-1896/pkg-installer",
+      "default_branch": "main",
+      "size_kib": 74,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ethbookOS",
+      "name": "ethbookOS",
+      "url": "https://github.com/Interested-Deving-1896/ethbookOS",
+      "default_branch": "master",
+      "size_kib": 19339,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/ThoriumOS",
+      "name": "ThoriumOS",
+      "url": "https://github.com/Interested-Deving-1896/ThoriumOS",
+      "default_branch": "main",
+      "size_kib": 179171,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    },
+    {
+      "full_name": "Interested-Deving-1896/Bliss_Browser_OSMode",
+      "name": "Bliss_Browser_OSMode",
+      "url": "https://github.com/Interested-Deving-1896/Bliss_Browser_OSMode",
+      "default_branch": "Bliss_Browser_OSMode_Main-dev",
+      "size_kib": 8139,
+      "archived": false,
+      "matched_queries": [
+        "Chromiumos"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "integration": {
+    "name": "KPort",
+    "repository": "https://github.com/Interested-Deving-1896/KPort",
+    "revision": "8176067953a441e5641e97cd18c92344105caea4",
+    "license": "MIT",
+    "upstream_role": "Portage-inspired-KDE-Neon-package-repository-using-Pacstall-with-USE-flags-and-CPU-GPU-NPU-compatibility-metadata",
+    "stage3_role": "optional-downstream-package-and-component-integration-adapter",
+    "relationship": {
+      "chromiumos_stage3": "submits-reviewed-immutable-source-and-artifact-descriptors-to-the-BDFS-Blended-Unified-Namespace-through-the-BDFS-engine",
+      "bdfs": "authoritative-owner-of-the-BDFS-Blended-Unified-Namespace-source-qualification-content-addressed-artifact-integrity-provenance-and-filesystem-root-tree-lifecycle",
+      "kport": "consumes-verified-BDFS-artifacts-and-returns-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata-for-BDFS-revalidation",
+      "kde_engines": "may-expose-KPort-package-and-hardware-compatibility-metadata-through-the-KDE-developer-control-plane"
+    },
+    "supported_scope": [
+      "metadata-only-discovery",
+      "read-only-package-and-dependency-catalog",
+      "hardware-compatibility-metadata-review",
+      "downstream-KDE-Neon-Pacstall-package-adapter-design",
+      "verified-artifact-consumption-contract"
+    ],
+    "excluded_scope": [
+      "building-or-publishing-ChromiumOS-images",
+      "replacing-ChromiumOS-Portage-or-ebuild",
+      "installing-Pacstall-packages-into-ChromiumOS-system-root",
+      "firmware-kernel-partition-or-verified-boot-mutation",
+      "device-flashing-enrollment-or-production-signing",
+      "unreviewed-execution-of-KPort-scripts-or-workflows"
+    ],
+    "status": "pinned-reference-metadata-only",
+    "risk": "medium",
+    "notes": "KPort is a downstream package/component consumer, not a ChromiumOS image builder. Its native Pacstall/KDE Neon package semantics remain distinct from ChromiumOS Portage/eBuild. Any shared source lifecycle must preserve BDFS provenance and typed artifact boundaries; no package-manager or OS-image conflation is permitted.",
+    "bidirectional_bdfs_exchange": {
+      "protocol": "1.0",
+      "stage3_to_bdfs": "source-snapshot artifact-candidate and rootfs-metadata-candidate submissions",
+      "bdfs_to_stage3": "qualification-result verified-artifact-descriptor and provenance-reference responses",
+      "kport_to_bdfs": "static-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata-for-BDFS-revalidation",
+      "kport_to_stage3": "reviewed target-compatibility and artifact-consumption feedback",
+      "authority_rule": "BDFS revalidates KPort returns and alone controls namespace object identity and trust promotion",
+      "bdfs_to_kport": "verified-BDFS-artifact-descriptors-and-provenance-for-supported-KPort-targets"
+    },
+    "namespace_target": "BDFS Blended Unified Namespace",
+    "namespace_target_id": "bdfs-blended-unified-namespace",
+    "bdfs_implementation": {
+      "repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "revision": "7e38f8ab69b4bf7f010f5d03a8be1f260a7b3fd2",
+      "namespace_model": "BTRFS-upper-plus-DwarFS-lower-blended-filesystem",
+      "mount_owner": "BDFS"
+    },
+    "adapter": {
+      "repository": "https://github.com/Interested-Deving-1896/KPort",
+      "pull_request": 101,
+      "branch": "feat/bdfs-metadata-bridge",
+      "revision": "d3da150997ece6ee122531b1396b9a23a058909c",
+      "paths": [
+        "scripts/bdfs-namespace-bridge.py",
+        "tests/test_bdfs_namespace_bridge.py",
+        "docs/bdfs-namespace-bridge.md"
+      ],
+      "directions": {
+        "kport_to_bdfs": "static literal pacscript metadata; quarantined; explicit confirmation; immutable source revision",
+        "bdfs_to_kport": "eligible and license-reviewed verified-artifact-descriptor JSON only"
+      },
+      "status": "draft-adapter-pending-CI-and-review"
+    }
+  },
+  "policy": {
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "unverified_artifacts": "quarantined",
+    "execution": "no-KPort-repository-scripts-or-workflows-run-by-stage3-discovery"
+  }
+}

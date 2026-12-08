@@ -1,0 +1,194 @@
+name: Validate ChromiumOS project inventory
+
+on:
+  pull_request:
+    paths:
+      - "integrations/bdfs.json"
+      - "schemas/bdfs/**"
+      - "docs/bdfs-integration.md"
+      - "scripts/validate-bdfs-integration.py"
+      - "tests/test_bdfs_integration.py"
+      - "scripts/bdfs-namespace-probe.py"
+      - "tests/test_bdfs_namespace_probe.py"
+      - "scripts/bdfs-namespace-publish.py"
+      - "tests/test_bdfs_namespace_publish.py"
+      - "integrations/chromiumos-projects.json"
+      - "integrations/source-acquisition.json"
+      - "integrations/qt-source-engines.json"
+      - "integrations/qt-embedded-web-engines.json"
+      - "integrations/migration-reverse-engineering-engine.json"
+      - "docs/migration-reverse-engineering-engine.md"
+      - "scripts/validate-migration-reverse-engineering-engine.py"
+      - "tests/test_migration_reverse_engineering_engine.py"
+      - "docs/qt-webengine-qtcef-qmlweb.md"
+      - "scripts/validate-qt-embedded-web-engines.py"
+      - "tests/test_qt_embedded_web_engines.py"
+      - "integrations/kde-source-engines.json"
+      - "integrations/kport.json"
+      - "integrations/upstream-ecosystem.json"
+      - "integrations/owned-chromium-repositories.json"
+      - "integrations/desktop-session-engines.json"
+      - "integrations/browser-platform-engines.json"
+      - "integrations/lacros-lifecycle.json"
+      - "integrations/headless-chromium.json"
+      - "docs/headless-chromium-automation.md"
+      - "scripts/validate-headless-chromium.py"
+      - "tests/test_headless_chromium.py"
+      - "docs/chromiumos-browser-firmware-kernel-and-lacros.md"
+      - "scripts/validate-browser-platform-engines.py"
+      - "tests/test_browser_platform_engines.py"
+      - "docs/owned-chromium-desktop-integration.md"
+      - "scripts/validate-desktop-session-engines.py"
+      - "tests/test_desktop_session_engines.py"
+      - "docs/chromium-googlechrome-chromeos-upstreams.md"
+      - "scripts/validate-upstream-ecosystem.py"
+      - "tests/test_upstream_ecosystem.py"
+      - "apps/chromiumos-kde-control-plane/**"
+      - "integrations/penguins-eggs/chromiumos-capabilities.json"
+      - "docs/source-and-recovery-acquisition.md"
+      - "docs/penguins-eggs-chromiumos-assimilation.md"
+      - "docs/chromium-qt-source-engines.md"
+      - "docs/chromium-kde-source-engines.md"
+      - "docs/kport-integration.md"
+      - "scripts/validate-project-inventory.py"
+      - "scripts/validate-qt-source-engines.py"
+      - "scripts/validate-kde-source-engines.py"
+      - "scripts/validate-kport-integration.py"
+      - "scripts/validate-penguins-eggs-assimilation.py"
+      - "scripts/chromiumos-capabilities.sh"
+      - "scripts/import-recovery-artifact.py"
+      - "scripts/acquire-current-sources.py"
+      - "tests/test_chromiumos_capabilities.py"
+      - "tests/test_qt_source_engines.py"
+      - "tests/test_kde_source_engines.py"
+      - "tests/test_kport_integration.py"
+      - "build.sh"
+      - "BUILDING.md"
+      - "README.md"
+      - "docs/project-integration.md"
+      - ".github/workflows/validate-project-inventory.yml"
+      - ".github/workflows/build.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/bdfs.json"
+      - "schemas/bdfs/**"
+      - "docs/bdfs-integration.md"
+      - "scripts/validate-bdfs-integration.py"
+      - "tests/test_bdfs_integration.py"
+      - "integrations/chromiumos-projects.json"
+      - "integrations/source-acquisition.json"
+      - "integrations/qt-source-engines.json"
+      - "integrations/qt-embedded-web-engines.json"
+      - "integrations/migration-reverse-engineering-engine.json"
+      - "docs/migration-reverse-engineering-engine.md"
+      - "scripts/validate-migration-reverse-engineering-engine.py"
+      - "tests/test_migration_reverse_engineering_engine.py"
+      - "docs/qt-webengine-qtcef-qmlweb.md"
+      - "scripts/validate-qt-embedded-web-engines.py"
+      - "tests/test_qt_embedded_web_engines.py"
+      - "integrations/kde-source-engines.json"
+      - "integrations/kport.json"
+      - "integrations/owned-chromium-repositories.json"
+      - "integrations/desktop-session-engines.json"
+      - "integrations/browser-platform-engines.json"
+      - "integrations/lacros-lifecycle.json"
+      - "docs/chromiumos-browser-firmware-kernel-and-lacros.md"
+      - "scripts/validate-browser-platform-engines.py"
+      - "tests/test_browser_platform_engines.py"
+      - "docs/owned-chromium-desktop-integration.md"
+      - "scripts/validate-desktop-session-engines.py"
+      - "tests/test_desktop_session_engines.py"
+      - "integrations/penguins-eggs/chromiumos-capabilities.json"
+      - "docs/source-and-recovery-acquisition.md"
+      - "docs/penguins-eggs-chromiumos-assimilation.md"
+      - "docs/chromium-qt-source-engines.md"
+      - "docs/chromium-kde-source-engines.md"
+      - "docs/kport-integration.md"
+      - "scripts/validate-project-inventory.py"
+      - "scripts/validate-qt-source-engines.py"
+      - "scripts/validate-kde-source-engines.py"
+      - "scripts/validate-kport-integration.py"
+      - "scripts/validate-penguins-eggs-assimilation.py"
+      - "scripts/chromiumos-capabilities.sh"
+      - "scripts/acquire-current-sources.py"
+      - "tests/test_chromiumos_capabilities.py"
+      - "tests/test_qt_source_engines.py"
+      - "tests/test_kde_source_engines.py"
+      - "tests/test_kport_integration.py"
+      - "build.sh"
+      - "BUILDING.md"
+      - "README.md"
+      - "docs/project-integration.md"
+      - ".github/workflows/validate-project-inventory.yml"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Validate pinned project inventory
+        run: python3 scripts/validate-project-inventory.py
+      - name: Validate Migration & Reverse Engineering Engine contract
+        run: python3 scripts/validate-migration-reverse-engineering-engine.py
+      - name: Test Migration & Reverse Engineering Engine contract
+        run: python3 -m unittest discover -s tests -p "test_migration_reverse_engineering_engine.py" -v
+      - name: Validate Qt source-engine contracts
+        run: python3 scripts/validate-qt-source-engines.py
+      - name: Validate Qt embedded web technology contracts
+        run: python3 scripts/validate-qt-embedded-web-engines.py
+      - name: Test Qt embedded web technology contracts
+        run: python3 -m unittest discover -s tests -p "test_qt_embedded_web_engines.py" -v
+      - name: Validate KDE source-engine contracts
+        run: python3 scripts/validate-kde-source-engines.py
+      - name: Validate BDFS Blended Unified Namespace and bidirectional contracts
+        run: python3 scripts/validate-bdfs-integration.py
+      - name: Test BDFS integration contract
+        run: python3 -m unittest discover -s tests -p "test_bdfs_integration.py" -v
+      - name: Test read-only BDFS namespace probe
+        run: python3 -m unittest discover -s tests -p "test_bdfs_namespace_probe.py" -v
+      - name: Test guarded BDFS namespace exchange publishing
+        run: python3 -m unittest discover -s tests -p "test_bdfs_namespace_publish.py" -v
+      - name: Validate KPort integration contract
+        run: python3 scripts/validate-kport-integration.py
+      - name: Validate Chromium and ChromeOS upstream ecosystem
+        run: python3 scripts/validate-upstream-ecosystem.py
+      - name: Validate owned Chromium and desktop session integration
+        run: python3 scripts/validate-desktop-session-engines.py
+      - name: Validate browser/platform and Lacros lifecycle contracts
+        run: python3 scripts/validate-browser-platform-engines.py
+      - name: Validate headless Chromium automation contract
+        run: python3 scripts/validate-headless-chromium.py
+      - name: Test headless Chromium automation contract
+        run: python3 -m unittest discover -s tests -p "test_headless_chromium.py" -v
+      - name: Install Qt 6 and KDE Frameworks build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y cmake ninja-build qt6-base-dev extra-cmake-modules libkf6coreaddons-dev libkf6i18n-dev
+      - name: Configure KDE control-plane prototype
+        run: cmake -S apps/chromiumos-kde-control-plane -B build/kde-control-plane -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build KDE control-plane prototype
+        run: cmake --build build/kde-control-plane --parallel 2
+      - name: Validate Penguins-Eggs ChromiumOS assimilation
+        run: python3 scripts/validate-penguins-eggs-assimilation.py
+      - name: Check read-only capability probe syntax
+        run: bash -n scripts/chromiumos-capabilities.sh
+      - name: Test read-only capability probe against fixtures
+        run: python3 -m unittest discover -s tests -p 'test_chromiumos_capabilities.py' -v
+      - name: Test Qt source-engine contracts
+        run: python3 -m unittest discover -s tests -p 'test_qt_source_engines.py' -v
+      - name: Test KDE source-engine contracts
+        run: python3 -m unittest discover -s tests -p 'test_kde_source_engines.py' -v
+      - name: Test KPort integration contract
+        run: python3 -m unittest discover -s tests -p 'test_kport_integration.py' -v
+      - name: Test Chromium and ChromeOS upstream ecosystem
+        run: python3 -m unittest discover -s tests -p 'test_upstream_ecosystem.py' -v
+      - name: Test owned Chromium and desktop session integration
+        run: python3 -m unittest discover -s tests -p 'test_desktop_session_engines.py' -v
+      - name: Test browser/platform and Lacros lifecycle contracts
+        run: python3 -m unittest discover -s tests -p 'test_browser_platform_engines.py' -v

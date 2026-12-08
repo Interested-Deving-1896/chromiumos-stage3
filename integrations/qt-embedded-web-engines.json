@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Declarative inventory for Qt WebEngine, QtCef/CEF and QmlWeb. The projects are distinct technologies and are not interchangeable; this registry does not fetch, build, install, launch or execute upstream code.",
+  "policy": {
+    "source_discovery": "explicit-and-auditable",
+    "build_inputs": "immutable-commit-dependency-lock-toolchain-and-license-review-required",
+    "automatic_clone": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_browser_launch": false,
+    "automatic_device_mutation": false,
+    "automatic_firmware_flash": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "unverified_source_state": "quarantined",
+    "chromiumos_authority": "native-repo-GN-Ninja-Portage-board-kernel-firmware-verified-boot-recovery-and-update-workflows-remain-authoritative",
+    "browser_security": "sandboxed-unprivileged-runtime-required-before-execution"
+  },
+  "technologies": [
+    {
+      "id": "qt-webengine",
+      "name": "Qt WebEngine",
+      "repository": "Interested-Deving-1896/qtwebengine",
+      "canonical_upstream": "https://code.qt.io/cgit/qt/qtwebengine.git/",
+      "upstream_github_mirror": "https://github.com/qt/qtwebengine",
+      "observed_fork_revision": "00492b7d4f895901e19476ac7373409daba488c7",
+      "observed_fork_branch": "dev",
+      "observed_commit_date": "2025-08-19",
+      "observed_chromium_base": "134.0.6998.208",
+      "observed_chromium_security_patch_level": "139.0.7258.67",
+      "upstream_observation": "The canonical qt/qtwebengine parent had newer commits on 2026-12-07; this owned fork is stale relative to its parent and must be refreshed before adoption.",
+      "role": "primary-supported-Qt-browser-engine-and-embedding-API-candidate",
+      "relationship": "Qt-WebEngine-controls-the-Chromium-snapshot-and-Qt-specific-patchset; consume-the-matched-release-pair-only",
+      "license": "BSD-3-Clause-repository-metadata-with-REUSE-and-Chromium-third-party-license-inventory; verify-all-component-notices-before-redistribution",
+      "status": "primary-integration-track-source-refresh-required",
+      "build_system": "Qt-CMake-and-upstream-Chromium-GN-Ninja-QtWebEngine-build-workflow",
+      "requirements": [
+        "resolve-current-Qt-release-and-exact-Chromium-submodule-SHA",
+        "refresh-owned-fork-from-canonical-Qt-upstream",
+        "pin-all-Qt-module-dependencies-and-toolchain",
+        "audit-REUSE-LICENSES-and-Chromium-third-party-notices",
+        "verify-Chromium-security-fixes-against-current-upstream"
+      ],
+      "risks": [
+        "observed-fork-is-stale",
+        "Chromium-base-134-with-security-patches-only-through-139-is-not-a-current-version-proof",
+        "large-Chromium-source-build-resource-requirements",
+        "complex-third-party-license-and-patch-provenance"
+      ],
+      "automatic_build": false,
+      "automatic_install": false,
+      "automatic_runtime": false
+    },
+    {
+      "id": "qtcef",
+      "name": "QtCef",
+      "repository": "Interested-Deving-1896/QtCef",
+      "canonical_upstream": "https://github.com/3dproger/QtCef",
+      "observed_fork_revision": "7384b99933d1a689b310633b719d6eeb51a7166e",
+      "observed_fork_branch": "main",
+      "observed_commit_date": "2021-11-09",
+      "role": "historical-Qt-plus-Chromium-Embedded-Framework-application-reference",
+      "relationship": "CEF-is-a-separate-Chromium-embedding-runtime-and-not-Qt-WebEngine",
+      "license": "MIT-example-project-license; CEF-and-packaged-runtime-binaries-have-separate-license-and-provenance-obligations",
+      "status": "quarantined-historical-reference-only",
+      "observed_target": "Qt-5.15.2-MSVC-2019-Windows-x86-and-x86-64",
+      "observed_artifacts": [
+        "app_files/windows_x86_32_msvc.zip",
+        "app_files/windows_x86_64_msvc.zip"
+      ],
+      "risks": [
+        "last-updated-2021",
+        "Windows-MSVC-specific",
+        "prepackaged-binaries-not-reproducibly-pinned-or-verified",
+        "not-a-ChromiumOS-or-Linux-build-target"
+      ],
+      "automatic_build": false,
+      "automatic_install": false,
+      "automatic_runtime": false
+    },
+    {
+      "id": "qmlweb",
+      "name": "QmlWeb",
+      "repository": "Interested-Deving-1896/qmlweb",
+      "canonical_upstream": "https://github.com/qmlweb/qmlweb",
+      "observed_fork_revision": "8ab70c9b6d48b33c426cdbd018dd8030e838eba9",
+      "observed_fork_branch": "master",
+      "observed_commit_date": "2022-04-11",
+      "role": "experimental-browser-side-QML-to-JavaScript-rendering-and-compatibility-layer",
+      "relationship": "not-Qt-WebEngine-not-Chromium-not-a-native-Qt-QML-runtime-and-not-a-browser-engine",
+      "license": "MIT-project-license; audit npm transitive dependencies independently",
+      "status": "quarantined-legacy-experimental-reference-only",
+      "observed_package_version": "0.3.0",
+      "observed_tooling": [
+        "Babel-6",
+        "Gulp-4",
+        "Puppeteer-1.1.0",
+        "qmlweb-parser-0.3.2"
+      ],
+      "risks": [
+        "last-updated-2022",
+        "partial-QML-module-compatibility-not-Qt-equivalence",
+        "obsolete-toolchain-and-browser-automation-dependencies",
+        "executes-JavaScript-and-loads-web-content-in-browser-context"
+      ],
+      "potential_use": "optional-QML-web-prototype-or-compatibility-test-fixture-only-after-refresh-and-security-review",
+      "automatic_build": false,
+      "automatic_install": false,
+      "automatic_runtime": false
+    }
+  ],
+  "pipeline_mapping": {
+    "chromium-browser-git-source-to-qt": [
+      "qt-webengine"
+    ],
+    "chromiumos-git-source-to-qt": [
+      "qt-webengine"
+    ],
+    "chromium-browser-git-source-to-kde": [
+      "qt-webengine"
+    ],
+    "chromiumos-git-source-to-kde": [
+      "qt-webengine"
+    ],
+    "headless-chromium-automation": [
+      "qt-webengine"
+    ],
+    "qtcef": [
+      "historical-reference-only-no-enabled-pipeline"
+    ],
+    "qmlweb": [
+      "experimental-qml-web-compatibility-only-no-enabled-pipeline"
+    ]
+  },
+  "explicit_exclusions": [
+    "do-not-treat-QtCef-as-Qt-WebEngine-or-use-its-Windows-binary-bundles-on-ChromiumOS",
+    "do-not-treat-QmlWeb-as-a-native-Qt-runtime-or-Chromium-browser-engine",
+    "do-not-build-from-the-stale-owned-QtWebEngine-fork-before-refresh-and-version-pairing",
+    "do-not-assume-Qt-WebEngine-Chromium-version-equals-current-ChromiumOS-Chromium-revision",
+    "do-not-replace-ChromiumOS-repo-GN-Ninja-Portage-board-or-signing-workflows",
+    "no-unverified-browser-binaries-no-automatic-launch-no-public-CDP-endpoint",
+    "no-device-flashing-firmware-partition-mutation-vboot-signing-or-production-key-access"
+  ]
+}

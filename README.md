@@ -1,21 +1,31 @@
-[update-readmes]   Mode: rewrite — migrating to template structure...
 # chromiumos-stage3
 
 [![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/chromiumos-stage3)
 
-<!-- AI:start:what-it-does -->
-_Description pending._
-<!-- AI:end:what-it-does -->
+## Purpose
+
+ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-contract project. ChromiumOS remains authoritative for its source manifest, board workflows, kernel, firmware, verified boot, recovery and update semantics. Experimental and adjacent integrations are isolated behind pinned contracts and validation gates.
 
 ## Architecture
 
-<!-- AI:start:architecture -->
-_Architecture documentation pending._
-<!-- AI:end:architecture -->
+- [Build status and safety gate](BUILDING.md): the legacy build remains disabled pending a secure, reproducible replacement.
+- [Adjacent project integration plan](docs/project-integration.md) and [pinned inventory](integrations/chromiumos-projects.json).
+- [Source and recovery acquisition policy](docs/source-and-recovery-acquisition.md), [source registry](integrations/source-acquisition.json), [source fetcher](scripts/acquire-current-sources.py), and quarantined recovery importer.
+- [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
+- [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
+- [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
+- [BDFS Blended Unified Namespace integration](docs/bdfs-integration.md) with [Stage3 BDFS engine contract](integrations/bdfs.json), [source/artifact/dm-verity schemas](schemas/bdfs/), validator, read-only namespace probe, guarded metadata-exchange publisher and fixture tests.
+- [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json) and bidirectional BDFS exchange.
+- [Chromium, GoogleChrome and ChromeOS upstream ecosystem](docs/chromium-googlechrome-chromeos-upstreams.md) with [allowlisted source catalog](integrations/upstream-ecosystem.json).
+- [Browser/platform and Lacros lifecycle audit](docs/chromiumos-browser-firmware-kernel-and-lacros.md), [pinned browser/platform registry](integrations/browser-platform-engines.json), and [Lacros lifecycle policy](integrations/lacros-lifecycle.json).
+- [Owned Chromium/ChromiumOS repository search inventory](integrations/owned-chromium-repositories.json) and [Qt/KDE desktop-session integration contract](integrations/desktop-session-engines.json), with security and pipeline mapping documented [here](docs/owned-chromium-desktop-integration.md).
+- [Penguins-Eggs ChromiumOS capability assimilation](docs/penguins-eggs-chromiumos-assimilation.md), [capability contract](integrations/penguins-eggs/chromiumos-capabilities.json), and read-only [environment probe](scripts/chromiumos-capabilities.sh).
+
+The owned-repository inventory is discovery-only; the four desktop/session repositories are mapped to the Qt/KDE engines with unsafe legacy session installation quarantined. The Git-source engines define contracts and validators; they do not claim to build or install Chromium or ChromiumOS. A small read-only Qt 6/KF6 metadata viewer prototype is in `apps/chromiumos-kde-control-plane` and is compiled in CI. KPort is a pinned metadata-only downstream integration, not a ChromiumOS image builder or replacement for Portage. The upstream ecosystem catalog classifies the requested GitHub organizations and repositories without bulk-cloning them; Chromium and ChromiumOS source authority remains with their canonical googlesource repositories.
+
+Headless Chromium is an additional host-side automation/test capability. Unified headless Chrome is the default; legacy `chrome-headless-shell` is compatibility-only. Puppeteer, Playwright, the Rust `headless_chrome` client and Browserless are optional adapters, not installed dependencies. Runtime launch and remote debugging remain disabled until a sandboxed runner and immutable browser artifact pass the documented gates.
 
 ## Install
-
-<!-- Add installation instructions here. This section is yours — the AI will not modify it. -->
 
 ```bash
 git clone https://github.com/Interested-Deving-1896/chromiumos-stage3.git
@@ -24,52 +34,26 @@ cd chromiumos-stage3
 
 ## Usage
 
-<!-- Add usage examples here. This section is yours — the AI will not modify it. -->
-
-## Configuration
-
-<!-- Document configuration options here. This section is yours — the AI will not modify it. -->
-
-## CI
-
-<!-- AI:start:ci -->
-_CI documentation pending._
-<!-- AI:end:ci -->
+Review the documentation and pinned manifests before enabling any integration. No source-discovery contract authorizes execution of third-party scripts, installation, device mutation, firmware flashing, vboot signing or enrollment operations.
 
 ## Mirror chain
 
-<!-- AI:start:mirror-chain -->
-This repo is maintained in [`Interested-Deving-1896/chromiumos-stage3`](https://github.com/Interested-Deving-1896/chromiumos-stage3) and mirrored through:
-
-```
-Interested-Deving-1896/chromiumos-stage3  ──►  OpenOS-Project-OSP/chromiumos-stage3  ──►  OpenOS-Project-Ecosystem-OOC/chromiumos-stage3
-```
-
-Changes flow downstream automatically via the hourly mirror chain in
-[`fork-sync-all`](https://github.com/Interested-Deving-1896/fork-sync-all).
-Direct commits to OSP or OOC are detected and opened as PRs back to `Interested-Deving-1896`.
-<!-- AI:end:mirror-chain -->
-
-## Contributors
-
-<!-- AI:start:contributors -->
-_Contributors pending._
-<!-- AI:end:contributors -->
-
-## Origins
-
-<!-- AI:start:origins -->
-_Original project — no upstream fork._
-<!-- AI:end:origins -->
-
-## Resources
-
-<!-- AI:start:resources -->
-_No additional resource files found._
-<!-- AI:end:resources -->
+This repository is maintained at [Interested-Deving-1896/chromiumos-stage3](https://github.com/Interested-Deving-1896/chromiumos-stage3) and mirrored through OpenOS-Project-OSP and OpenOS-Project-Ecosystem-OOC by [fork-sync-all](https://github.com/Interested-Deving-1896/fork-sync-all).
 
 ## License
 
-<!-- AI:start:license -->
-[GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 [Interested-Deving-1896](https://github.com/Interested-Deving-1896)
-<!-- AI:end:license -->
+[GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 Interested-Deving-1896
+
+- [Qt WebEngine, QtCef and QmlWeb assimilation](docs/qt-webengine-qtcef-qmlweb.md) with [machine-readable technology and pipeline contract](integrations/qt-embedded-web-engines.json).
+
+Qt WebEngine is the primary Qt browser-engine path but the owned fork requires refresh against canonical Qt upstream. QtCef is a separate, legacy Windows/CEF sample and remains quarantined; QmlWeb is an older JavaScript QML-in-browser compatibility layer, not a browser engine. Neither is automatically built, installed or launched.
+
+
+- [Migration & Reverse Engineering Engine](docs/migration-reverse-engineering-engine.md) with [machine-readable pipeline contract](integrations/migration-reverse-engineering-engine.json). MREE maps canonical Chromium and ChromiumOS source into reviewable Qt 6/KDE 6 frontend, native-service backend-adapter and headless profiles; it does not blindly rewrite source or replace native build/runtime authority.
+
+
+The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. Stage3↔BDFS exchange is bidirectional, and KPort returns package/dependency and hardware-compatibility metadata for BDFS revalidation; the current implementation is contract- and fixture-tested, not a live connector.
+
+The Stage3 BDFS integration is pinned to the BDFS blended filesystem implementation and recognizes its kernel `bdfs_blend` and userspace FUSE-overlay backends. Stage3 only inspects an existing BDFS-managed mount; it does not mount, unmount or mutate the namespace.
+
+The optional BDFS exchange publisher writes only typed JSON metadata into pre-existing BDFS namespace exchange directories, and only with an explicit `--confirm-write` flag. It never overwrites records or promotes quarantined data.

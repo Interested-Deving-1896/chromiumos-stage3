@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Discover and classify Chromium, Google Chrome and ChromeOS GitHub source ecosystems without treating GitHub organization pages or mirrors as canonical ChromiumOS build inputs.",
+  "policy": {
+    "organization_crawling": "disabled-unbounded-org-ingestion",
+    "source_checkout": "manual-explicit-allowlist-only",
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "automatic_vboot_or_firmware_signing": false,
+    "automatic_release": false,
+    "unverified_source_state": "quarantined",
+    "immutable_revision_required_for_build": true,
+    "license_and_provenance_review_required": true
+  },
+  "authority": {
+    "chromium_browser_source": "https://chromium.googlesource.com/chromium/src",
+    "chromiumos_manifest": "https://chromium.googlesource.com/chromiumos/manifest",
+    "github_mirror_policy": "GitHub repositories are discovery/mirror inputs unless an upstream project explicitly designates them as canonical.",
+    "chromiumos_build_authority": "ChromiumOS repo manifest, project revisions, board configuration, GN/Ninja, Portage/eBuild and release processes remain authoritative."
+  },
+  "organizations": [
+    {
+      "id": "chromium",
+      "url": "https://github.com/chromium",
+      "role": "Chromium project GitHub organization",
+      "classification": "organization-catalog-not-a-source-repository",
+      "discovery_policy": "allowlisted-repository-discovery-only"
+    },
+    {
+      "id": "GoogleChrome",
+      "url": "https://github.com/GoogleChrome",
+      "role": "Google Chrome-related open-source projects and tooling",
+      "classification": "organization-catalog-not-a-single-product-source-of-truth",
+      "discovery_policy": "allowlisted-repository-discovery-only"
+    },
+    {
+      "id": "chromeos",
+      "url": "https://github.com/chromeos",
+      "role": "ChromeOS-related public projects and components",
+      "classification": "organization-catalog-not-the-canonical-ChromiumOS-manifest",
+      "discovery_policy": "allowlisted-repository-discovery-only"
+    }
+  ],
+  "repositories": [
+    {
+      "id": "chromium-browser",
+      "full_name": "chromium/chromium",
+      "url": "https://github.com/chromium/chromium",
+      "role": "Chromium browser source mirror",
+      "classification": "github-mirror-of-canonical-chromium-source",
+      "canonical_source": "https://chromium.googlesource.com/chromium/src",
+      "default_branch_observed": "main",
+      "repository_size_kib_observed": 69419837,
+      "ingestion": "metadata-only-no-bulk-clone",
+      "revision_policy": "resolve-and-record-immutable-commit-before-any-source-ingestion",
+      "build_authority": "Chromium upstream depot_tools, DEPS, GN and Ninja"
+    },
+    {
+      "id": "googlechrome-lighthouse",
+      "full_name": "GoogleChrome/lighthouse",
+      "url": "https://github.com/GoogleChrome/lighthouse",
+      "role": "Chrome developer tooling and performance auditing",
+      "classification": "adjacent-tooling-candidate",
+      "default_branch_observed": "main",
+      "ingestion": "metadata-only-until-separately-approved-and-qualified",
+      "revision_policy": "resolve-immutable-commit-license-and-provenance-before-use"
+    },
+    {
+      "id": "googlechrome-extensions-samples",
+      "full_name": "GoogleChrome/chrome-extensions-samples",
+      "url": "https://github.com/GoogleChrome/chrome-extensions-samples",
+      "role": "Chrome extension API examples",
+      "classification": "sample-and-documentation-candidate",
+      "default_branch_observed": "main",
+      "ingestion": "metadata-only-until-separately-approved-and-qualified",
+      "revision_policy": "resolve-immutable-commit-license-and-provenance-before-use"
+    },
+    {
+      "id": "chromeos-cros-codecs",
+      "full_name": "chromeos/cros-codecs",
+      "url": "https://github.com/chromeos/cros-codecs",
+      "role": "ChromeOS codec-related component candidate",
+      "classification": "chromeos-component-candidate-not-full-os-source",
+      "default_branch_observed": "main",
+      "ingestion": "metadata-only-until-manifest-membership-and-board-compatibility-are-verified",
+      "revision_policy": "prefer-ChromiumOS-manifest-pinned-revision"
+    },
+    {
+      "id": "chromeos-dev",
+      "full_name": "chromeos/chromeos.dev",
+      "url": "https://github.com/chromeos/chromeos.dev",
+      "role": "ChromeOS developer documentation and web resources",
+      "classification": "documentation-candidate-not-platform-build-input",
+      "default_branch_observed": "main",
+      "ingestion": "metadata-only-until-separately-approved-and-qualified",
+      "revision_policy": "resolve-immutable-commit-and-license-before-use"
+    }
+  ],
+  "integration_layers": [
+    {
+      "id": "upstream-catalog",
+      "description": "Organization and repository discovery, metadata, default-branch observation and immutable revision resolution."
+    },
+    {
+      "id": "source-provenance",
+      "description": "Canonical URL, mirror relationship, commit identity, license, source manifest membership and provenance evidence."
+    },
+    {
+      "id": "chromium-browser",
+      "description": "Chromium browser source remains separate from the ChromiumOS platform manifest; Qt WebEngine/KDE consumers must retain exact Chromium snapshot matching."
+    },
+    {
+      "id": "chromiumos-platform",
+      "description": "ChromeOS components may enter a build only through their canonical manifest/project and board-specific dependency graph."
+    },
+    {
+      "id": "developer-tooling",
+      "description": "GoogleChrome and ChromeOS auxiliary repositories may be presented to Qt/KDE developer tooling as typed, read-only metadata."
+    }
+  ],
+  "exclusions": [
+    "Do not recursively clone or mirror entire GitHub organizations.",
+    "Do not treat chromium/chromium GitHub mirror as the canonical Chromium source.",
+    "Do not treat chromeos GitHub organization as a substitute for chromiumos/manifest.",
+    "Do not import GoogleChrome samples or web tooling into the ChromiumOS system image by default.",
+    "Do not replace repo, GN/Ninja, Portage/eBuild, board configuration, Ash, Chrome, firmware, verified boot, recovery or A/B update mechanisms."
+  ]
+}

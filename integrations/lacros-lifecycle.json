@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "purpose": "Evidence-backed lifecycle record for the historical Lacros browser-separation experiment.",
+  "status": "deprecated-discontinued-unsupported",
+  "current_stage3_disposition": "historical-architecture-reference-only",
+  "chronology": [
+    {
+      "date": "2023-08",
+      "event": "Google previewed Lacros as an experimental Chrome browser for ChromeOS intended to decouple browser updates from OS updates.",
+      "source": "https://support.google.com/chromeos-beta/thread/284972520/ending-support-for-lacros-experimental-version-of-chrome-browser-for-chromeos?hl=en"
+    },
+    {
+      "date": "2024-07-12",
+      "event": "Google announced it was ending support for the experiment and stated Lacros would no longer be supported on ChromeOS M128.",
+      "source": "https://support.google.com/chromeos-beta/thread/284972520/ending-support-for-lacros-experimental-version-of-chrome-browser-for-chromeos?hl=en"
+    },
+    {
+      "date": "2024-07",
+      "event": "Chrome Enterprise Lacros Availability policy was deprecated; documented supported range is ChromeOS versions 92 through 130.",
+      "source": "https://chromeenterprise.google/policies/lacros-availability/"
+    },
+    {
+      "date": "2025-07-25",
+      "event": "ChromeOS enterprise community repeated Google's discontinuation explanation; this is corroborating community material, not the primary authority.",
+      "source": "https://www.androidenterprise.community/chromeos-general-discussions-18/lacros-2267"
+    },
+    {
+      "date": "current-documentation",
+      "event": "Chromium browser/ChromeOS architecture documentation labels Lacros deprecated and being deleted; it describes Ash Browser as the classic ChromeOS software containing Ash and the browser.",
+      "source": "https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/chromeos/code.md"
+    }
+  ],
+  "architecture": {
+    "historical_name": "Linux And ChRome OS",
+    "purpose": "separate the Chrome browser process/release from the Ash system UI",
+    "ash_chrome": "ChromeOS system UI and legacy/current integrated browser binary in the non-Lacros architecture",
+    "lacros_chrome": "historical standalone ChromeOS browser binary",
+    "crosapi": "IPC/API boundary between Ash and Lacros",
+    "source_authority": "both historical binaries were built from the Chromium source repository; Lacros is not an independent Chromium source tree"
+  },
+  "policy": {
+    "enable_lacros": false,
+    "set_lacros_availability": false,
+    "deploy_lacros": false,
+    "revive_lacros_as_stage3_default": false,
+    "treat_lacros_policy_as_current": false,
+    "preserve_native_ash_chrome_path": true,
+    "allow_historical_documentation_and_migration_research": true
+  },
+  "compatibility_notes": [
+    "The Chrome Enterprise Lacros Availability policy page is explicitly deprecated and its documented support ends at ChromeOS version 130.",
+    "The July 2024 Google announcement states Lacros is unsupported from ChromeOS M128; do not infer support from stale policy values or old feature flags.",
+    "The current Chromium architecture document describes Lacros as deprecated and being deleted.",
+    "The Chrome Unboxed article is secondary reporting; Google support and Chromium source documentation take precedence.",
+    "The Abhijeet K blog is useful as historical explanatory material only, not a current support contract."
+  ],
+  "stage3_requirements": [
+    "Do not add Lacros availability policy or feature-flag changes to images.",
+    "Do not package, enable or launch Lacros binaries as a supported Stage3 browser.",
+    "Keep Chromium Browser Git-source workflows anchored to canonical Chromium source and current supported upstream build targets.",
+    "Preserve Ash/Chrome and ChromiumOS native system UI and build authority.",
+    "Any future browser separation must be a newly designed, upstream-supported architecture with an explicit compatibility and security contract, not a Lacros revival by assumption."
+  ],
+  "secondary_references": [
+    {
+      "url": "https://chromeunboxed.com/google-is-shutting-down-lacros-the-standalone-browser-for-chromebooks/",
+      "role": "secondary reporting on Google's July 2024 discontinuation announcement",
+      "authority": "corroborating-only"
+    },
+    {
+      "url": "https://abhijeetk.github.io/What-is-LaCrOS/",
+      "role": "historical technical explanation of Lacros, Ash, crosapi and Wayland architecture",
+      "authority": "historical-technical-context-only",
+      "published": "2021-01-03"
+    },
+    {
+      "url": "https://www.androidenterprise.community/chromeos-general-discussions-18/lacros-2267",
+      "role": "community discussion repeating Google's discontinuation explanation",
+      "authority": "corroborating-only"
+    },
+    {
+      "url": "https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs%2Flacros.md",
+      "role": "third-party historical Chromium documentation mirror",
+      "authority": "archive-only-not-current-upstream-authority"
+    }
+  ]
+}
