@@ -130,5 +130,12 @@
   "desktop_session_consumers": [
     "chromium-browser-git-source-to-qt",
     "chromiumos-git-source-to-qt"
-  ]
-}
+  ],
+  "adjacent_platform_registry": "integrations/browser-platform-engines.json",
+  "adjacent_platform_consumers": [
+    "chromium-browser-git-source-to-qt",
+    "chromiumos-git-source-to-qt"
+  ],
+  "lacros_lifecycle_registry": "integrations/lacros-lifecycle.json",
+  "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target"
+}\n
