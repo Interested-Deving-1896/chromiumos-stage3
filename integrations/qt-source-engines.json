@@ -125,5 +125,10 @@
     "treating-Qt-Cef-as-the-same-engine-as-Qt-WebEngine",
     "replacing-ChromiumOS-GN-Ninja-Portage-or-repo-build-logic-with-CMake",
     "automatic-source-execution-installation-flashing-or-signing"
+  ],
+  "desktop_session_integration_registry": "integrations/desktop-session-engines.json",
+  "desktop_session_consumers": [
+    "chromium-browser-git-source-to-qt",
+    "chromiumos-git-source-to-qt"
   ]
 }
