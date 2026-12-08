@@ -11,6 +11,10 @@ on:
       - "schemas/platform-build-plan.schema.json"
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
+      - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "schemas/chromiumos-source-snapshot.schema.json"
+      - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "scripts/validate-chromiumos-qt-qml-kde.py"
       - ".github/workflows/validate-neon-reference.yml"
   push:
     branches: ['**']
@@ -23,6 +27,10 @@ on:
       - "schemas/platform-build-plan.schema.json"
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
+      - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "schemas/chromiumos-source-snapshot.schema.json"
+      - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "scripts/validate-chromiumos-qt-qml-kde.py"
       - ".github/workflows/validate-neon-reference.yml"
 
 permissions:
@@ -40,3 +48,5 @@ jobs:
         run: python3 scripts/validate-neon-reference.py
       - name: Validate unified platform build orchestration
         run: python3 scripts/validate-platform-build-orchestration.py
+      - name: Validate ChromiumOS Qt/QML/KDE downstream target
+        run: python3 scripts/validate-chromiumos-qt-qml-kde.py
