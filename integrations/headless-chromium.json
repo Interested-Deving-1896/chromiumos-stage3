@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "chromium-headless-automation",
+  "purpose": "Declarative integration contract for isolated Chromium headless automation, browser testing, rendering and remote DevTools Protocol clients on developer hosts and CI workers.",
+  "source_authority": {
+    "chromium_source": "https://chromium.googlesource.com/chromium/src",
+    "headless_upstream_documentation": "https://chromium.googlesource.com/chromium/src/+/lkgr/headless/README.md",
+    "lkgr_ref_is_moving": true,
+    "immutable_source_revision_required_for_build": true
+  },
+  "architecture": {
+    "default_mode": "unified-chrome-headless",
+    "unified_headless_minimum_documented_milestone": 112,
+    "legacy_headless_shell": {
+      "status": "separate-standalone-binary",
+      "minimum_documented_milestone": 132,
+      "binary_name": "chrome-headless-shell",
+      "use": "explicit-compatibility-only"
+    },
+    "control_protocol": "Chrome DevTools Protocol (CDP)",
+    "headful_mode_supported_by_same_browser_code": true
+  },
+  "integrations": [
+    {
+      "id": "chromium-headless-cdp",
+      "role": "upstream-native-browser-runtime-and-protocol",
+      "source": "https://chromium.googlesource.com/chromium/src",
+      "status": "canonical",
+      "allowed_use": ["headless page rendering", "DOM and metadata inspection", "screenshots", "PDF rendering", "automated browser tests"],
+      "qualification": ["immutable Chromium revision", "matching browser binary and protocol client", "sandbox and process-isolation validation"]
+    },
+    {
+      "id": "puppeteer",
+      "role": "primary-javascript-automation-client",
+      "source": "https://pptr.dev/",
+      "status": "supported-client-candidate",
+      "allowed_use": ["CDP automation", "browser tests", "screenshots and PDFs"],
+      "qualification": ["lockfile-pinned dependencies", "browser/client version compatibility", "isolated test profile"]
+    },
+    {
+      "id": "playwright",
+      "role": "alternative-automation-client",
+      "source": "https://playwright.dev/",
+      "status": "supported-client-candidate",
+      "allowed_use": ["CDP-compatible Chromium testing", "isolated browser contexts", "cross-browser test orchestration where explicitly needed"],
+      "qualification": ["lockfile-pinned dependencies", "browser/client version compatibility", "isolated test profile"]
+    },
+    {
+      "id": "headless-chrome-rust",
+      "role": "optional-rust-cdp-client",
+      "source": "https://docs.rs/headless_chrome/latest/headless_chrome/",
+      "crate": "headless_chrome",
+      "observed_documented_version": "1.0.22",
+      "status": "optional-client-candidate",
+      "allowed_use": ["Rust-driven CDP browser tests", "DOM interaction", "screenshots and PDF workflows"],
+      "qualification": ["Cargo.lock pinning", "crate and transitive dependency audit", "explicit verified browser binary path", "no implicit unverified browser download in release or privileged CI"]
+    },
+    {
+      "id": "browserless-remote-browser",
+      "role": "optional-external-managed-browser-provider",
+      "source": "https://www.browserless.io/",
+      "reference_article": "https://www.browserless.io/blog/headless-chrome",
+      "status": "optional-provider-adapter-not-required",
+      "allowed_use": ["explicitly configured remote browser sessions", "load-managed browser automation where policy permits"],
+      "qualification": ["user-provided endpoint and credentials", "secret-store-only credential handling", "data-residency and retention review", "network allowlist", "provider outage and rate-limit handling"]
+    }
+  ],
+  "pipelines": {
+    "chromium-browser-git-source-to-qt": {"consumer": "host-side-Qt-browser-testing-and-rendering", "enabled": false},
+    "chromiumos-git-source-to-qt": {"consumer": "host-side-ChromiumOS-developer-and-test-automation", "enabled": false},
+    "chromium-browser-git-source-to-kde": {"consumer": "host-side-KDE-browser-testing-and-rendering", "enabled": false},
+    "chromiumos-git-source-to-kde": {"consumer": "host-side-KDE-ChromiumOS-developer-and-test-automation", "enabled": false}
+  },
+  "security": {
+    "default_execution": "disabled-until-isolated-runner-qualified",
+    "run_as_unprivileged_user": true,
+    "browser_sandbox_required": true,
+    "disable_sandbox": false,
+    "remote_debugging_bind": "loopback-only-by-default",
+    "public_remote_debugging_endpoint": false,
+    "remote_endpoint_requires_authentication": true,
+    "per_job_temporary_profile": true,
+    "cross_job_profile_reuse": false,
+    "host_user_profile_access": false,
+    "secret_access_from_page_context": false,
+    "network_egress": "explicit-allowlist",
+    "resource_limits_required": true,
+    "job_timeout_required": true,
+    "process_tree_cleanup_required": true,
+    "unverified_binary_download": false,
+    "automatic_browser_install": false,
+    "automatic_browser_launch": false,
+    "automatic_device_mutation": false,
+    "automatic_firmware_or_vboot_signing": false,
+    "automatic_os_image_build_or_release": false
+  },
+  "validation": {
+    "contract_only": true,
+    "runtime_smoke_test_enabled": false,
+    "runtime_enablement_requires": ["pinned browser binary and SHA-256", "SBOM and license review", "sandboxed unprivileged runner", "loopback-only CDP test", "network and filesystem isolation tests", "bounded resource and timeout tests", "browser process cleanup tests"]
+  }
+}
