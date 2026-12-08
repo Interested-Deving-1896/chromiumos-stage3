@@ -16,6 +16,7 @@ on:
       - "docs/chromiumos-qt-qml-kde-downstream.md"
       - "scripts/validate-chromiumos-qt-qml-kde.py"
       - "scripts/acquire-current-sources.py"
+      - "scripts/test-acquire-current-sources.py"
       - ".github/workflows/validate-neon-reference.yml"
   push:
     branches: ['**']
@@ -33,6 +34,7 @@ on:
       - "docs/chromiumos-qt-qml-kde-downstream.md"
       - "scripts/validate-chromiumos-qt-qml-kde.py"
       - "scripts/acquire-current-sources.py"
+      - "scripts/test-acquire-current-sources.py"
       - ".github/workflows/validate-neon-reference.yml"
 
 permissions:
@@ -54,3 +56,5 @@ jobs:
         run: python3 scripts/validate-chromiumos-qt-qml-kde.py
       - name: Syntax-check source acquisition utility without running it
         run: python3 -m py_compile scripts/acquire-current-sources.py
+      - name: Test complete manifest project locking with temporary Git fixtures
+        run: python3 scripts/test-acquire-current-sources.py
