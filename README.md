@@ -14,7 +14,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
-- [BDFS Blended Unified Namespace integration](docs/bdfs-integration.md) with [Stage3 BDFS engine contract](integrations/bdfs.json), [source/artifact/dm-verity schemas](schemas/bdfs/), validator, read-only namespace probe and fixture tests.
+- [BDFS Blended Unified Namespace integration](docs/bdfs-integration.md) with [Stage3 BDFS engine contract](integrations/bdfs.json), [source/artifact/dm-verity schemas](schemas/bdfs/), validator, read-only namespace probe, guarded metadata-exchange publisher and fixture tests.
 - [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json) and bidirectional BDFS exchange.
 - [Chromium, GoogleChrome and ChromeOS upstream ecosystem](docs/chromium-googlechrome-chromeos-upstreams.md) with [allowlisted source catalog](integrations/upstream-ecosystem.json).
 - [Browser/platform and Lacros lifecycle audit](docs/chromiumos-browser-firmware-kernel-and-lacros.md), [pinned browser/platform registry](integrations/browser-platform-engines.json), and [Lacros lifecycle policy](integrations/lacros-lifecycle.json).
@@ -55,3 +55,5 @@ Qt WebEngine is the primary Qt browser-engine path but the owned fork requires r
 The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. Stage3↔BDFS exchange is bidirectional, and KPort returns package/dependency and hardware-compatibility metadata for BDFS revalidation; the current implementation is contract- and fixture-tested, not a live connector.
 
 The Stage3 BDFS integration is pinned to the BDFS blended filesystem implementation and recognizes its kernel `bdfs_blend` and userspace FUSE-overlay backends. Stage3 only inspects an existing BDFS-managed mount; it does not mount, unmount or mutate the namespace.
+
+The optional BDFS exchange publisher writes only typed JSON metadata into pre-existing BDFS namespace exchange directories, and only with an explicit `--confirm-write` flag. It never overwrites records or promotes quarantined data.
