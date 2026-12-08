@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "integration_id": "chromiumos-ash-aura-mus-pychrome-serving-builds",
+  "status": "architecture-contract-and-read-only-repository-assessment",
+  "desktop_policy": {
+    "default_stage3_session": "KDE-Plasma-6",
+    "compatibility_session": "ChromiumOS-Ash",
+    "compatibility_policy": "retain-Ash-as-separately-selectable-session-until-feature-parity-and-board-qualification-pass",
+    "ui_framework": "Qt-6-QML-KDE-Frameworks-6",
+    "mutual_exclusion": "Ash-and-Plasma-must-not-simultaneously-own-display-compositor-input-or-session-lifecycle"
+  },
+  "chromium_ui_architecture": {
+    "aura": {
+      "role": "low-level-window-hierarchy-event-dispatch-focus-activation-and-compositor-framework",
+      "policy": "preserve-where-required-by-Chromium-and-Ash; not-a-desktop-shell-or-Qt-replacement",
+      "authority": "pinned-Chromium-source-DEPS-BUILD-gn-public-headers-and-tests"
+    },
+    "ash": {
+      "role": "ChromeOS-system-shell-and-window-manager-built-on-Views-and-Aura",
+      "consumer_boundary": "use-ash-public-interfaces; obey-DEPS-and-OWNERS",
+      "migration": "map-shell-capabilities-to-Plasma-or-Stage3-components; retain-Ash-until-qualification"
+    },
+    "mus_mash": {
+      "role": "historical-Mandoline-UI-Service-and-Mojo-Ash-process-separation-project",
+      "status": "historical-Mash-project-stopped-around-2019-04-per-current-ash-README-history",
+      "policy": "architecture-reference-only; do-not-revive-old-mus-mash-runtime-flags-or-commands",
+      "future_reuse": "only-current-maintained-Mojo-services-and-interfaces-verified-in-pinned-source"
+    }
+  },
+  "pychrome": {
+    "repository": "https://github.com/Interested-Deving-1896/Pychrome",
+    "declared_parent": "https://github.com/DEV1234simple/Pychrome",
+    "default_branch": "main",
+    "inspected_stack": ["Python", "PyQt5", "QtWebEngineWidgets", "QWebEngineView"],
+    "role": "quarantined-small-browser-window-prototype-reference-only",
+    "observed_scope": ["QMainWindow", "QWebEngineView", "back-forward-reload-home-toolbar", "URL-entry"],
+    "limitations": ["not-ChromiumOS-port", "not-browser-engine", "not-system-shell", "not-production-browser", "PyQt5-not-Qt6"],
+    "license_status": "unverified-no-repository-license-metadata-or-root-LICENSE-file-observed",
+    "security_findings": ["fixed-HTTP-home-URL", "navigation-input-needs-validation", "event-loop-called-twice"],
+    "promotion_gates": [
+      "audit-upstream-fork-ancestry-and-complete-license-history",
+      "port-to-supported-Qt6-PyQt6-or-PySide6-stack",
+      "preserve-QtWebEngine-Chromium-sandbox-and-security-controls",
+      "test-navigation-permissions-downloads-profiles-certificates-and-external-protocols",
+      "package-and-test-in-isolated-Stage3-runtime"
+    ],
+    "production_runtime_enabled": false
+  },
+  "serving_builds_catalogue": {
+    "url": "https://chromiumdash.appspot.com/serving-builds?deviceCategory=ChromeOS",
+    "role": "read-only-operational-device-and-serving-build-reference",
+    "permitted_uses": [
+      "device-board-qualification-matrix",
+      "upstream-channel-and-version-reference",
+      "test-target-selection",
+      "upstream-baseline-correlation-when-mapping-is-verifiable"
+    ],
+    "not_authoritative_for": [
+      "ChromiumOS-source-manifest",
+      "Chromium-DEPS-graph",
+      "Portage-eBuild-or-board-sysroot",
+      "Stage3-image-compatibility",
+      "authorization-to-flash-recover-enroll-sign-or-update-devices"
+    ],
+    "future_adapter": {
+      "mode": "metadata-only",
+      "require_documented_public_endpoint": true,
+      "record_retrieval_timestamp": true,
+      "record_raw_response_digest": true,
+      "retain_original_source_record": true,
+      "normalize": ["device", "model", "board", "channel", "milestone", "version", "build_id", "serving_or_eligibility_status", "artifact_or_recovery_url_metadata"],
+      "validate_schema_and_urls": true,
+      "execute_downloaded_artifacts": false,
+      "fail_closed_on_endpoint_or_schema_change": true
+    }
+  },
+  "safety": {
+    "source_discovery_read_only": true,
+    "no_unreviewed_hooks_or_scripts": true,
+    "no_device_mutation": true,
+    "no_firmware_flashing": true,
+    "no_recovery_media_creation": true,
+    "no_production_vboot_signing_or_keys": true,
+    "no_device_enrollment": true,
+    "no_production_release": true
+  },
+  "validation_status": {
+    "repository_metadata_and_source_inspection": "Pychrome metadata-root-listing-README-main.py inspected",
+    "aura_ash_mus_current_source_inventory": "pending-pinned-Chromium-checkout",
+    "serving_builds_live_ingestion": "not-enabled",
+    "Pychrome_build_or_port": "not-run"
+  }
+}
