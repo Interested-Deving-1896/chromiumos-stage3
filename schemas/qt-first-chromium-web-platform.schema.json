@@ -141,7 +141,10 @@
         "canonical_compare_behind_by",
         "merge_base",
         "interpretation",
-        "disposition"
+        "disposition",
+        "canonical_chromium_submodule_commit",
+        "fork_chromium_submodule_commit",
+        "submodule_update"
       ],
       "properties": {
         "canonical_commit": {
@@ -159,6 +162,18 @@
         "canonical_compare_behind_by": {
           "type": "integer",
           "minimum": 0
+        },
+        "canonical_chromium_submodule_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "fork_chromium_submodule_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "submodule_update": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "additionalProperties": true
