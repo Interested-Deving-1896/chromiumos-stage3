@@ -102,4 +102,4 @@
   ],
   "lacros_lifecycle_registry": "integrations/lacros-lifecycle.json",
   "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target"
-}\n
+}
