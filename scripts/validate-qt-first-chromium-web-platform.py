@@ -59,7 +59,8 @@ if "gpu-compositor" not in by_id["kde-union-engine"].get("must_not_own", []):
     fail("KDE Union must not become a GPU compositor")
 
 audit = data.get("qt_webengine_upstream_audit", {})
-for key in ("canonical_commit", "fork_commit", "merge_base"):
+for key in ("canonical_commit", "fork_commit", "merge_base",
+            "canonical_chromium_submodule_commit", "fork_chromium_submodule_commit"):
     if not re.fullmatch(r"[0-9a-f]{40}", audit.get(key, "")):
         fail(f"{key} must be an immutable 40-character commit")
 if audit.get("canonical_compare_ahead_by") != 655 or audit.get("canonical_compare_behind_by") != 0:
