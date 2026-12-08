@@ -28,3 +28,15 @@ KPort must not become a second ChromiumOS image builder. Its Pacstall package mo
 No KPort source is cloned or executed by Stage3 discovery. No Pacstall install, ChromiumOS image build, Portage replacement, kernel/firmware/partition mutation, device flashing, enrollment, vboot signing or production-key access is enabled. Unverified source/artifacts remain quarantined.
 
 KPort's own CI secrets and workflows are not imported or reused by ChromiumOS-stage3. Any future integration must use repository-scoped credentials and narrowly scoped permissions, with no cross-repository secret sharing.
+
+
+## Bidirectional BDFS integration
+
+Stage3's BDFS engine targets the **BDFS Blended Unified Namespace**; it does not establish a parallel ChromiumOS namespace. The versioned contract is [`integrations/bdfs.json`](../integrations/bdfs.json), with record schemas under [`schemas/bdfs/`](../schemas/bdfs/).
+
+- **Stage3 → BDFS:** submit immutable source snapshots and reviewed artifact/rootfs candidates.
+- **BDFS → Stage3:** return qualification decisions, content-addressed artifact descriptors and provenance references.
+- **KPort → BDFS/Stage3:** return package/dependency, USE-flag, hardware compatibility and target requirement metadata; BDFS revalidates these records before trust or namespace use.
+- **BDFS → KPort:** provide verified artifact descriptors for downstream supported package targets.
+
+KPort cannot write BDFS namespace objects, promote quarantined artifacts or alter source provenance. ChromiumOS Portage/eBuild and boot/release authority remain unchanged. This is currently a validated contract and fixture suite, not a live API connection or real artifact transfer.
