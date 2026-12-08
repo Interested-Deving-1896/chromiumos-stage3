@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "engine": "KDE Union Engine",
+  "project": "ChromiumOS-stage3",
+  "status": "architecture-contract",
+  "default_desktop": {
+    "shell": "KDE Plasma",
+    "window_manager_compositor": "KWin",
+    "first_qualification_variant": "Plasma Nano",
+    "promotion_policy": "Nano qualification gates must pass before enabling additional Plasma variants"
+  },
+  "unification_policy": {
+    "model": "capability-and-adapter-unification",
+    "single_compositor_owner": "KWin for the Plasma session",
+    "qt_qml_default_for_product_ui": true,
+    "preserve_chromium_web_platform": true,
+    "preserve_native_platform_security_boundaries": true
+  },
+  "components": [
+    {
+      "name": "Ash",
+      "role": "ChromeOS shell capability source and compatibility session",
+      "disposition": "adapt-capabilities-to-KDE; retain-selectable-compatibility-session"
+    },
+    {
+      "name": "Aura",
+      "role": "Chromium window hierarchy, event and widget foundation",
+      "disposition": "retain-required-Chromium-framework; integrate-through-public-interfaces"
+    },
+    {
+      "name": "MUS-Mash",
+      "role": "historical service/process separation research",
+      "disposition": "reference-only; do-not-revive-obsolete-runtime"
+    },
+    {
+      "name": "Pychrome",
+      "role": "small PyQt5 QtWebEngine browser prototype",
+      "disposition": "quarantine; UX-reference-only; license-and-security-audit-required"
+    },
+    {
+      "name": "Chromium-Ozone",
+      "role": "Chromium platform abstraction for input and graphics",
+      "disposition": "prefer-current-upstream-backends"
+    },
+    {
+      "name": "ozone-wayland-webOS-upstream",
+      "repository": "https://github.com/xingri/ozone-wayland-webOS",
+      "role": "historical external Ozone/Wayland implementation",
+      "disposition": "ancestry-and-license-audit; no direct adoption"
+    },
+    {
+      "name": "ozone-wayland-webOS-stage3-fork",
+      "repository": "https://github.com/Interested-Deving-1896/ozone-wayland-webOS",
+      "role": "downstream candidate fork",
+      "disposition": "read-only-audit-required-before-port-or-build"
+    }
+  ],
+  "input": {
+    "native_path": [
+      "device-transport",
+      "kernel-HID-and-drivers",
+      "evdev-or-joydev",
+      "KWin-seat-and-libinput",
+      "Wayland-protocol",
+      "Chromium-Ozone-Wayland"
+    ],
+    "preserve_native_evdev": true,
+    "avoid_duplicate_raw_device_ownership": true,
+    "sensitive_diagnostics_opt_in": true
+  },
+  "graphics": {
+    "chromium_pipeline": [
+      "Blink",
+      "Skia",
+      "cc",
+      "Viz",
+      "GPU-process",
+      "ANGLE-and-platform-buffer-sync"
+    ],
+    "desktop_compositor": "KWin",
+    "qt_quick_pipeline": "separate-scene-graph-coordinated-through-supported-platform-interfaces",
+    "preserve_gpu_process_isolation": true,
+    "software_fallback_required": true,
+    "qualify": [
+      "DRM-KMS",
+      "GBM-EGL",
+      "explicit-sync",
+      "fractional-scaling",
+      "color-management-HDR",
+      "video-decode-overlays",
+      "GPU-reset",
+      "multi-GPU"
+    ]
+  },
+  "profiles": {
+    "headless": {
+      "ozone": "headless",
+      "purpose": [
+        "CI",
+        "automation",
+        "screenshot-regression",
+        "service-validation"
+      ],
+      "display_required": false,
+      "gpu_assumption": "software-rendering-baseline; GPU optional where runner supports it"
+    },
+    "plasma-nano": {
+      "priority": 1,
+      "purpose": [
+        "service-foundation",
+        "browser-UI",
+        "KWin-Wayland-integration",
+        "input-and-graphics-qualification"
+      ]
+    },
+    "other-plasma-variants": {
+      "priority": 2,
+      "promotion_gate": "reuse-KUE-contracts-and-pass-variant-plus-board-qualification"
+    }
+  },
+  "safety": {
+    "execute_untrusted_upstream_hooks_during_discovery": false,
+    "device_mutation": false,
+    "firmware_flashing": false,
+    "production_signing": false,
+    "enrollment": false,
+    "recovery": false,
+    "production_activation": false
+  },
+  "references": {
+    "input_stack": "https://www.chromium.org/chromium-os/developer-library/reference/infrastructure/input-stack/",
+    "graphics": "https://www.chromium.org/developers/design-documents/chromium-graphics/",
+    "ozone": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/ozone_overview.md",
+    "phoronix_ozone_2025": "https://www.phoronix.com/news/Chromium-Ozone-Wayland-2025",
+    "phoronix_wayland_color_management": "https://www.phoronix.com/news/Chrome-Lands-Wayland-CM"
+  }
+}
