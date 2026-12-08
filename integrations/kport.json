@@ -53,7 +53,7 @@
       "repository": "https://github.com/Interested-Deving-1896/KPort",
       "pull_request": 101,
       "branch": "feat/bdfs-metadata-bridge",
-      "revision": "94681c93fa5a279fd5d4a4c814ea3d3a4364a6d9",
+      "revision": "20908b2f7c3c17a1eb54f953bb58daa023021f30",
       "paths": [
         "scripts/bdfs-namespace-bridge.py",
         "tests/test_bdfs_namespace_bridge.py",
@@ -65,10 +65,11 @@
       },
       "status": "draft-adapter-fixture-CI-passed-review-pending",
       "validation": {
-        "workflow_run": 47971958485,
+        "workflow_run": 47972436031,
         "result": "success",
-        "fixture_tests": 5
-      }
+        "fixture_tests": 6
+      },
+      "mount_identity": "requires-active-bdfs_blend-or-fuse.fuse-overlayfs-mountinfo-entry"
     }
   },
   "policy": {
