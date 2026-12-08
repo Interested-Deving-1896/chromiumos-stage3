@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/bdfs/source-snapshot.schema.json",
+  "title": "BDFS source snapshot descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "canonical_uri", "revision", "tree_digest", "license_status", "provenance", "trust_state"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "canonical_uri": {"type": "string", "format": "uri"},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+    "tree_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "license_status": {"enum": ["reviewed", "pending", "rejected"]},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["acquired_at", "acquisition_tool", "origin"],
+      "properties": {
+        "acquired_at": {"type": "string", "format": "date-time"},
+        "acquisition_tool": {"type": "string", "minLength": 1},
+        "origin": {"type": "string", "minLength": 1}
+      }
+    },
+    "trust_state": {"enum": ["quarantined", "verified", "eligible"]}
+  }
+}
