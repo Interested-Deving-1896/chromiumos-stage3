@@ -27,7 +27,12 @@
         "desktop_stack": "KDE-Plasma-6-and-KF6",
         "application_path": "KDE-browser-application-or-browser-shell-consuming-Qt-WebEngine",
         "browser_engine": "Qt-WebEngine-release-matched-Chromium-snapshot-and-patchset",
-        "optional_kde_integration": ["KIO", "KConfig", "KGlobalAccel", "Kirigami-or-Widgets-UI"],
+        "optional_kde_integration": [
+          "KIO",
+          "KConfig",
+          "KGlobalAccel",
+          "Kirigami-or-Widgets-UI"
+        ],
         "native_build_authority": "Chromium-GN-Ninja-and-Qt-WebEngine-integration"
       },
       "outputs": [
@@ -84,5 +89,10 @@
     "treating-KDE-browser-shell-as-the-Chromium-browser-source-tree",
     "automatic-source-execution-installation-flashing-or-signing",
     "unmatched-Qt-WebEngine-and-Chromium-revision-pairings"
+  ],
+  "desktop_session_integration_registry": "integrations/desktop-session-engines.json",
+  "desktop_session_consumers": [
+    "chromium-browser-git-source-to-kde",
+    "chromiumos-git-source-to-kde"
   ]
 }
