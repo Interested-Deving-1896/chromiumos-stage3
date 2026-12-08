@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "migration-reverse-engineering-engine",
+  "name": "Migration & Reverse Engineering Engine",
+  "purpose": "A staged, evidence-driven source analysis and migration framework that maps canonical Chromium Browser and ChromiumOS source trees into Qt 6/KDE 6 frontend, backend-adapter and headless integration layers without replacing upstream platform authority.",
+  "policy": {
+    "source_discovery": "explicit-canonical-and-auditable",
+    "source_revisions": "immutable-commit-and-complete-dependency-lock-required",
+    "source_execution_during_analysis": false,
+    "automatic_rewrite": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_device_mutation": false,
+    "automatic_firmware_or_vboot_signing": false,
+    "unverified_inputs": "quarantined",
+    "transformation_mode": "reviewable-generated-patches-only-after-analysis-and-human-approval",
+    "native_authority": "Chromium-and-ChromiumOS-native-build-runtime-security-and-update-contracts-preserved"
+  },
+  "sources": [
+    {
+      "id": "chromium-browser",
+      "name": "Chromium Browser",
+      "canonical_url": "https://chromium.googlesource.com/chromium/src",
+      "checkout": "depot_tools-fetch-and-gclient",
+      "revision_policy": "immutable-Chromium-commit-with-DEPS-hooks-toolchain-and-platform-dependency-lock",
+      "scope": "browser-core-renderer-networking-gpu-content-services-UI-boundaries-and-headless"
+    },
+    {
+      "id": "chromiumos",
+      "name": "ChromiumOS",
+      "canonical_url": "https://chromium.googlesource.com/chromiumos/manifest",
+      "checkout": "repo-manifest-and-all-pinned-project-revisions",
+      "revision_policy": "immutable-manifest-and-every-project-toolchain-board-overlay-and-firmware-input",
+      "scope": "platform-services-board-configurations-Ash-Chrome-boot-update-recovery-and-build-interfaces"
+    }
+  ],
+  "pipeline": [
+    {
+      "stage": 1,
+      "id": "source-acquisition",
+      "name": "Source acquisition and provenance",
+      "outputs": [
+        "immutable-source-lock",
+        "manifest-and-DEPS-graph",
+        "license-and-origin-inventory"
+      ],
+      "gate": "verified-origin-immutable-revisions-license-review"
+    },
+    {
+      "stage": 2,
+      "id": "static-analysis",
+      "name": "Static analysis and reverse-engineering inventory",
+      "outputs": [
+        "module-and-target-graph",
+        "API-ABI-interface-catalog",
+        "build-target-and-dependency-graph",
+        "security-boundary-map"
+      ],
+      "gate": "read-only-parsers-no-upstream-hooks-or-script-execution"
+    },
+    {
+      "stage": 3,
+      "id": "semantic-classification",
+      "name": "Semantic classification and migration planning",
+      "outputs": [
+        "component-capability-map",
+        "Qt-KDE-adapter-candidates",
+        "native-only-boundary-register",
+        "migration-gap-and-risk-report"
+      ],
+      "gate": "evidence-backed-mapping-no-assumed-equivalence"
+    },
+    {
+      "stage": 4,
+      "id": "adapter-design",
+      "name": "Qt 6/KDE 6 adapter generation",
+      "outputs": [
+        "reviewable-adapter-skeletons",
+        "API-contracts",
+        "interface-tests-and-fixtures"
+      ],
+      "gate": "generated-diffs-reviewable-no-blind-source-rewrites"
+    },
+    {
+      "stage": 5,
+      "id": "profile-assembly",
+      "name": "Frontend, backend and headless profiles",
+      "outputs": [
+        "desktop-frontend-profile",
+        "service-backend-profile",
+        "headless-automation-profile",
+        "profile-dependency-locks"
+      ],
+      "gate": "profiles-compose-only-qualified-components"
+    },
+    {
+      "stage": 6,
+      "id": "qualification",
+      "name": "Reproducibility and compatibility qualification",
+      "outputs": [
+        "build-and-test-evidence",
+        "SBOM-and-license-report",
+        "provenance-attestation",
+        "migration-readiness-report"
+      ],
+      "gate": "isolated-builds-tests-security-review-and-human-promotion"
+    }
+  ],
+  "profiles": {
+    "frontend": {
+      "default_stack": "Qt 6 and KDE Frameworks 6 / Plasma 6 on supported host or target environments",
+      "responsibility": "native Qt/KDE application shell, developer control plane, settings, navigation, accessibility and integration adapters",
+      "not_a_replacement_for": "ChromiumOS Ash/Chrome system UI or browser-owned web platform UI"
+    },
+    "backend": {
+      "default_stack": "Chromium and ChromiumOS native services with narrowly scoped Qt-facing adapters",
+      "responsibility": "preserve Chromium content/network/render/GPU/process/security services and ChromiumOS platform services; expose typed APIs to Qt clients",
+      "not_a_replacement_for": "GN/Ninja, depot_tools, DEPS, repo, Portage/eBuild, board tooling, kernel, firmware, verified boot, recovery or update authority"
+    },
+    "headless": {
+      "default_stack": "Chromium unified headless plus CDP; Qt 6 orchestration adapters where useful",
+      "responsibility": "isolated automation, rendering, testing and service workflows without a desktop session",
+      "requirements": [
+        "immutable-browser-build",
+        "unprivileged-sandboxed-runner",
+        "loopback-only-CDP",
+        "ephemeral-profile",
+        "network-egress-policy",
+        "resource-and-time-limits",
+        "process-cleanup"
+      ]
+    }
+  },
+  "consumers": [
+    "chromium-browser-git-source-to-qt",
+    "chromiumos-git-source-to-qt",
+    "chromium-browser-git-source-to-kde",
+    "chromiumos-git-source-to-kde",
+    "headless-chromium-automation"
+  ],
+  "explicit_exclusions": [
+    "translating-all-Chromium-or-ChromiumOS-source-code-mechanically-into-Qt",
+    "replacing-Chromium-native-renderer-content-network-GPU-process-or-security-architecture",
+    "replacing-ChromiumOS-Ash-Chrome-system-UI-or-platform-services",
+    "replacing-depot_tools-DEPS-GN-Ninja-repo-Portage-or-board-build-workflows",
+    "blindly-generating-or-applying-source-rewrites-without-review",
+    "executing-upstream-hooks-build-scripts-or-untrusted-code-during-reverse-engineering",
+    "firmware-flashing-partition-writes-vboot-signing-enrollment-or-production-release"
+  ],
+  "promotion_requirements": [
+    "immutable-source-and-dependency-locks",
+    "complete-license-and-SBOM-review",
+    "security-and-trust-boundary-review",
+    "adapter-contract-and-fixture-tests",
+    "isolated-reproducible-build-evidence",
+    "human-review-and-explicit-promotion"
+  ]
+}
