@@ -53,7 +53,7 @@
       "repository": "https://github.com/Interested-Deving-1896/KPort",
       "pull_request": 101,
       "branch": "feat/bdfs-metadata-bridge",
-      "revision": "20908b2f7c3c17a1eb54f953bb58daa023021f30",
+      "revision": "52c0afba578da39e59036568b32ed8c40773ed7e",
       "paths": [
         "scripts/bdfs-namespace-bridge.py",
         "tests/test_bdfs_namespace_bridge.py",
