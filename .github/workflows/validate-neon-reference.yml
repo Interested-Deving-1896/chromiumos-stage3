@@ -13,6 +13,8 @@ on:
       - "scripts/validate-platform-build-orchestration.py"
       - "integrations/chromiumos-qt-qml-kde-downstream.json"
       - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
+      - "integrations/ash-aura-mus-pychrome-serving-builds.json"
+      - "docs/ash-aura-mus-pychrome-serving-builds.md"
       - "schemas/chromiumos-source-snapshot.schema.json"
       - "docs/chromiumos-qt-qml-kde-downstream.md"
       - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
@@ -62,5 +64,7 @@ jobs:
         run: python3 -m py_compile scripts/acquire-current-sources.py
       - name: Validate Gentoo KDE and Node/QML integration JSON
         run: python3 -m json.tool integrations/gentoo-kde-nodegui-node-qml-canonic.json > /dev/null
+      - name: Validate Ash Aura MUS Pychrome and serving-build integration JSON
+        run: python3 -m json.tool integrations/ash-aura-mus-pychrome-serving-builds.json > /dev/null
       - name: Test complete manifest project locking with temporary Git fixtures
         run: python3 scripts/test-acquire-current-sources.py
