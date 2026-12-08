@@ -13,7 +13,7 @@ The shared contract in `integrations/desktop-session-engines.json` pins the insp
 | Pipeline | Permitted references |
 |---|---|
 | Chromium Browser Git-Source-to-Qt | Union as optional Qt style library |
-| ChromiumOS Git-Source-to-Qt | Union as optional host control-plane style; ChromeOS-kde and Chrome-OS-kde as theme/layout references |
+| ChromiumOS Git-Source-to-Qt | Union as optional host control-plane style |
 | Chromium Browser Git-Source-to-KDE | Union plus qualified host-side KDE theme/layout references |
 | ChromiumOS Git-Source-to-KDE | Union plus qualified host-side KDE theme/layout references |
 
@@ -42,7 +42,7 @@ Disposition: historical visual reference only until license, asset provenance an
 ## Engine boundaries
 
 - The Chromium Browser engines continue to obtain browser source from `https://chromium.googlesource.com/chromium/src`. Qt WebEngine must control the exact Chromium snapshot and patch set; Union is only an optional Qt style dependency.
-- The ChromiumOS engines continue to obtain platform source from `https://chromium.googlesource.com/chromiumos/manifest`. Qt/KDE applications are host-side developer interfaces and do not replace Ash, Chrome, the ChromeOS system UI, `repo`, GN/Ninja, Portage/eBuild, board configuration, firmware, verified boot, recovery or A/B updates.
+- The KDE theme/layout references apply only to the KDE pipelines; they are not Qt dependencies. The ChromiumOS engines continue to obtain platform source from `https://chromium.googlesource.com/chromiumos/manifest`. Qt/KDE applications are host-side developer interfaces and do not replace Ash, Chrome, the ChromeOS system UI, `repo`, GN/Ninja, Portage/eBuild, board configuration, firmware, verified boot, recovery or A/B updates.
 - Theme assets can be considered only for a separate KDE-hosted developer environment. They must not be deployed into a ChromiumOS image by implication.
 - No repository installer, maintainer script, build hook or source download is run by these contracts.
 
