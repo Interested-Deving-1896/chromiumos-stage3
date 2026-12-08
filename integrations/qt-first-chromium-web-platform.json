@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "qt-first-chromium-web-platform",
+  "purpose": "Stage3-wide Qt 6/QML/KDE Union default frontend and browser integration policy while preserving Blink and Chromium as web-platform and content-rendering authorities.",
+  "policy": {
+    "default_frontend": "qt6-qml-qtquick-kde-frameworks6-kde-union",
+    "web_platform_authority": "chromium-blink",
+    "javascript_authority": "chromium-v8",
+    "browser_security_authority": "chromium-process-model-sandbox-site-isolation-and-browser-services",
+    "web_content_rendering": "blink-skia-cc-viz-chromium-gpu-process",
+    "qt_browser_integration": "qt-webengine-matched-release-and-chromium-snapshot",
+    "desktop_compositor": "plasma-kwin",
+    "kde_union_role": "capability-contracts-adapters-lifecycle-policy-diagnostics-and-conformance-only",
+    "automatic_source_refresh": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_runtime": false,
+    "automatic_device_mutation": false,
+    "automatic_firmware_flash": false,
+    "automatic_vboot_signing": false,
+    "unqualified_source_state": "quarantined"
+  },
+  "components": [
+    {
+      "id": "qt6-qml-qtquick",
+      "role": "default-stage3-application-and-product-ui",
+      "owns": [
+        "browser-chrome",
+        "tabs-navigation-menus-dialogs",
+        "settings-and-preferences",
+        "downloads-and-permission-ux",
+        "adaptive-and-touch-ui",
+        "kde-integration"
+      ],
+      "must_not_own": [
+        "html-css-dom-web-standards",
+        "blink-layout-or-web-content-paint"
+      ]
+    },
+    {
+      "id": "blink",
+      "role": "authoritative-web-platform-engine",
+      "owns": [
+        "dom",
+        "html",
+        "css",
+        "style",
+        "layout",
+        "web-platform-lifecycle",
+        "web-content-paint"
+      ]
+    },
+    {
+      "id": "v8",
+      "role": "authoritative-javascript-engine",
+      "owns": [
+        "javascript-execution",
+        "blink-javascript-integration"
+      ]
+    },
+    {
+      "id": "chromium-skia-cc-viz-gpu",
+      "role": "authoritative-chromium-web-content-rendering-and-compositing",
+      "owns": [
+        "rasterization",
+        "compositor-pipeline",
+        "viz-display-composition",
+        "gpu-process-and-rendering-backends"
+      ]
+    },
+    {
+      "id": "qt-webengine",
+      "role": "preferred-qt-facing-chromium-embedding-api",
+      "requires": [
+        "matched-qt-release",
+        "exact-chromium-submodule-sha",
+        "qt-module-dependency-lock",
+        "patch-inventory",
+        "license-and-third-party-notice-audit",
+        "security-fix-verification"
+      ],
+      "must_not": [
+        "arbitrary-chromium-submodule-substitution",
+        "unreviewed-profile-sharing"
+      ]
+    },
+    {
+      "id": "kde-union-engine",
+      "role": "cross-component-capability-and-integration-layer",
+      "must_not_own": [
+        "web-engine",
+        "browser-process-model",
+        "gpu-compositor",
+        "window-manager"
+      ]
+    },
+    {
+      "id": "plasma-kwin",
+      "role": "default-stage3-desktop-session-and-wayland-compositor"
+    }
+  ],
+  "qt_webengine_upstream_audit": {
+    "observed_at": "2026-12-08",
+    "canonical_repository": "qt/qtwebengine",
+    "canonical_branch": "dev",
+    "canonical_commit": "486388002b34b70dbfe16ddabb034312a3712d13",
+    "canonical_commit_date": "2026-12-08",
+    "canonical_chromium_base": "146.0.7680.216",
+    "canonical_security_patch_level": "146.0.7680.216",
+    "canonical_compare_ahead_by": 655,
+    "canonical_compare_behind_by": 0,
+    "fork_repository": "Interested-Deving-1896/qtwebengine",
+    "fork_branch": "dev",
+    "fork_commit": "00492b7d4f895901e19476ac7373409daba488c7",
+    "fork_commit_date": "2025-08-19",
+    "fork_chromium_base": "134.0.6998.208",
+    "fork_security_patch_level": "139.0.7258.67",
+    "merge_base": "00492b7d4f895901e19476ac7373409daba488c7",
+    "compare_response_file_cap": 300,
+    "interpretation": "sampled-fork-head-is-ancestor-of-sampled-upstream-head-no-fork-only-commits-established-by-this-comparison",
+    "disposition": "refresh-required-review-branch-only-no-force-push-no-build",
+    "qt_module_dependency_file": "dependencies.yaml",
+    "canonical_qt_minimum_observed": "Qt 6.8 BuildInternals in top-level CMake",
+    "license_policy": "canonical-REUSE-and-per-file-SPDX-plus-Chromium-third-party-notices-authoritative-GitHub-repository-license-metadata-is-not-sufficient"
+  },
+  "compatibility_tuple": [
+    "qt-webengine-release-tag-and-source-commit",
+    "chromium-src-3rdparty-submodule-commit-and-CHROMIUM_VERSION",
+    "required-qt-module-dependency-commits",
+    "qt-cmake-gn-ninja-toolchain-target-and-build-configuration",
+    "qt-patch-inventory-and-chromium-security-fix-evidence",
+    "REUSE-SPDX-and-third-party-license-notices",
+    "compatibility-assessment-against-selected-chromium-and-chromiumos-source-locks"
+  ],
+  "hard_gates": [
+    "reject-unmatched-qt-webengine-and-chromium-source-pairs",
+    "reject-unverified-security-fix-level",
+    "reject-incomplete-source-dependency-or-toolchain-lock",
+    "reject-unreviewed-license-or-third-party-notice-gaps",
+    "preserve-chromium-sandbox-site-isolation-process-and-profile-boundaries",
+    "require-explicit-gpu-buffer-synchronization-and-lifetime-qualification",
+    "require-accessibility-ime-media-download-permission-certificate-and-printing-tests",
+    "require-wayland-ozone-kwin-and-plasma-nano-board-qualification-before-promotion"
+  ],
+  "pipeline_mapping": {
+    "chromium-browser-git-source-to-qt": [
+      "qt6-qml-qtquick",
+      "qt-webengine",
+      "blink",
+      "v8",
+      "chromium-skia-cc-viz-gpu"
+    ],
+    "chromium-browser-git-source-to-kde": [
+      "qt6-qml-qtquick",
+      "qt-webengine",
+      "kde-union-engine",
+      "plasma-kwin"
+    ],
+    "chromiumos-git-source-to-qt": [
+      "qt6-qml-qtquick",
+      "kde-union-engine"
+    ],
+    "chromiumos-git-source-to-kde": [
+      "qt6-qml-qtquick",
+      "kde-union-engine",
+      "plasma-kwin"
+    ],
+    "chromium-web-platform": [
+      "blink",
+      "v8",
+      "chromium-skia-cc-viz-gpu"
+    ],
+    "qt-browser-embedding": [
+      "qt-webengine"
+    ]
+  },
+  "qualification_profiles": [
+    "host-offline-metadata",
+    "qt-webengine-build",
+    "chromium-browser-functional",
+    "plasma-nano-wayland",
+    "touch-adaptive",
+    "accessibility-ime",
+    "gpu-media-color",
+    "chromiumos-board"
+  ],
+  "explicit_non_goals": [
+    "do-not-reimplement-blink-or-html-css-layout-in-qml",
+    "do-not-replace-v8-skia-cc-viz-or-chromium-gpu-process-with-qt-quick",
+    "do-not-replace-chromium-security-process-model-with-kde-union",
+    "do-not-assume-qtwebengine-chromium-base-matches-chromiumos-revision",
+    "do-not-remove-native-kernel-driver-firmware-drm-mesa-ozone-or-board-build-authorities",
+    "no-unqualified-browser-launch-no-public-cdp-no-device-mutation-no-production-signing"
+  ],
+  "references": [
+    "https://www.chromium.org/blink/",
+    "https://wiki.qt.io/QtWebEngine/Rendering",
+    "https://github.com/qt/qtwebengine",
+    "https://github.com/Interested-Deving-1896/qtwebengine"
+  ]
+}
