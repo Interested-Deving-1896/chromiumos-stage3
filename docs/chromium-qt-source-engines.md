@@ -79,3 +79,7 @@ These are source references, not approved dependencies. The age of a repository'
 The two engines are at **contract-only** stage. This increment does not clone upstream repositories, execute third-party scripts, build Chromium or ChromiumOS, install Qt packages, create images, flash devices, change firmware, or access production signing keys. No Qt application binary is claimed to have been built.
 
 The existing legacy Stage3 build remains hard-disabled. The Qt engines must not be used as a reason to re-enable it.
+
+## Qt WebEngine source qualification
+
+The owned Qt WebEngine fork, separate QtCef sample and QmlWeb browser-side QML library are assessed in [the embedded web technology integration record](qt-webengine-qtcef-qmlweb.md). Only Qt WebEngine is the primary browser-engine integration; its owned fork is stale relative to canonical Qt upstream and must be refreshed and version-paired before use. QtCef and QmlWeb are not substitutes for Qt WebEngine.
