@@ -1,15 +1,19 @@
-name: Validate KDE Neon reference contract
+name: Validate KDE Neon release source matrix
 
 on:
   pull_request:
     paths:
       - "integrations/neon-reference.json"
+      - "integrations/chromiumos-neon-channel-matrix.json"
+      - "docs/kde-neon-reference-target.md"
       - "scripts/validate-neon-reference.py"
       - ".github/workflows/validate-neon-reference.yml"
   push:
     branches: ['**']
     paths:
       - "integrations/neon-reference.json"
+      - "integrations/chromiumos-neon-channel-matrix.json"
+      - "docs/kde-neon-reference-target.md"
       - "scripts/validate-neon-reference.py"
       - ".github/workflows/validate-neon-reference.yml"
 
@@ -17,12 +21,12 @@ permissions:
   contents: read
 
 jobs:
-  validate-neon-reference:
+  validate-neon-source-matrix:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate pinned Neon contract
+      - name: Validate Neon reference and channel mapping
         run: python3 scripts/validate-neon-reference.py
