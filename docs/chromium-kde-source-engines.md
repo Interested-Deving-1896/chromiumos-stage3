@@ -46,3 +46,7 @@ This is not a proposal to replace Ash, Chrome, the ChromiumOS system UI, device 
 ## Safety and current status
 
 The KDE control-plane has a **read-only metadata-viewer prototype**; the two Git-source engines themselves remain contract-only. The prototype reads pinned local JSON contracts and does not fetch upstream source or execute build commands. Automatic source builds, installs, device mutation and vboot/firmware signing are disabled. No ChromiumOS system UI replacement, device flashing, enrollment, firmware operation or production signing-key access is permitted. The existing legacy Stage3 build remains hard-disabled.
+
+## Browser engine qualification
+
+KDE browser/application integration consumes the Qt WebEngine track selected by the [embedded web technology contract](qt-webengine-qtcef-qmlweb.md). QtCef remains a separate quarantined legacy CEF sample, and QmlWeb is a browser-side QML compatibility library, not a browser engine. Neither is enabled as a KDE browser engine.
