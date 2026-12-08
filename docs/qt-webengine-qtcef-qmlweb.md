@@ -61,3 +61,10 @@ All source/build/runtime actions remain disabled in this increment. No clone, bu
 7. Keep QmlWeb experimental until its dependency stack and QML compatibility are refreshed and tested.
 
 The contract validator and tests run offline; they do not fetch or execute these upstream projects.
+
+
+## Updated Qt WebEngine upstream alignment (2026-12-08)
+
+The detailed Qt-first ownership model and current upstream comparison are maintained in [Qt-first Chromium Web Platform and rendering architecture](qt-first-chromium-web-platform.md) and [its machine-readable contract](../integrations/qt-first-chromium-web-platform.json). The sampled owned-fork `dev` head is an ancestor of canonical `qt/qtwebengine:dev`; canonical upstream is 655 commits ahead and zero behind in the inspected comparison. The canonical `CHROMIUM_VERSION` now reports 146.0.7680.216, while the owned fork reports 134.0.6998.208 with patches through 139.0.7258.67. This reinforces the existing quarantine: do not build from the stale fork or force-update its current branch. Refresh on a separate review branch and preserve the Qt release, Chromium submodule, Qt module dependencies, toolchain, patch inventory and license/security evidence as one compatibility tuple.
+
+Qt/QML/KDE Union is the Stage3 product UI default; Blink/V8 and Chromium's Skia/cc/Viz/GPU path remain authoritative for web content and rendering. This downstream UI decision does not change Qt WebEngine's matched-release requirement or authorize replacing the ChromiumOS source/build/runtime authorities.
