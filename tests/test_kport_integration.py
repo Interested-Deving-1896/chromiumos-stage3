@@ -34,6 +34,15 @@ class KPortIntegrationTests(unittest.TestCase):
             self.assertTrue(exchange[key])
         self.assertIn("revalidates", exchange["authority_rule"])
 
+    def test_kport_peer_adapter_is_pinned_and_fail_closed(self):
+        item = json.loads(MANIFEST.read_text(encoding="utf-8"))["integration"]
+        adapter = item["adapter"]
+        self.assertEqual(adapter["pull_request"], 101)
+        self.assertRegex(adapter["revision"], r"^[0-9a-f]{40}$")
+        self.assertIn("quarantined", adapter["directions"]["kport_to_bdfs"])
+        self.assertIn("eligible", adapter["directions"]["bdfs_to_kport"])
+        self.assertEqual(adapter["status"], "draft-adapter-pending-CI-and-review")
+
     def test_mutating_operations_are_disabled(self):
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
         for key in ("automatic_build", "automatic_install", "automatic_device_mutation", "automatic_vboot_or_firmware_signing"):
