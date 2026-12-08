@@ -13,6 +13,10 @@ on:
       - "integrations/desktop-session-engines.json"
       - "integrations/browser-platform-engines.json"
       - "integrations/lacros-lifecycle.json"
+      - "integrations/headless-chromium.json"
+      - "docs/headless-chromium-automation.md"
+      - "scripts/validate-headless-chromium.py"
+      - "tests/test_headless_chromium.py"
       - "docs/chromiumos-browser-firmware-kernel-and-lacros.md"
       - "scripts/validate-browser-platform-engines.py"
       - "tests/test_browser_platform_engines.py"
@@ -112,6 +116,10 @@ jobs:
         run: python3 scripts/validate-desktop-session-engines.py
       - name: Validate browser/platform and Lacros lifecycle contracts
         run: python3 scripts/validate-browser-platform-engines.py
+      - name: Validate headless Chromium automation contract
+        run: python3 scripts/validate-headless-chromium.py
+      - name: Test headless Chromium automation contract
+        run: python3 -m unittest discover -s tests -p "test_headless_chromium.py" -v
       - name: Install Qt 6 and KDE Frameworks build dependencies
         run: |
           sudo apt-get update
