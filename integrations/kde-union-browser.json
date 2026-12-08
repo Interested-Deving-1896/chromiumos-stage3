@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "engine": "KDE Union Engine",
+  "browser_environment": "KDE Union Browser",
+  "project": "ChromiumOS-stage3",
+  "status": "architecture-contract",
+  "defaults": {
+    "primary_browser": "Chromium",
+    "desktop_shell": "KDE Plasma",
+    "compositor": "KWin",
+    "first_qualification_target": "Plasma Nano",
+    "product_ui": "Qt6-QML-Kirigami"
+  },
+  "products": [
+    {
+      "name": "Chromium",
+      "repository": "https://chromium.googlesource.com/chromium/src",
+      "role": "primary-full-browser-engine-and-security-boundary",
+      "disposition": "primary-browser; preserve-Blink-Skia-cc-Viz-renderer-and-GPU-process-architecture"
+    },
+    {
+      "name": "Falkon",
+      "upstream": "https://github.com/KDE/falkon",
+      "downstream": "https://github.com/Interested-Deving-1896/falkon",
+      "role": "KDE-desktop-browser-using-QtWebEngine-Widgets",
+      "disposition": "desktop-UX-reference-and-optional-standalone-browser; audit-and-port-selected-components-only"
+    },
+    {
+      "name": "Angelfish",
+      "upstream": "https://github.com/KDE/angelfish",
+      "downstream": "https://github.com/Interested-Deving-1896/angelfish",
+      "role": "Kirigami-QtQuick-adaptive-mobile-browser-using-QtWebEngine-Quick",
+      "disposition": "compact-touch-UX-reference-and-optional-standalone-browser; port-selected-QML-patterns-only"
+    },
+    {
+      "name": "Plasma Browser Integration",
+      "upstream": "https://github.com/KDE/plasma-browser-integration",
+      "downstream": "https://github.com/Interested-Deving-1896/plasma-browser-integration",
+      "role": "browser-to-Plasma-extension-and-native-messaging-integration",
+      "disposition": "shared-Plasma-integration-provider-after-protocol-security-and-packaging-audit"
+    }
+  ],
+  "boundaries": {
+    "one_product_ux_contract": true,
+    "one_executable_required": false,
+    "one_browser_engine_required": false,
+    "chromium_primary": true,
+    "preserve_qtwebengine_app_standalone_compatibility": true,
+    "prohibit_cross_engine_profile_secret_sharing": true,
+    "chromium_profile_and_permission_services_authoritative": true,
+    "native_messaging_least_privilege": true,
+    "no_arbitrary_command_execution_from_web_content": true,
+    "compositor_owner": "KWin",
+    "kub_is_compositor": false
+  },
+  "profiles": {
+    "desktop": {
+      "default_browser": "Chromium",
+      "falkon": "optional-and-reference",
+      "ui": "desktop-navigation-and-full-keyboard"
+    },
+    "compact_touch": {
+      "default_browser": "Chromium-adaptive-shell",
+      "angelfish": "Kirigami-UX-reference-and-optional-standalone",
+      "ui": "responsive-touch-first"
+    },
+    "plasma_nano": {
+      "priority": 1,
+      "qualification_required": true
+    }
+  },
+  "shared_capabilities": [
+    "navigation",
+    "tabs",
+    "history",
+    "bookmarks",
+    "downloads",
+    "permissions",
+    "profiles",
+    "search-providers",
+    "external-protocols",
+    "password-storage-adapter",
+    "spellcheck",
+    "accessibility",
+    "session-restore",
+    "share-purpose-actions",
+    "desktop-notifications",
+    "file-dialogs",
+    "KWallet-adapter",
+    "KIO-adapter",
+    "KDEConnect-purpose-adapter"
+  ],
+  "plasma_browser_integration": {
+    "role": "browser-to-Plasma-bridge",
+    "audit_required": [
+      "extension-manifest",
+      "native-host-registration",
+      "browser-identifiers",
+      "message-schema",
+      "origin-authorization",
+      "message-size-limits",
+      "filesystem-boundaries",
+      "lifecycle",
+      "package-ownership"
+    ],
+    "fail_closed": true,
+    "unrestricted_filesystem": false,
+    "arbitrary_command_execution": false,
+    "expose_profile_secrets": false
+  },
+  "read_only_audit": {
+    "audited_at": "2026-12-08",
+    "completeness": "selected-README-and-CMake-files-plus-repository-metadata; not-full-history-or-license-audit",
+    "falkon": {
+      "upstream_readme_blob": "8ee5a768e6ba6c69df471d0da55908f5ccba504e",
+      "fork_readme_blob": "8ee5a768e6ba6c69df471d0da55908f5ccba504e",
+      "upstream_cmake_blob": "213c771da8743bce89450a234339fc49b401d000",
+      "fork_cmake_blob": "e62ccbe2e2338e02b75749640e5f84a2f65bd72a",
+      "upstream_sample_commit": "e069b5d2ff092385995cecefbd7db47798193692",
+      "fork_sample_commit": "da395062d90bfbf63da56ce883f42d5e5988b17a",
+      "disposition": "fork-build-metadata-behind-sampled-upstream; exact-ancestry-pending"
+    },
+    "angelfish": {
+      "upstream_readme_blob": "2c0830c22943381144773c24a95141bca67086c2",
+      "fork_readme_blob": "2c0830c22943381144773c24a95141bca67086c2",
+      "upstream_cmake_blob": "ef2ea48a06e606d353a1f463f41f9cb174a1906e",
+      "fork_cmake_blob": "eb83789b57b829d22ec7681c34f850eb3a614aac",
+      "upstream_sample_commit": "fc4c49622cb7c049755e70aa489911396d1949ca",
+      "fork_sample_commit": "d3966b49bbae88f9c19d14bdad0841c00a8ba80d",
+      "disposition": "fork-Qt-KF-and-CMake-minimums-behind-sampled-upstream; exact-ancestry-pending"
+    },
+    "plasma_browser_integration": {
+      "upstream_readme_blob": "f7f49ae50f6dac74278b8505e105df04e0209dc5",
+      "fork_readme_blob": "f7f49ae50f6dac74278b8505e105df04e0209dc5",
+      "upstream_cmake_blob": "1d488cd7afe0d9a6779f8015b14c35e6e01bae3b",
+      "fork_cmake_blob": "48960184844b46c4cc56362387ce5b9b8507f481",
+      "upstream_sample_commit": "9e6437225c94893814b905be5543d39af5f1f37d",
+      "fork_sample_commit": "f07ab7c02ae73f2faa4cfba934e849f364ed1b84",
+      "disposition": "fork-behind-sampled-upstream-with-downstream-changes-to-preserve; exact-ancestry-pending"
+    }
+  },
+  "phases": [
+    "complete-source-and-license-audit",
+    "KUB-contracts-and-schema-tests",
+    "PBI-integration-and-protocol-security",
+    "desktop-Chromium-shell-prototype",
+    "adaptive-Angelfish-inspired-shell",
+    "Plasma-Nano-and-board-qualification"
+  ],
+  "safety": {
+    "source_discovery_executes_untrusted_hooks": false,
+    "automatic_upstream_push": false,
+    "install_or_launch_third_party_browsers": false,
+    "device_mutation": false,
+    "firmware_flashing": false,
+    "production_signing": false,
+    "enrollment": false,
+    "recovery": false,
+    "production_activation": false
+  },
+  "references": {
+    "falkon_app": "https://apps.kde.org/falkon/",
+    "falkon_invent": "https://invent.kde.org/network/falkon",
+    "falkon_github": "https://github.com/KDE/falkon",
+    "falkon_fork": "https://github.com/Interested-Deving-1896/falkon",
+    "angelfish_app": "https://apps.kde.org/angelfish/",
+    "angelfish_invent": "https://invent.kde.org/network/angelfish",
+    "angelfish_github": "https://github.com/KDE/angelfish",
+    "angelfish_fork": "https://github.com/Interested-Deving-1896/angelfish",
+    "plasma_browser_integration_wiki": "https://community.kde.org/Plasma/Browser_Integration",
+    "plasma_browser_integration_github": "https://github.com/KDE/plasma-browser-integration",
+    "plasma_browser_integration_invent": "https://invent.kde.org/plasma/plasma-browser-integration",
+    "plasma_browser_integration_fork": "https://github.com/Interested-Deving-1896/plasma-browser-integration"
+  }
+}
