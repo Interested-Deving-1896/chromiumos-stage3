@@ -48,6 +48,14 @@ if probe.get("operation") != "bdfs status --json plus read-only /proc/self/mount
     fail("read-only BDFS namespace probe contract is missing")
 if "bdfs blend mount" not in probe.get("mutating_commands_never_invoked", []):
     fail("Stage3 must not invoke BDFS mount mutation commands")
+publisher = probe.get("publisher_policy", {})
+for key in ("explicit_confirmation_required", "overwrite_existing", "create_exchange_directories",
+            "artifact_binary_transfer", "trust_promotion"):
+    expected = key in ("explicit_confirmation_required",)
+    if publisher.get(key) is not expected:
+        fail(f"unsafe BDFS publisher policy: {key}")
+if publisher.get("write_scope") != "single-new-JSON-record-only":
+    fail("BDFS publisher must be restricted to one new JSON record")
 exchange = engine.get("bidirectional_exchange", {})
 if exchange.get("protocol_version") != "1.0":
     fail("unsupported BDFS exchange protocol")
