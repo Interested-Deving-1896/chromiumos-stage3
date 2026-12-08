@@ -26,7 +26,7 @@
       "trusted_inputs_require_immutable_commit_and_tree_digest": true
     },
     "namespace_layout": {
-      "root": "BDFS Blended Unified Namespace",
+      "root": "existing BDFS blend mountpoint configured and mounted by BDFS",
       "logical_collections": [
         "sources/chromiumos",
         "sources/chromium",
@@ -39,33 +39,77 @@
         "exchange/kport/outbound"
       ],
       "ownership": "BDFS-controls-namespace-layout-and-object-identity; Stage3 publishes typed descriptors through the BDFS adapter",
-      "no_private_mountpoint_or_parallel_stage3_namespace": true
+      "no_private_mountpoint_or_parallel_stage3_namespace": true,
+      "path_semantics": "logical collection paths are relative to the existing BDFS blended mount root"
     },
     "bidirectional_exchange": {
       "protocol_version": "1.0",
       "stage3_to_bdfs": {
         "direction": "ChromiumOS-stage3 -> BDFS",
         "purpose": "submit-source-snapshot-descriptors-build-intent-and-reviewed-artifact-candidates",
-        "required_records": ["source-snapshot", "artifact-candidate", "rootfs-metadata-candidate"],
+        "required_records": [
+          "source-snapshot",
+          "artifact-candidate",
+          "rootfs-metadata-candidate"
+        ],
         "acceptance": "BDFS independently validates provenance-digest-license-and-compatibility-before-trust-promotion",
         "authority": "BDFS-decides-quarantine-verification-and-namespace-publication"
       },
       "bdfs_to_stage3": {
         "direction": "BDFS -> ChromiumOS-stage3",
         "purpose": "return-qualification-decisions-content-addressed-artifact-identities-and-provenance",
-        "required_records": ["qualification-result", "verified-artifact-descriptor", "provenance-reference"],
+        "required_records": [
+          "qualification-result",
+          "verified-artifact-descriptor",
+          "provenance-reference"
+        ],
         "acceptance": "Stage3 verifies schema-namespace-identity-digest-and-board-release-compatibility-before-consumption",
         "authority": "BDFS-remains-authoritative-for-object-integrity-and-provenance"
       },
       "kport_exchange": {
         "stage3_to_kport": "forward-only-verified-BDFS-artifact-descriptors-and-ChromiumOS-target-compatibility-summary",
         "kport_to_stage3_and_bdfs": "return-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata-for-BDFS-review",
-        "kport_may_not": ["write-BDFS-objects", "promote-quarantined-artifacts", "change-source-provenance", "change-ChromiumOS-Portage-or-ebuild-state"],
-        "bdfs_revalidates_all_kport_returns": true
+        "kport_may_not": [
+          "write-BDFS-objects",
+          "promote-quarantined-artifacts",
+          "change-source-provenance",
+          "change-ChromiumOS-Portage-or-ebuild-state"
+        ],
+        "bdfs_revalidates_all_kport_returns": true,
+        "kport_metadata_fields": [
+          "pkgname",
+          "pkgver",
+          "pkgdesc",
+          "url",
+          "license",
+          "depends",
+          "makedepends",
+          "KUSE",
+          "KCPU_MIN",
+          "KGPU_MIN",
+          "KNPU_MIN",
+          "KNEON_CHANNEL"
+        ],
+        "metadata_extraction": "static-source-parse-only; never source-or-execute-pacscript-shell-files"
+      },
+      "bdfs_to_kport": {
+        "direction": "BDFS -> KPort",
+        "purpose": "publish-verified-artifact-descriptors-and-provenance-for-explicitly-supported-package-targets",
+        "authority": "BDFS-controls-artifact-identity-integrity-and-publication"
+      },
+      "kport_to_bdfs": {
+        "direction": "KPort -> BDFS",
+        "purpose": "return-static-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata",
+        "acceptance": "BDFS-revalidates-package-metadata-and-never-executes-pacscripts",
+        "authority": "KPort-cannot-write-or-promote-BDFS-namespace-objects"
       }
     },
     "trust_lifecycle": {
-      "states": ["quarantined", "verified", "eligible"],
+      "states": [
+        "quarantined",
+        "verified",
+        "eligible"
+      ],
       "transitions": [
         "quarantined-to-verified-after-provenance-digest-license-and-policy-validation",
         "verified-to-eligible-after-board-release-architecture-and-consumer-compatibility-validation"
@@ -75,18 +119,94 @@
       "missing_or_conflicting_provenance_stays_quarantined": true
     },
     "artifact_binding": {
-      "required_identity": ["sha256", "format", "architecture", "board", "release", "source_revision", "source_tree_digest"],
-      "rootfs_dm_verity_binding": ["hash_algorithm", "salt", "data_block_size", "hash_block_size", "data_size_bytes", "root_hash", "verity_tree_digest", "kernel_command_line_binding", "slot", "board", "release", "source_revision"],
+      "required_identity": [
+        "sha256",
+        "format",
+        "architecture",
+        "board",
+        "release",
+        "source_revision",
+        "source_tree_digest"
+      ],
+      "rootfs_dm_verity_binding": [
+        "hash_algorithm",
+        "salt",
+        "data_block_size",
+        "hash_block_size",
+        "data_size_bytes",
+        "root_hash",
+        "verity_tree_digest",
+        "kernel_command_line_binding",
+        "slot",
+        "board",
+        "release",
+        "source_revision"
+      ],
       "reproducibility": "record-builder-identity-input-locks-and-reproducibility-result; never infer reproducibility from a digest alone"
     },
     "btrfs_scope": {
-      "allowed": ["design-contracts", "offline-fixture-validation", "disposable-artifact-workspace-metadata"],
-      "forbidden": ["live-rootfs-mutation", "host-root-snapshot-management", "boot-or-recovery-dependency-on-mutable-Btrfs-state", "automatic-mount-subvolume-create-or-delete"]
+      "allowed": [
+        "design-contracts",
+        "offline-fixture-validation",
+        "disposable-artifact-workspace-metadata"
+      ],
+      "forbidden": [
+        "live-rootfs-mutation",
+        "host-root-snapshot-management",
+        "boot-or-recovery-dependency-on-mutable-Btrfs-state",
+        "automatic-mount-subvolume-create-or-delete"
+      ]
     },
     "native_authority": {
-      "chromiumos": ["repo-manifest", "GN-Ninja", "Portage-eBuild", "boards", "kernel", "firmware", "verified-boot", "recovery", "A-B-updates-and-rollback"],
-      "bdfs": ["blended-namespace", "source-qualification", "content-addressed-object-integrity", "provenance", "filesystem-and-root-tree-lifecycle"],
-      "kport": ["downstream-package-catalog", "Pacstall-target-semantics", "USE-flag-and-hardware-compatibility-metadata"]
+      "chromiumos": [
+        "repo-manifest",
+        "GN-Ninja",
+        "Portage-eBuild",
+        "boards",
+        "kernel",
+        "firmware",
+        "verified-boot",
+        "recovery",
+        "A-B-updates-and-rollback"
+      ],
+      "bdfs": [
+        "blended-namespace",
+        "source-qualification",
+        "content-addressed-object-integrity",
+        "provenance",
+        "filesystem-and-root-tree-lifecycle"
+      ],
+      "kport": [
+        "downstream-package-catalog",
+        "Pacstall-target-semantics",
+        "USE-flag-and-hardware-compatibility-metadata"
+      ]
+    },
+    "upstream_implementation": {
+      "repository": "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework",
+      "revision": "7e38f8ab69b4bf7f010f5d03a8be1f260a7b3fd2",
+      "license": "MIT",
+      "model": "BTRFS writable upper plus DwarFS compressed lower presented as one blended filesystem namespace",
+      "backends": [
+        "kernel-bdfs_blend",
+        "userspace-fuse-overlayfs"
+      ],
+      "kernel_filesystem_type": "bdfs_blend",
+      "mount_owner": "BDFS",
+      "stage3_mount_policy": "use-an-existing-BDFS-managed-mountpoint; never mount-or-unmount-from-Stage3"
+    },
+    "read_only_integration": {
+      "probe": "scripts/bdfs-namespace-probe.py",
+      "operation": "bdfs status --json plus read-only /proc/self/mountinfo inspection",
+      "mutating_commands_never_invoked": [
+        "bdfs blend mount",
+        "bdfs blend umount",
+        "bdfs promote",
+        "bdfs demote",
+        "bdfs import",
+        "bdfs export"
+      ],
+      "fixture_tests": "tests/test_bdfs_namespace_probe.py"
     }
   },
   "policy": {
