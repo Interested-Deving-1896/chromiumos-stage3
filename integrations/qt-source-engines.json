@@ -136,6 +136,11 @@
     "chromium-browser-git-source-to-qt",
     "chromiumos-git-source-to-qt"
   ],
+  "headless_automation_registry": "integrations/headless-chromium.json",
+  "headless_automation_consumers": [
+    "chromium-browser-git-source-to-qt",
+    "chromiumos-git-source-to-qt"
+  ],
   "lacros_lifecycle_registry": "integrations/lacros-lifecycle.json",
   "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target"
 }
