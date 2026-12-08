@@ -66,7 +66,7 @@ The destination directories must be provisioned by the BDFS administrator; the a
 
 ## KPort-side adapter implementation
 
-A separate draft PR, [KPort #101](https://github.com/Interested-Deving-1896/KPort/pull/101), now contains the KPort-side filesystem exchange adapter. The Stage3 KPort contract pins its current adapter branch head at `20908b2f7c3c17a1eb54f953bb58daa023021f30` and records the PR as draft pending review.
+A separate draft PR, [KPort #101](https://github.com/Interested-Deving-1896/KPort/pull/101), now contains the KPort-side filesystem exchange adapter. The Stage3 KPort contract pins its current adapter branch head at `52c0afba578da39e59036568b32ed8c40773ed7e` and records the PR as draft pending review.
 
 The adapter implements both peer directions:
 
