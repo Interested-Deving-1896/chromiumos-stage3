@@ -44,3 +44,17 @@ This repository is maintained at [Interested-Deving-1896/chromiumos-stage3](http
 ## License
 
 [GPL-3.0](https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/LICENSE) © 2026 Interested-Deving-1896
+
+- [Qt WebEngine, QtCef and QmlWeb assimilation](docs/qt-webengine-qtcef-qmlweb.md) with [machine-readable technology and pipeline contract](integrations/qt-embedded-web-engines.json).
+
+Qt WebEngine is the primary Qt browser-engine path but the owned fork requires refresh against canonical Qt upstream. QtCef is a separate, legacy Windows/CEF sample and remains quarantined; QmlWeb is an older JavaScript QML-in-browser compatibility layer, not a browser engine. Neither is automatically built, installed or launched.
+
+
+- [Migration & Reverse Engineering Engine](docs/migration-reverse-engineering-engine.md) with [machine-readable pipeline contract](integrations/migration-reverse-engineering-engine.json). MREE maps canonical Chromium and ChromiumOS source into reviewable Qt 6/KDE 6 frontend, native-service backend-adapter and headless profiles; it does not blindly rewrite source or replace native build/runtime authority.
+
+
+The ChromiumOS-stage3 BDFS engine targets the BDFS Blended Unified Namespace. Stage3↔BDFS exchange is bidirectional, and KPort returns package/dependency and hardware-compatibility metadata for BDFS revalidation; the current implementation is contract- and fixture-tested, not a live connector.
+
+The Stage3 BDFS integration is pinned to the BDFS blended filesystem implementation and recognizes its kernel `bdfs_blend` and userspace FUSE-overlay backends. Stage3 only inspects an existing BDFS-managed mount; it does not mount, unmount or mutate the namespace.
+
+The optional BDFS exchange publisher writes only typed JSON metadata into pre-existing BDFS namespace exchange directories, and only with an explicit `--confirm-write` flag. It never overwrites records or promotes quarantined data.
