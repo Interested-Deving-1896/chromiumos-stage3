@@ -14,6 +14,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
 - [Chromium/ChromiumOS Git-source-to-KDE engines](docs/chromium-kde-source-engines.md) with [machine-readable contracts](integrations/kde-source-engines.json).
 - [Headless Chromium automation and testing](docs/headless-chromium-automation.md) with [machine-readable contract](integrations/headless-chromium.json).
+- [KDE Neon Developer Stable reference target](docs/kde-neon-reference-target.md) with pinned [Neon integration contract](integrations/neon-reference.json) for default Qt6/KDE6 planning, templates and unprivileged host testing.
 - [BDFS Blended Unified Namespace integration](docs/bdfs-integration.md) with [Stage3 BDFS engine contract](integrations/bdfs.json), [source/artifact/dm-verity schemas](schemas/bdfs/), validator, read-only namespace probe, guarded metadata-exchange publisher and fixture tests.
 - [KPort integration](docs/kport-integration.md) with [pinned metadata contract](integrations/kport.json) and bidirectional BDFS exchange.
 - [Chromium, GoogleChrome and ChromeOS upstream ecosystem](docs/chromium-googlechrome-chromeos-upstreams.md) with [allowlisted source catalog](integrations/upstream-ecosystem.json).
