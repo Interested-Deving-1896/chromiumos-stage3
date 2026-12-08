@@ -118,7 +118,13 @@
       "fork_cmake_blob": "e62ccbe2e2338e02b75749640e5f84a2f65bd72a",
       "upstream_sample_commit": "e069b5d2ff092385995cecefbd7db47798193692",
       "fork_sample_commit": "da395062d90bfbf63da56ce883f42d5e5988b17a",
-      "disposition": "fork-build-metadata-behind-sampled-upstream; exact-ancestry-pending"
+      "disposition": "fork-build-metadata-behind-sampled-upstream; exact-ancestry-pending",
+      "compare": {
+        "status": "behind",
+        "upstream_ahead_by": 169,
+        "fork_ahead_by": 0,
+        "merge_base": "da395062d90bfbf63da56ce883f42d5e5988b17a"
+      }
     },
     "angelfish": {
       "upstream_readme_blob": "2c0830c22943381144773c24a95141bca67086c2",
@@ -127,7 +133,13 @@
       "fork_cmake_blob": "eb83789b57b829d22ec7681c34f850eb3a614aac",
       "upstream_sample_commit": "fc4c49622cb7c049755e70aa489911396d1949ca",
       "fork_sample_commit": "d3966b49bbae88f9c19d14bdad0841c00a8ba80d",
-      "disposition": "fork-Qt-KF-and-CMake-minimums-behind-sampled-upstream; exact-ancestry-pending"
+      "disposition": "fork-Qt-KF-and-CMake-minimums-behind-sampled-upstream; exact-ancestry-pending",
+      "compare": {
+        "status": "behind",
+        "upstream_ahead_by": 168,
+        "fork_ahead_by": 0,
+        "merge_base": "d3966b49bbae88f9c19d14bdad0841c00a8ba80d"
+      }
     },
     "plasma_browser_integration": {
       "upstream_readme_blob": "f7f49ae50f6dac74278b8505e105df04e0209dc5",
@@ -136,8 +148,15 @@
       "fork_cmake_blob": "48960184844b46c4cc56362387ce5b9b8507f481",
       "upstream_sample_commit": "9e6437225c94893814b905be5543d39af5f1f37d",
       "fork_sample_commit": "f07ab7c02ae73f2faa4cfba934e849f364ed1b84",
-      "disposition": "fork-behind-sampled-upstream-with-downstream-changes-to-preserve; exact-ancestry-pending"
-    }
+      "disposition": "fork-behind-sampled-upstream-with-downstream-changes-to-preserve; exact-ancestry-pending",
+      "compare": {
+        "status": "behind",
+        "upstream_ahead_by": 260,
+        "fork_ahead_by": 0,
+        "merge_base": "f07ab7c02ae73f2faa4cfba934e849f364ed1b84"
+      }
+    },
+    "comparison_method": "GitHub compare endpoint in each fork repository, comparing sampled canonical upstream commit to sampled fork commit; counts are relative to those sampled commits, not a claim about every remote branch"
   },
   "phases": [
     "complete-source-and-license-audit",
