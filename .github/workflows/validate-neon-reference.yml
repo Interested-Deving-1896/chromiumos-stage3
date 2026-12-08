@@ -15,6 +15,8 @@ on:
       - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
       - "integrations/ash-aura-mus-pychrome-serving-builds.json"
       - "docs/ash-aura-mus-pychrome-serving-builds.md"
+      - "integrations/kde-union-engine-chromium-graphics-input.json"
+      - "docs/kde-union-engine-chromium-graphics-input.md"
       - "schemas/chromiumos-source-snapshot.schema.json"
       - "docs/chromiumos-qt-qml-kde-downstream.md"
       - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
@@ -66,5 +68,7 @@ jobs:
         run: python3 -m json.tool integrations/gentoo-kde-nodegui-node-qml-canonic.json > /dev/null
       - name: Validate Ash Aura MUS Pychrome and serving-build integration JSON
         run: python3 -m json.tool integrations/ash-aura-mus-pychrome-serving-builds.json > /dev/null
+      - name: Validate KDE Union Engine input and graphics contract
+        run: python3 -m json.tool integrations/kde-union-engine-chromium-graphics-input.json > /dev/null
       - name: Test complete manifest project locking with temporary Git fixtures
         run: python3 scripts/test-acquire-current-sources.py
