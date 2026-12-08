@@ -25,3 +25,7 @@ The architecture defaults to unified Chrome headless; the separate `chrome-headl
 ## Operating rule
 
 Discovery metadata is not execution permission. Before any upstream source becomes a build input, resolve immutable revisions, verify provenance and licensing, pin dependencies, and run tests in an isolated environment. Preserve ChromiumOS native source, build, firmware, verified-boot, recovery and update authority.
+
+## Qt embedded web technologies
+
+[Qt WebEngine, QtCef and QmlWeb assessment](qt-webengine-qtcef-qmlweb.md) records the three technologies separately. Qt WebEngine is the only primary Qt browser-engine track and requires an upstream refresh, exact Chromium submodule/dependency pins and license/security review. QtCef remains a historical Windows-targeted CEF reference; QmlWeb remains an experimental browser-side QML implementation, not a browser engine or native Qt runtime. Neither is enabled for automatic build or execution.
