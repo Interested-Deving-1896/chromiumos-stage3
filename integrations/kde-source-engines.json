@@ -94,5 +94,12 @@
   "desktop_session_consumers": [
     "chromium-browser-git-source-to-kde",
     "chromiumos-git-source-to-kde"
-  ]
-}
+  ],
+  "adjacent_platform_registry": "integrations/browser-platform-engines.json",
+  "adjacent_platform_consumers": [
+    "chromium-browser-git-source-to-kde",
+    "chromiumos-git-source-to-kde"
+  ],
+  "lacros_lifecycle_registry": "integrations/lacros-lifecycle.json",
+  "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target"
+}\n
