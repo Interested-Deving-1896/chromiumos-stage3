@@ -37,6 +37,12 @@ class BDFSIntegrationTests(unittest.TestCase):
         self.assertEqual(upstream["kernel_filesystem_type"], "bdfs_blend")
         self.assertEqual(upstream["mount_owner"], "BDFS")
         self.assertEqual(upstream["backends"], ["kernel-bdfs_blend", "userspace-fuse-overlayfs"])
+        publisher = self.data["engine"]["read_only_integration"]["publisher_policy"]
+        self.assertTrue(publisher["explicit_confirmation_required"])
+        self.assertFalse(publisher["overwrite_existing"])
+        self.assertFalse(publisher["create_exchange_directories"])
+        self.assertFalse(publisher["artifact_binary_transfer"])
+        self.assertFalse(publisher["trust_promotion"])
 
     def test_bdfs_exchange_is_bidirectional(self):
         exchange = self.data["engine"]["bidirectional_exchange"]
@@ -45,6 +51,8 @@ class BDFSIntegrationTests(unittest.TestCase):
         self.assertTrue(exchange["kport_exchange"]["bdfs_revalidates_all_kport_returns"])
         self.assertEqual(exchange["bdfs_to_kport"]["direction"], "BDFS -> KPort")
         self.assertEqual(exchange["kport_to_bdfs"]["direction"], "KPort -> BDFS")
+        self.assertEqual(exchange["exchange_paths"]["kport_to_bdfs"], "exchange/kport/inbound")
+        self.assertEqual(exchange["exchange_paths"]["bdfs_to_kport"], "exchange/kport/outbound")
 
     def test_authority_boundaries_and_safety_gates(self):
         engine = self.data["engine"]
