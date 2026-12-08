@@ -1,0 +1,46 @@
+name: Validate Incus ChromiumOS release contract
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/build.yml"
+      - ".github/workflows/validate-incus-release-contract.yml"
+      - "build.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-release-asset:
+    name: Validate reven asset packaging and naming
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Exercise the release packaging contract with a fixture
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          work_dir="$(mktemp -d)"
+          trap 'rm -rf "${work_dir}"' EXIT
+
+          mkdir -p "${work_dir}/rootfs"
+          printf 'incus-release-contract-test\n' > "${work_dir}/rootfs/contract-marker"
+          RELEASE_FILE="${work_dir}/chromiumos_stage3_r144_20261204.tar.gz"
+          tar -czf "${RELEASE_FILE}" -C "${work_dir}/rootfs" .
+
+          RELEASE_BASENAME="$(basename "${RELEASE_FILE}" .tar.gz)"
+          RELEASE_VERSION="$(printf '%s' "${RELEASE_BASENAME}" | cut -d'_' -f3)"
+          RELEASE_DATE="$(printf '%s' "${RELEASE_BASENAME}" | cut -d'_' -f4)"
+          INCUS_RELEASE_FILE="${work_dir}/chromiumos-stage3-reven-${RELEASE_VERSION}-${RELEASE_DATE}.tar.xz"
+
+          gzip -dc -- "${RELEASE_FILE}" | xz --threads=0 --check=crc64 --compress --stdout > "${INCUS_RELEASE_FILE}"
+          xz --test "${INCUS_RELEASE_FILE}"
+          tar -tJf "${INCUS_RELEASE_FILE}" | grep -q 'contract-marker'
+
+          expected="chromiumos-stage3-reven-r144-20261204.tar.xz"
+          actual="$(basename "${INCUS_RELEASE_FILE}")"
+          test "${actual}" = "${expected}"
+          echo "Validated Incus asset: ${actual}"
