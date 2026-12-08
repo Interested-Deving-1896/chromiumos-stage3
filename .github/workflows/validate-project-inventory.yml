@@ -10,7 +10,7 @@ on:
       - "integrations/kport.json"
       - "integrations/upstream-ecosystem.json"
       - "integrations/owned-chromium-repositories.json"
-      - "integrations/desktop-session-engines.json"
+      - "integrations/desktop-session-engines.json"\n      - "integrations/browser-platform-engines.json"\n      - "integrations/lacros-lifecycle.json"\n      - "docs/chromiumos-browser-firmware-kernel-and-lacros.md"\n      - "scripts/validate-browser-platform-engines.py"\n      - "tests/test_browser_platform_engines.py"
       - "docs/owned-chromium-desktop-integration.md"
       - "scripts/validate-desktop-session-engines.py"
       - "tests/test_desktop_session_engines.py"
