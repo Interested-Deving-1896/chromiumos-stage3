@@ -34,3 +34,8 @@ Discovery metadata is not execution permission. Before any upstream source becom
 ## Migration & Reverse Engineering Engine
 
 The [Migration & Reverse Engineering Engine](migration-reverse-engineering-engine.md) coordinates immutable source acquisition, static reverse-engineering inventories, semantic classification, reviewable Qt 6/KDE 6 adapters, frontend/backend/headless profile assembly and isolated qualification. It is linked into the Qt and KDE source-engine contracts and the headless pipeline. It preserves Chromium GN/Ninja/depot_tools/DEPS and ChromiumOS repo/Portage/board/Ash/Chrome/boot/update authority. Analysis is read-only; automatic rewrites, builds, installs, device mutation and signing remain disabled.
+
+
+## BDFS Blended Unified Namespace and KPort exchange
+
+The [ChromiumOS-stage3 BDFS engine](bdfs-integration.md) targets the BDFS Blended Unified Namespace. Stage3 submits immutable source/artifact candidates to BDFS and consumes BDFS qualification results and verified content-addressed artifact descriptors. KPort exchanges downstream package/dependency and hardware-compatibility metadata in both directions through BDFS-reviewed contracts. BDFS remains authoritative for namespace objects, provenance and trust promotion; ChromiumOS remains authoritative for Portage/eBuild, boards, boot, firmware and updates. Live ingestion, builds, installation and filesystem/device mutation remain gated.
