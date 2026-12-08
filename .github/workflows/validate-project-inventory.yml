@@ -9,6 +9,11 @@ on:
       - "integrations/kde-source-engines.json"
       - "integrations/kport.json"
       - "integrations/upstream-ecosystem.json"
+      - "integrations/owned-chromium-repositories.json"
+      - "integrations/desktop-session-engines.json"
+      - "docs/owned-chromium-desktop-integration.md"
+      - "scripts/validate-desktop-session-engines.py"
+      - "tests/test_desktop_session_engines.py"
       - "docs/chromium-googlechrome-chromeos-upstreams.md"
       - "scripts/validate-upstream-ecosystem.py"
       - "tests/test_upstream_ecosystem.py"
@@ -88,6 +93,8 @@ jobs:
         run: python3 scripts/validate-kport-integration.py
       - name: Validate Chromium and ChromeOS upstream ecosystem
         run: python3 scripts/validate-upstream-ecosystem.py
+      - name: Validate owned Chromium and desktop session integration
+        run: python3 scripts/validate-desktop-session-engines.py
       - name: Install Qt 6 and KDE Frameworks build dependencies
         run: |
           sudo apt-get update
@@ -110,3 +117,5 @@ jobs:
         run: python3 -m unittest discover -s tests -p 'test_kport_integration.py' -v
       - name: Test Chromium and ChromeOS upstream ecosystem
         run: python3 -m unittest discover -s tests -p 'test_upstream_ecosystem.py' -v
+      - name: Test owned Chromium and desktop session integration
+        run: python3 -m unittest discover -s tests -p 'test_desktop_session_engines.py' -v
