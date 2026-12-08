@@ -7,6 +7,10 @@ on:
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
       - "integrations/qt-embedded-web-engines.json"
+      - "integrations/migration-reverse-engineering-engine.json"
+      - "docs/migration-reverse-engineering-engine.md"
+      - "scripts/validate-migration-reverse-engineering-engine.py"
+      - "tests/test_migration_reverse_engineering_engine.py"
       - "docs/qt-webengine-qtcef-qmlweb.md"
       - "scripts/validate-qt-embedded-web-engines.py"
       - "tests/test_qt_embedded_web_engines.py"
@@ -62,6 +66,10 @@ on:
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
       - "integrations/qt-embedded-web-engines.json"
+      - "integrations/migration-reverse-engineering-engine.json"
+      - "docs/migration-reverse-engineering-engine.md"
+      - "scripts/validate-migration-reverse-engineering-engine.py"
+      - "tests/test_migration_reverse_engineering_engine.py"
       - "docs/qt-webengine-qtcef-qmlweb.md"
       - "scripts/validate-qt-embedded-web-engines.py"
       - "tests/test_qt_embedded_web_engines.py"
@@ -112,6 +120,10 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Validate pinned project inventory
         run: python3 scripts/validate-project-inventory.py
+      - name: Validate Migration & Reverse Engineering Engine contract
+        run: python3 scripts/validate-migration-reverse-engineering-engine.py
+      - name: Test Migration & Reverse Engineering Engine contract
+        run: python3 -m unittest discover -s tests -p "test_migration_reverse_engineering_engine.py" -v
       - name: Validate Qt source-engine contracts
         run: python3 scripts/validate-qt-source-engines.py
       - name: Validate Qt embedded web technology contracts
