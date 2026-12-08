@@ -29,3 +29,8 @@ Discovery metadata is not execution permission. Before any upstream source becom
 ## Qt embedded web technologies
 
 [Qt WebEngine, QtCef and QmlWeb assessment](qt-webengine-qtcef-qmlweb.md) records the three technologies separately. Qt WebEngine is the only primary Qt browser-engine track and requires an upstream refresh, exact Chromium submodule/dependency pins and license/security review. QtCef remains a historical Windows-targeted CEF reference; QmlWeb remains an experimental browser-side QML implementation, not a browser engine or native Qt runtime. Neither is enabled for automatic build or execution.
+
+
+## Migration & Reverse Engineering Engine
+
+The [Migration & Reverse Engineering Engine](migration-reverse-engineering-engine.md) coordinates immutable source acquisition, static reverse-engineering inventories, semantic classification, reviewable Qt 6/KDE 6 adapters, frontend/backend/headless profile assembly and isolated qualification. It is linked into the Qt and KDE source-engine contracts and the headless pipeline. It preserves Chromium GN/Ninja/depot_tools/DEPS and ChromiumOS repo/Portage/board/Ash/Chrome/boot/update authority. Analysis is read-only; automatic rewrites, builds, installs, device mutation and signing remain disabled.
