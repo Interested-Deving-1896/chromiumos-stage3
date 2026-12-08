@@ -4,7 +4,7 @@
 
 The Stage3 BDFS engine targets the **BDFS Blended Unified Namespace**. It does not create a ChromiumOS-specific parallel namespace, private object store or independently managed mountpoint. BDFS owns namespace layout, object identity, source qualification, content-addressed integrity, provenance and filesystem/root-tree lifecycle. Stage3 publishes typed descriptors through a versioned BDFS adapter.
 
-The machine-readable contract is [`integrations/bdfs.json`](../integrations/bdfs.json); the source, artifact and dm-verity record formats are defined under [`schemas/bdfs/`](../schemas/bdfs/).
+The upstream implementation is [BDFS](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework), pinned in the Stage3 contract at `7e38f8ab69b4bf7f010f5d03a8be1f260a7b3fd2`. Its blended namespace presents a BTRFS writable upper and DwarFS compressed lower through the `bdfs_blend` kernel filesystem or a userspace `fuse-overlayfs` backend. BDFS owns mount lifecycle; Stage3 uses an already-mounted namespace and does not invoke mount/unmount or promote/demote commands.\n\nThe machine-readable contract is [`integrations/bdfs.json`](../integrations/bdfs.json); the source, artifact and dm-verity record formats are defined under [`schemas/bdfs/`](../schemas/bdfs/).
 
 ## Bidirectional BDFS exchange
 
@@ -38,3 +38,13 @@ ChromiumOS retains `repo`, GN/Ninja, Portage/eBuild, boards, kernel, firmware, v
 Implemented in this Stage3 change: declarative engine contract, three JSON Schemas, deterministic contract validator, fixture-based tests, and CI wiring. This is not yet a live BDFS connector or a completed artifact pipeline. No BDFS repository API has been invoked, no content has been ingested into the real blended namespace, and no KPort package data has been exchanged.
 
 Live adapter implementation requires the actual BDFS Blended Unified Namespace API/schema and authenticated least-privilege endpoint details. Until those are available and reviewed, source execution, ingestion, builds, artifact promotion, installation, mounts, Btrfs mutation, rootfs/dm-verity generation, device writes and vboot/firmware signing remain disabled.
+
+
+## Read-only runtime discovery
+
+[`scripts/bdfs-namespace-probe.py`](../scripts/bdfs-namespace-probe.py) calls the documented `bdfs status --json` read-only status interface and can verify a supplied, already-mounted blend mountpoint against `/proc/self/mountinfo`. It recognizes the BDFS kernel filesystem type `bdfs_blend` and a userspace FUSE overlay candidate. It never mounts, unmounts, writes, promotes, demotes, imports or exports data. Fixture tests use a fake CLI and synthetic mount table; CI does not inspect or modify a host BDFS mount.
+
+## Explicit BDFS/KPort directions
+
+- **BDFS → KPort:** BDFS provides verified artifact descriptors and provenance for supported downstream targets.
+- **KPort → BDFS:** KPort returns static package metadata (dependencies, USE flags, CPU/GPU/NPU requirements and target constraints). Pacscripts are parsed as data and never sourced or executed. BDFS validates these records before any acceptance.
