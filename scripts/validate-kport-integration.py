@@ -42,7 +42,7 @@ if "BDFS" not in item.get("relationship", {}).get("bdfs", ""):
 if item.get("namespace_target") != "BDFS Blended Unified Namespace":
     fail("KPort must use the BDFS Blended Unified Namespace")
 exchange = item.get("bidirectional_bdfs_exchange", {})
-for key in ("stage3_to_bdfs", "bdfs_to_stage3", "kport_to_bdfs", "kport_to_stage3", "authority_rule"):
+for key in ("stage3_to_bdfs", "bdfs_to_stage3", "bdfs_to_kport", "kport_to_bdfs", "kport_to_stage3", "authority_rule"):
     if not exchange.get(key):
         fail(f"missing bidirectional BDFS/KPort exchange leg: {key}")
 
