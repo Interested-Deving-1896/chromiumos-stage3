@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "chromiumos-stage3",
   "integration_id": "kde-neon-reference-host",
-  "purpose": "Use KDE Neon Developer Edition Stable as the default host-side reference, planning, templating and primary test environment for Qt6/KDE6 ChromiumOS-stage3 development.",
+  "purpose": "Use KDE Neon Developer Edition as the default host-side reference, planning, templating and primary test environment for Qt6/KDE6 ChromiumOS-stage3 development.",
   "upstream": {
     "repository": "https://github.com/Interested-Deving-1896/kde-neon-editions",
     "default_branch": "main",
@@ -12,22 +12,22 @@
     "upstream_neon": "https://invent.kde.org/neon"
   },
   "defaults": {
-    "edition": "neon-developer-stable",
-    "host_baseline": "KDE Neon Developer Edition Stable",
+    "edition": "neon-developer",
+    "host_baseline": "KDE Neon Developer Edition (Unstable edition with development libraries)",
     "desktop": "KDE-Plasma-6-KF6",
     "toolkit": "Qt-6",
     "qt_browser_engine": "Qt-WebEngine-with-matched-Chromium-snapshot"
   },
   "matrix": {
     "primary": [
-      "neon-developer-stable"
+      "neon-developer"
     ],
     "regression": [
-      "neon-testing",
-      "neon-user"
+      "neon-user",
+      "neon-testing"
     ],
     "forward_compatibility": [
-      "neon-developer-unstable"
+      "neon-unstable"
     ]
   },
   "responsibilities": {
