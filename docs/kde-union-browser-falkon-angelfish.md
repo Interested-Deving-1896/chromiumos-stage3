@@ -63,7 +63,7 @@ Repository metadata and selected source files were inspected through the GitHub 
 - User fork: https://github.com/Interested-Deving-1896/falkon ; default branch `master`.
 - Both inspected README files have identical blob SHA `8ee5a768e6ba6c69df471d0da55908f5ccba504e`.
 - Canonical inspected CMakeLists blob: `213c771da8743bce89450a234339fc49b401d000`; fork: `e62ccbe2e2338e02b75749640e5f84a2f65bd72a`. They differ. Canonical CMake metadata reports Gear 27.03.70; fork reports 26.03.71. Canonical build declares Qt 6.4 minimum and QtWebEngine Widgets; both include Qt Widgets and QtWebEngine.
-- Latest sampled canonical commit: `e069b5d2ff092385995cecefbd7db47798193692` (2026-12-07); sampled fork commit: `da395062d90bfbf63da56ce883f42d5e5988b17a` (2026-02-26). These samples show the fork is behind the sampled upstream activity; exact master ancestry and full divergence are not yet proven.
+- Latest sampled canonical commit: `e069b5d2ff092385995cecefbd7db47798193692` (2026-12-07); sampled fork commit: `da395062d90bfbf63da56ce883f42d5e5988b17a` (2026-02-26). GitHub's compare endpoint, using these sampled commits, reports the fork tip as the merge base and the canonical sample 169 commits ahead (fork ahead by 0). This establishes the sampled fork tip as an ancestor of that canonical sample; a full current tree/license audit is still required.
 - Root `LICENSE` was not found at the inspected path; audit SPDX headers and actual licensing files before copying any code.
 
 ### Angelfish
@@ -71,7 +71,7 @@ Repository metadata and selected source files were inspected through the GitHub 
 - Canonical: https://github.com/KDE/angelfish ; user fork: https://github.com/Interested-Deving-1896/angelfish ; both default branch `master`.
 - Inspected README blob is identical in both: `2c0830c22943381144773c24a95141bca67086c2`.
 - Canonical CMakeLists blob: `ef2ea48a06e606d353a1f463f41f9cb174a1906e`; fork: `eb83789b57b829d22ec7681c34f850eb3a614aac`. Canonical declares Qt 6.10, KF 6.26, Kirigami Addons 1.12, QtWebEngine Quick and C++20; fork declares Qt 6.4, KF 5.240, QCoro 0.7 and CMake 3.16. The fork's build metadata is materially older.
-- Sampled canonical commit: `fc4c49622cb7c049755e70aa489911396d1949ca` (2026-12-07); sampled fork commit: `d3966b49bbae88f9c19d14bdad0841c00a8ba80d` (2026-02-27). Exact ancestry/divergence remains to be measured.
+- Sampled canonical commit: `fc4c49622cb7c049755e70aa489911396d1949ca` (2026-12-07); sampled fork commit: `d3966b49bbae88f9c19d14bdad0841c00a8ba80d` (2026-02-27). GitHub's compare endpoint reports the fork tip as the merge base and the canonical sample 168 commits ahead (fork ahead by 0). This establishes the sampled fork tip as an ancestor of that canonical sample; a full current tree/license audit is still required.
 - CMakeLists declares SPDX LGPL-2.0-or-later. Root `LICENSE` was not found at the inspected path; retain per-file SPDX notices and audit complete tree licensing.
 
 ### Plasma Browser Integration
@@ -79,7 +79,7 @@ Repository metadata and selected source files were inspected through the GitHub 
 - Canonical: https://github.com/KDE/plasma-browser-integration ; user fork: https://github.com/Interested-Deving-1896/plasma-browser-integration ; both default branch `master`.
 - Inspected README blob is identical: `f7f49ae50f6dac74278b8505e105df04e0209dc5`.
 - Canonical CMakeLists blob: `1d488cd7afe0d9a6779f8015b14c35e6e01bae3b`; fork: `48960184844b46c4cc56362387ce5b9b8507f481`. Canonical declares project version 6.8.80 and Plasma dependency 6.7.90; fork declares 6.3.80 and dependency 6.2.90. Both require Qt 6.6 and KDE Frameworks 6.8 at the inspected files.
-- Sampled canonical commit: `9e6437225c94893814b905be5543d39af5f1f37d` (2026-12-08); sampled fork commit: `f07ab7c02ae73f2faa4cfba934e849f364ed1b84` (2025-04-26). The fork has meaningful downstream changes (including Flatpak Chromium variant handling in an earlier sampled commit); preserve these as candidate patches, but upstream-first reconciliation is required.
+- Sampled canonical commit: `9e6437225c94893814b905be5543d39af5f1f37d` (2026-12-08); sampled fork commit: `f07ab7c02ae73f2faa4cfba934e849f364ed1b84` (2025-04-26). The fork history includes a sampled commit adding Flatpak Chromium-variant handling. GitHub's compare endpoint reports the fork tip as the merge base and the canonical sample 260 commits ahead (fork ahead by 0), so that change must not be presumed fork-only; verify its presence in the current canonical tree before treating it as downstream work.
 - Exact branch ancestry, full extension/native-host protocol differences, packaging, all source headers and security review remain open.
 
 ## Fork maintenance policy
