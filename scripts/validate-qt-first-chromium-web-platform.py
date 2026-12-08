@@ -92,7 +92,7 @@ for forbidden in ("qmlweb", "qtcef"):
 
 for marker in ("Blink remains authoritative", "Qt Quick/QML renders product UI",
                "655 commits ahead", "Do not force-update the existing fork branch",
-               "No source-discovery"):
+               "Source inspection and metadata validation"):
     if marker not in doc:
         fail(f"architecture document missing required boundary: {marker}")
 
