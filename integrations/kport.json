@@ -48,6 +48,22 @@
       "revision": "7e38f8ab69b4bf7f010f5d03a8be1f260a7b3fd2",
       "namespace_model": "BTRFS-upper-plus-DwarFS-lower-blended-filesystem",
       "mount_owner": "BDFS"
+    },
+    "adapter": {
+      "repository": "https://github.com/Interested-Deving-1896/KPort",
+      "pull_request": 101,
+      "branch": "feat/bdfs-metadata-bridge",
+      "revision": "d3da150997ece6ee122531b1396b9a23a058909c",
+      "paths": [
+        "scripts/bdfs-namespace-bridge.py",
+        "tests/test_bdfs_namespace_bridge.py",
+        "docs/bdfs-namespace-bridge.md"
+      ],
+      "directions": {
+        "kport_to_bdfs": "static literal pacscript metadata; quarantined; explicit confirmation; immutable source revision",
+        "bdfs_to_kport": "eligible and license-reviewed verified-artifact-descriptor JSON only"
+      },
+      "status": "draft-adapter-pending-CI-and-review"
     }
   },
   "policy": {
