@@ -62,3 +62,15 @@ Live adapter implementation requires the actual BDFS Blended Unified Namespace A
 | KPort → BDFS | `exchange/kport/inbound` | quarantined package metadata only |
 
 The destination directories must be provisioned by the BDFS administrator; the adapter will not create them. A publish command writes only one JSON record and does not promote trust. BDFS remains responsible for validating inbound metadata and changing trust state. CI exercises all four safety boundaries with temporary fixture directories and a fake BDFS CLI; it does not write to a real BDFS mount.
+
+
+## KPort-side adapter implementation
+
+A separate draft PR, [KPort #101](https://github.com/Interested-Deving-1896/KPort/pull/101), now contains the KPort-side filesystem exchange adapter. The Stage3 KPort contract pins its current adapter branch head at `d3da150997ece6ee122531b1396b9a23a058909c` and records the PR as draft pending CI and review.
+
+The adapter implements both peer directions:
+
+- **KPort → BDFS:** statically extracts only literal metadata from human-reviewed pacscripts, includes each package-file SHA-256 and immutable KPort source revision, and writes records only as `quarantined` into the pre-provisioned `exchange/kport/inbound` directory. Pacscripts are never sourced or executed.
+- **BDFS → KPort:** reads descriptors from `exchange/kport/outbound` and accepts only descriptors marked `eligible` with `license_status=reviewed`. It does not download or install artifacts.
+
+The adapter requires explicit write confirmation and pre-existing, non-symlink exchange directories. It does not mount BDFS, create namespace directories, promote trust, build packages or modify devices. Its tests use temporary fixtures. The dedicated KPort workflow is newly added on the PR branch; because GitHub only activates a newly introduced workflow after it is present on the default branch, its own first run is not yet available. This remains a draft, review-gated peer implementation, not a live BDFS/KPort exchange.
