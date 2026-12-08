@@ -34,6 +34,20 @@ if namespace.get("authority") != "BDFS" or namespace.get("mount_or_write_enabled
     fail("BDFS must own namespace authority and live writes must remain disabled")
 if namespace.get("namespace_policy") != "publish-only-through-versioned-BDFS-adapter-contract":
     fail("Stage3 must publish through the BDFS adapter, not create a parallel namespace")
+upstream = engine.get("upstream_implementation", {})
+if upstream.get("repository") != "https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework":
+    fail("BDFS upstream implementation identity is missing")
+if not re.fullmatch(r"[0-9a-f]{40}", upstream.get("revision", "")):
+    fail("BDFS implementation must be pinned to a full commit SHA")
+if upstream.get("kernel_filesystem_type") != "bdfs_blend":
+    fail("BDFS kernel blended filesystem type must be recorded")
+if upstream.get("mount_owner") != "BDFS":
+    fail("BDFS must own blend mount lifecycle")
+probe = engine.get("read_only_integration", {})
+if probe.get("operation") != "bdfs status --json plus read-only /proc/self/mountinfo inspection":
+    fail("read-only BDFS namespace probe contract is missing")
+if "bdfs blend mount" not in probe.get("mutating_commands_never_invoked", []):
+    fail("Stage3 must not invoke BDFS mount mutation commands")
 exchange = engine.get("bidirectional_exchange", {})
 if exchange.get("protocol_version") != "1.0":
     fail("unsupported BDFS exchange protocol")
@@ -46,6 +60,9 @@ if exchange["bdfs_to_stage3"].get("direction") != "BDFS -> ChromiumOS-stage3":
     fail("invalid BDFS-to-Stage3 direction")
 if exchange["kport_exchange"].get("bdfs_revalidates_all_kport_returns") is not True:
     fail("BDFS must revalidate KPort-returned metadata")
+for key, direction in (("bdfs_to_kport", "BDFS -> KPort"), ("kport_to_bdfs", "KPort -> BDFS")):
+    if exchange.get(key, {}).get("direction") != direction:
+        fail(f"missing explicit bidirectional KPort leg: {key}")
 if engine.get("trust_lifecycle", {}).get("fail_closed") is not True:
     fail("trust lifecycle must fail closed")
 if engine.get("namespace_layout", {}).get("no_private_mountpoint_or_parallel_stage3_namespace") is not True:
