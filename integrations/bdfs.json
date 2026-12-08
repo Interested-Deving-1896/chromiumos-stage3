@@ -39,7 +39,7 @@
         "exchange/kport/outbound"
       ],
       "ownership": "BDFS-controls-namespace-layout-and-object-identity; Stage3 publishes typed descriptors through the BDFS adapter",
-      "no_private_mountpoint_or-parallel-stage3-namespace": true
+      "no_private_mountpoint_or_parallel_stage3_namespace": true
     },
     "bidirectional_exchange": {
       "protocol_version": "1.0",
