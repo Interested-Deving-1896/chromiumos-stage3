@@ -9,9 +9,9 @@
     "upstream_role": "Portage-inspired-KDE-Neon-package-repository-using-Pacstall-with-USE-flags-and-CPU-GPU-NPU-compatibility-metadata",
     "stage3_role": "optional-downstream-package-and-component-integration-adapter",
     "relationship": {
-      "chromiumos_stage3": "exports-reviewed-typed-source-and-artifact-descriptors-with-provenance",
-      "bdfs": "BDFS-owns-source-qualification-reproducible-ingestion-content-addressed-artifacts-integrity-and-provenance",
-      "kport": "consumes-verified-compatible-artifacts-and-handles-KDE-Neon-or-other-explicitly-supported-package-targets",
+      "chromiumos_stage3": "submits-reviewed-immutable-source-and-artifact-descriptors-to-the-BDFS-Blended-Unified-Namespace-through-the-BDFS-engine",
+      "bdfs": "authoritative-owner-of-the-BDFS-Blended-Unified-Namespace-source-qualification-content-addressed-artifact-integrity-provenance-and-filesystem-root-tree-lifecycle",
+      "kport": "consumes-verified-BDFS-artifacts-and-returns-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata-for-BDFS-revalidation",
       "kde_engines": "may-expose-KPort-package-and-hardware-compatibility-metadata-through-the-KDE-developer-control-plane"
     },
     "supported_scope": [
@@ -29,9 +29,19 @@
       "device-flashing-enrollment-or-production-signing",
       "unreviewed-execution-of-KPort-scripts-or-workflows"
     ],
-    "status": "pinned-reference-metadata-only",
+    "status": "contract-and-fixture-validation-only",
     "risk": "medium",
-    "notes": "KPort is a downstream package/component consumer, not a ChromiumOS image builder. Its native Pacstall/KDE Neon package semantics remain distinct from ChromiumOS Portage/eBuild. Any shared source lifecycle must preserve BDFS provenance and typed artifact boundaries; no package-manager or OS-image conflation is permitted."
+    "notes": "KPort is a downstream package/component consumer, not a ChromiumOS image builder. Its native Pacstall/KDE Neon package semantics remain distinct from ChromiumOS Portage/eBuild. Any shared source lifecycle must preserve BDFS provenance and typed artifact boundaries; no package-manager or OS-image conflation is permitted.",
+    "bidirectional_bdfs_exchange": {
+      "protocol": "1.0",
+      "stage3_to_bdfs": "source-snapshot artifact-candidate and rootfs-metadata-candidate submissions",
+      "bdfs_to_stage3": "qualification-result verified-artifact-descriptor and provenance-reference responses",
+      "kport_to_bdfs": "untrusted package dependency hardware-compatibility and target-requirement metadata",
+      "kport_to_stage3": "reviewed target-compatibility and artifact-consumption feedback",
+      "authority_rule": "BDFS revalidates KPort returns and alone controls namespace object identity and trust promotion"
+    },
+    "namespace_target": "BDFS Blended Unified Namespace",
+    "namespace_target_id": "bdfs-blended-unified-namespace"
   },
   "policy": {
     "automatic_build": false,
