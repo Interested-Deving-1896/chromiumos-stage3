@@ -18,9 +18,7 @@
       "union"
     ],
     "chromiumos-git-source-to-qt": [
-      "union",
-      "ChromeOS-kde",
-      "Chrome-OS-kde"
+      "union"
     ],
     "chromium-browser-git-source-to-kde": [
       "union",
