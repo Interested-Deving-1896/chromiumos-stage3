@@ -26,6 +26,14 @@ class KPortIntegrationTests(unittest.TestCase):
         self.assertIn("building-or-publishing-ChromiumOS-images", item["excluded_scope"])
         self.assertIn("replacing-ChromiumOS-Portage-or-ebuild", item["excluded_scope"])
 
+    def test_bdfs_exchange_is_bidirectional_and_targets_blended_namespace(self):
+        item = json.loads(MANIFEST.read_text(encoding="utf-8"))["integration"]
+        self.assertEqual(item["namespace_target"], "BDFS Blended Unified Namespace")
+        exchange = item["bidirectional_bdfs_exchange"]
+        for key in ("stage3_to_bdfs", "bdfs_to_stage3", "kport_to_bdfs", "kport_to_stage3", "authority_rule"):
+            self.assertTrue(exchange[key])
+        self.assertIn("revalidates", exchange["authority_rule"])
+
     def test_mutating_operations_are_disabled(self):
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
         for key in ("automatic_build", "automatic_install", "automatic_device_mutation", "automatic_vboot_or_firmware_signing"):
