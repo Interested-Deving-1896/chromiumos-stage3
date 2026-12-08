@@ -41,7 +41,7 @@ class KPortIntegrationTests(unittest.TestCase):
         self.assertRegex(adapter["revision"], r"^[0-9a-f]{40}$")
         self.assertIn("quarantined", adapter["directions"]["kport_to_bdfs"])
         self.assertIn("eligible", adapter["directions"]["bdfs_to_kport"])
-        self.assertEqual(adapter["status"], "draft-adapter-pending-CI-and-review")
+        self.assertEqual(adapter["status"], "draft-adapter-fixture-CI-passed-review-pending")
 
     def test_mutating_operations_are_disabled(self):
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
