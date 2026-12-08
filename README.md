@@ -62,3 +62,5 @@ The optional BDFS exchange publisher writes only typed JSON metadata into pre-ex
 
 
 - [Ash, Aura, MUS/Mash, Pychrome and ChromiumOS serving-build integration](docs/ash-aura-mus-pychrome-serving-builds.md) with [machine-readable architecture and safety contract](integrations/ash-aura-mus-pychrome-serving-builds.json). Ash remains the separately selectable ChromeOS compatibility shell while Plasma 6 is the Stage3 default; Aura remains a Chromium windowing foundation; MUS/Mash is historical; Pychrome is a license-unverified PyQt5 browser prototype in quarantine; Chromium Dash serving builds are a read-only device/build reference, not a source manifest or flashing authorization.
+
+- [KDE Union Engine: Chromium graphical stack and Plasma Nano-first migration](docs/kde-union-engine-chromium-graphics-input.md) with [machine-readable input, graphics, Ozone and Plasma promotion contract](integrations/kde-union-engine-chromium-graphics-input.json). KDE Plasma/KWin is the Stage3 desktop target; Plasma Nano is the first qualification profile. Chromium Ozone, native input and GPU/rendering boundaries are retained and adapted rather than blindly replaced.
