@@ -55,7 +55,10 @@ for engine in engines:
     else:
         if adapter.get("native_build_authority") != "ChromiumOS-repo-GN-Ninja-Portage-and-board-workflows":
             fail("ChromiumOS native build authority must be preserved")
-        if adapter.get("system_ui_policy") != "does-not-replace-Ash-Chrome-or-ChromiumOS-system-UI":
-            fail("KDE must not replace the ChromiumOS system UI")
+        session_policy = adapter.get("system_ui_policy", "")
+        if "KDE-Plasma-6-is-the-intended-default-Stage3-downstream-session" not in session_policy:
+            fail("KDE Plasma 6 must be the intended default Stage3 downstream session")
+        if "Ash-remains-a-selectable-compatibility-session" not in session_policy:
+            fail("Ash must remain selectable until feature parity and board qualification pass")
 
 print(f"Validated {len(engines)} KDE source-engine contracts.")
