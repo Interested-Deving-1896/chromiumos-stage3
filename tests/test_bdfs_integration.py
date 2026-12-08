@@ -42,7 +42,9 @@ class BDFSIntegrationTests(unittest.TestCase):
         exchange = self.data["engine"]["bidirectional_exchange"]
         self.assertEqual(exchange["stage3_to_bdfs"]["direction"], "ChromiumOS-stage3 -> BDFS")
         self.assertEqual(exchange["bdfs_to_stage3"]["direction"], "BDFS -> ChromiumOS-stage3")
-        self.assertTrue(exchange["kport_exchange"]["bdfs_revalidates_all_kport_returns"])\n        self.assertEqual(exchange["bdfs_to_kport"]["direction"], "BDFS -> KPort")\n        self.assertEqual(exchange["kport_to_bdfs"]["direction"], "KPort -> BDFS")
+        self.assertTrue(exchange["kport_exchange"]["bdfs_revalidates_all_kport_returns"])
+        self.assertEqual(exchange["bdfs_to_kport"]["direction"], "BDFS -> KPort")
+        self.assertEqual(exchange["kport_to_bdfs"]["direction"], "KPort -> BDFS")
 
     def test_authority_boundaries_and_safety_gates(self):
         engine = self.data["engine"]
