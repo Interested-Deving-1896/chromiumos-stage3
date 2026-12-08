@@ -8,6 +8,8 @@ on:
       - "docs/bdfs-integration.md"
       - "scripts/validate-bdfs-integration.py"
       - "tests/test_bdfs_integration.py"
+      - "scripts/bdfs-namespace-probe.py"
+      - "tests/test_bdfs_namespace_probe.py"
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
@@ -146,6 +148,8 @@ jobs:
         run: python3 scripts/validate-bdfs-integration.py
       - name: Test BDFS integration contract
         run: python3 -m unittest discover -s tests -p "test_bdfs_integration.py" -v
+      - name: Test read-only BDFS namespace probe
+        run: python3 -m unittest discover -s tests -p "test_bdfs_namespace_probe.py" -v
       - name: Validate KPort integration contract
         run: python3 scripts/validate-kport-integration.py
       - name: Validate Chromium and ChromeOS upstream ecosystem
