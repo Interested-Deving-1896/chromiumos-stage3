@@ -115,3 +115,11 @@ No flashing, enrollment, production signing, firmware mutation, device recovery 
 - Chromium Wayland color management (Aug 2025): https://www.phoronix.com/news/Chrome-Lands-Wayland-CM
 
 Phoronix articles are secondary reporting; current Chromium source, protocol specifications and KWin/Qt documentation are implementation authorities.
+
+## Initial read-only audit: Stage3 Ozone-Wayland/webOS fork
+
+The GitHub connector confirms that both `xingri/ozone-wayland-webOS` and `Interested-Deving-1896/ozone-wayland-webOS` expose the `webOS_3.0_base` default branch and the same reported repository size (2,252 KB). This metadata alone does not establish commit identity or ancestry.
+
+The Stage3 fork's inspected README still describes Ubuntu 12.04, Wayland 1.4-era dependencies, GYP, `gclient`, external patch application, and a Chromium revision recorded in `.DEPS.git`. The referenced `.DEPS.git` file was not present at the inspected branch/path. The fork contains `ozone_impl.gyp` and `supplement.gypi`, confirming the legacy GYP build integration. Its LICENSE file contains the 2013 Intel BSD-style three-condition notice; preserve that notice and audit every source file's headers before any reuse.
+
+Initial disposition: **historical/quarantined**. No clone, build, patch execution or runtime launch was performed. Next audit must compare exact Git object IDs and commit ancestry with xingri upstream, inspect all branch/tree contents and source headers, and compare the implementation with current Chromium Ozone/Wayland. Do not infer that the fork is a current webOS port merely from its repository name.
