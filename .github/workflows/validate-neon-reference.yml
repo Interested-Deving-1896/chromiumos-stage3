@@ -7,6 +7,10 @@ on:
       - "integrations/chromiumos-neon-channel-matrix.json"
       - "docs/kde-neon-reference-target.md"
       - "scripts/validate-neon-reference.py"
+      - "integrations/unified-platform-build-orchestration.json"
+      - "schemas/platform-build-plan.schema.json"
+      - "docs/unified-platform-build-orchestration.md"
+      - "scripts/validate-platform-build-orchestration.py"
       - ".github/workflows/validate-neon-reference.yml"
   push:
     branches: ['**']
@@ -15,6 +19,10 @@ on:
       - "integrations/chromiumos-neon-channel-matrix.json"
       - "docs/kde-neon-reference-target.md"
       - "scripts/validate-neon-reference.py"
+      - "integrations/unified-platform-build-orchestration.json"
+      - "schemas/platform-build-plan.schema.json"
+      - "docs/unified-platform-build-orchestration.md"
+      - "scripts/validate-platform-build-orchestration.py"
       - ".github/workflows/validate-neon-reference.yml"
 
 permissions:
@@ -30,3 +38,5 @@ jobs:
           python-version: "3.12"
       - name: Validate Neon reference and channel mapping
         run: python3 scripts/validate-neon-reference.py
+      - name: Validate unified platform build orchestration
+        run: python3 scripts/validate-platform-build-orchestration.py
