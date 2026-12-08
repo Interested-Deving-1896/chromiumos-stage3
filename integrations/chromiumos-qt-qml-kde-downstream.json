@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "integration_id": "chromiumos-complete-source-to-qt-qml-kde-downstream",
+  "status": "architecture-contract-and-offline-validation",
+  "intent": "Make Qt 6, QML and KDE Plasma 6 the default Stage3 desktop/application development architecture while importing and analyzing the complete canonical ChromiumOS source graph as immutable upstream inputs.",
+  "source_scope": {
+    "chromiumos": {
+      "canonical_manifest": "https://chromium.googlesource.com/chromiumos/manifest",
+      "checkout_tool": "repo",
+      "required_inputs": [
+        "manifest_repository_commit",
+        "manifest_xml_digest",
+        "every_project_name_path_remote_and_resolved_commit",
+        "project_revision_and_object_identity",
+        "manifest_includes_and_local_manifests",
+        "board_overlays_and_profiles",
+        "toolchain_and_bootstrap_versions",
+        "license_and_notice_inventory"
+      ],
+      "resolution": "resolve-the-complete-selected-manifest-closure-to-immutable-project-revisions"
+    },
+    "chromium": {
+      "canonical_source": "https://chromium.googlesource.com/chromium/src",
+      "checkout_tool": "depot_tools-fetch-and-gclient",
+      "required_inputs": [
+        "chromium_commit",
+        "DEPS_dependency_revisions",
+        "depot_tools_revision",
+        "GN_Ninja_toolchain_and_build_arguments",
+        "QtWebEngine_compatible_chromium_snapshot_and_patchset"
+      ],
+      "resolution": "separate-DEPS-graph-pinned-independently-from-ChromiumOS-repo-manifest"
+    },
+    "import_policy": "complete-source-graph-is-imported-as-versioned-manifest-locks-and-content-addressed-source-snapshots; do-not-vendor-all-upstream-repositories-into-the-stage3-git-history",
+    "storage": "BDFS-managed-source-and-artifact-cache-with-quarantine-provenance-and-deduplication; Stage3 Git stores manifests overlays patches adapters schemas and lock metadata",
+    "mirror_policy": "canonical-upstream-remotes-remain-recorded; optional mirrors are immutable verified replicas and never silently become upstream authority",
+    "hooks": "no-repository-hooks-bootstrap-scripts-or-build-scripts-executed-during-discovery-or-analysis"
+  },
+  "downstream_defaults": {
+    "desktop_session": "KDE-Plasma-6",
+    "ui_framework": "Qt-6-and-QML",
+    "application_framework": "KDE-Frameworks-6",
+    "declarative_ui": "QML-and-Kirigami-where-appropriate",
+    "native_service_integration": "Qt-C++-D-Bus-and-versioned-service-APIs-where-appropriate",
+    "default_host_reference": "KDE-Neon-Developer-Edition",
+    "browser_engine": "Qt-WebEngine-with-exact-compatible-Chromium-snapshot-and-patchset",
+    "session_policy": "KDE-Plasma-is-the-intended-default-Stage3-interactive-session; retain-Ash-as-a-separately-selectable-compatibility-session-during-migration; do-not-remove-Ash-until-feature-parity-and-board-validation-pass",
+    "chrome_policy": "Chromium-browser-and-ChromeOS-browser-services-remain-separate-native-components; Qt-WebEngine-is-the-default-Qt-embedded-browser-engine-not-a-mechanical-rewrite-of-Chromium"
+  },
+  "adaptation_profiles": [
+    {
+      "id": "qt-qml-kde-frontend",
+      "scope": [
+        "desktop-shell",
+        "system-settings-and-control-panels",
+        "launcher-and-workspace-experience",
+        "native-applications",
+        "developer-tools",
+        "accessibility-and-user-workflows"
+      ],
+      "method": "implement-or-port-Qt6-QML-KDE6-native-applications-and-Plasma-integrations"
+    },
+    {
+      "id": "qt-native-service-backend",
+      "scope": [
+        "eligible-user-space-services",
+        "management-APIs",
+        "configuration-models",
+        "device-capability-services",
+        "workflow-orchestration"
+      ],
+      "method": "wrap-or-refactor-through-versioned-Qt-C++-D-Bus-and-language-neutral-APIs; preserve-native-service-when-replacement-would-break-contracts"
+    },
+    {
+      "id": "native-platform-preservation",
+      "scope": [
+        "Linux-kernel",
+        "drivers",
+        "firmware",
+        "bootloader",
+        "verified-boot",
+        "cryptographic-trust",
+        "hardware-initialization",
+        "Portage-eBuild",
+        "board-sysroots-and-toolchains",
+        "image-and-update-mechanisms"
+      ],
+      "method": "retain-native-implementation; expose-safe-metadata-and-management-interfaces-to-Qt-KDE; no-QML-reimplementation"
+    },
+    {
+      "id": "browser-and-web-runtime",
+      "scope": [
+        "Chromium-browser",
+        "ChromeOS-web-runtime",
+        "QtWebEngine",
+        "web-applications"
+      ],
+      "method": "preserve-Chromium-GN-Ninja-DEPS-and-browser-security-boundaries; integrate-through-version-matched-QtWebEngine-and-KDE-app-shells"
+    }
+  ],
+  "reverse_engineering_pipeline": [
+    "resolve-complete-manifest-and-DEPS-graphs",
+    "create-immutable-source-lock-and-provenance",
+    "inventory-projects-build-systems-languages-APIs-licenses-and-security-boundaries",
+    "classify-each-component-into-frontend-backend-native-platform-or-browser-profile",
+    "map-existing-Qt-QML-KDE-reuse-and-upstream-project-dependencies",
+    "design-versioned-adapter-or-refactor-plan-per-component",
+    "implement-small-reviewable-migrations-with-upstream-diff-and-license-preservation",
+    "compile-and-test-in-native-board-sysroot",
+    "qualify-session-hardware-boot-update-and-recovery",
+    "publish-verified-sources-and-artifacts-through-BDFS"
+  ],
+  "integration_roles": {
+    "stage3": "downstream product integration, manifest locks, Qt/KDE adaptation profiles, board adapters and release qualification",
+    "bdfs": "immutable source snapshots, content-addressed storage, quarantine, provenance, SBOM, artifact qualification and exchange",
+    "kport": "reviewed package catalog and CPU/GPU/TPU/NPU compatibility metadata; no replacement for Portage",
+    "kde_neon_editions": "Qt/KDE source lineage, Developer host reference, packaging and Qt/KDE build recipes",
+    "linux_distros_build_pipeline": "future cross-distro build-plan orchestration; not yet a live repository dependency"
+  },
+  "hard_boundaries": {
+    "preserve_canonical_chromiumos_manifest": true,
+    "preserve_native_board_and_portage_semantics": true,
+    "preserve_kernel_driver_firmware_and_verified_boot_implementations": true,
+    "preserve_chromium_gn_ninja_and_deps": true,
+    "preserve_upstream_license_notices_and_attribution": true,
+    "immutable_revision_and_provenance_required": true,
+    "source_discovery_read_only": true,
+    "no_unreviewed_source_rewrites": true,
+    "no_execution_of_untrusted_hooks": true,
+    "no_device_mutation_or_firmware_flashing": true,
+    "no_production_vboot_signing_or_keys": true,
+    "no_production_release_or_enrollment": true,
+    "legacy_stage3_build_remains_disabled": true
+  },
+  "rollout_gates": {
+    "phase_0_contract_and_inventory_schema": "in-progress",
+    "phase_1_full_read_only_manifest_and_DEPS_resolver": "not-started",
+    "phase_2_complete_component_inventory_and_classification": "not-started",
+    "phase_3_Qt_QML_KDE_frontend_and_session_prototype": "not-started",
+    "phase_4_backend_service_adapter_migrations": "not-started",
+    "phase_5_board_sysroot_and_native_build_integration": "not-started",
+    "phase_6_session_graphics_hardware_and_regression_qualification": "not-started",
+    "phase_7_default_session_promotion": "disabled-until-board-qualification",
+    "phase_8_verified_boot_and_production_release": "disabled-requires-separate-authorization"
+  }
+}
