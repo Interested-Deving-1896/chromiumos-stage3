@@ -3,6 +3,11 @@ name: Validate ChromiumOS project inventory
 on:
   pull_request:
     paths:
+      - "integrations/bdfs.json"
+      - "schemas/bdfs/**"
+      - "docs/bdfs-integration.md"
+      - "scripts/validate-bdfs-integration.py"
+      - "tests/test_bdfs_integration.py"
       - "integrations/chromiumos-projects.json"
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
@@ -132,6 +137,10 @@ jobs:
         run: python3 -m unittest discover -s tests -p "test_qt_embedded_web_engines.py" -v
       - name: Validate KDE source-engine contracts
         run: python3 scripts/validate-kde-source-engines.py
+      - name: Validate BDFS Blended Unified Namespace and bidirectional contracts
+        run: python3 scripts/validate-bdfs-integration.py
+      - name: Test BDFS integration contract
+        run: python3 -m unittest discover -s tests -p "test_bdfs_integration.py" -v
       - name: Validate KPort integration contract
         run: python3 scripts/validate-kport-integration.py
       - name: Validate Chromium and ChromeOS upstream ecosystem
