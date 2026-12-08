@@ -102,6 +102,12 @@
         "purpose": "return-static-package-dependency-USE-flag-hardware-compatibility-and-target-requirement-metadata",
         "acceptance": "BDFS-revalidates-package-metadata-and-never-executes-pacscripts",
         "authority": "KPort-cannot-write-or-promote-BDFS-namespace-objects"
+      },
+      "exchange_paths": {
+        "stage3_to_bdfs": "exchange/stage3/inbound",
+        "bdfs_to_stage3": "exchange/stage3/outbound",
+        "bdfs_to_kport": "exchange/kport/outbound",
+        "kport_to_bdfs": "exchange/kport/inbound"
       }
     },
     "trust_lifecycle": {
@@ -206,7 +212,16 @@
         "bdfs import",
         "bdfs export"
       ],
-      "fixture_tests": "tests/test_bdfs_namespace_probe.py"
+      "fixture_tests": "tests/test_bdfs_namespace_probe.py",
+      "guarded_publisher": "scripts/bdfs-namespace-publish.py",
+      "publisher_policy": {
+        "explicit_confirmation_required": true,
+        "write_scope": "single-new-JSON-record-only",
+        "overwrite_existing": false,
+        "create_exchange_directories": false,
+        "artifact_binary_transfer": false,
+        "trust_promotion": false
+      }
     }
   },
   "policy": {
