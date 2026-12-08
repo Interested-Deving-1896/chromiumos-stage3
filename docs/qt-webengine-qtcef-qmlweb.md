@@ -40,9 +40,9 @@ Only Qt WebEngine is mapped as the primary browser-engine dependency for:
 - ChromiumOS Git-Source-to-Qt developer tooling;
 - Chromium Browser Git-Source-to-KDE;
 - ChromiumOS Git-Source-to-KDE developer tooling;
-- the existing headless Chromium automation contract.
+- the Qt-facing browser and developer UI integrations.
 
-QtCef is not enabled in any pipeline. QmlWeb is not enabled as a browser engine; it is reserved for possible separate QML-web compatibility experiments. Neither is a replacement for ChromiumOS Ash/Chrome or native QML/Qt.
+QtCef is not enabled in any pipeline. QmlWeb is not enabled as a browser engine; it is reserved for possible separate QML-web compatibility experiments. Neither is a replacement for ChromiumOS Ash/Chrome or native QML/Qt.\n\nHeadless Chromium automation is intentionally separate: it uses the canonical Chromium headless runtime and does not depend on Qt WebEngine. Qt/QML may provide its control plane or reporting UI, but headless browser execution must not be coupled to the Qt WebEngine Chromium snapshot.
 
 ## ChromiumOS boundaries
 
