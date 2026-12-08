@@ -57,7 +57,7 @@ Primary references:
 - [Chromium Lacros architecture background](https://chromium.googlesource.com/chromium/src/+/5e87dfef0c85687ea/docs/lacros.md)
 - [Chrome Unboxed, July 2024](https://chromeunboxed.com/google-is-shutting-down-lacros-the-standalone-browser-for-chromebooks/)
 - [Android Enterprise community discussion, July 2025](https://www.androidenterprise.community/chromeos-general-discussions-18/lacros-2267)
-- [Abhijeet K: What is LaCrOS?](https://abhijeetk.github.io/What-is-LaCrOS/)
+- [Abhijeet K: What is LaCrOS?](https://abhijeetk.github.io/What-is-LaCrOS/) (historical technical explanation, 2021)\n- [blueboxd Chromium legacy Lacros document](https://github.com/blueboxd/chromium-legacy/blob/master.lion/docs%2Flacros.md) (third-party historical archive; not current upstream authority)
 
 ## Non-negotiable platform boundaries
 
