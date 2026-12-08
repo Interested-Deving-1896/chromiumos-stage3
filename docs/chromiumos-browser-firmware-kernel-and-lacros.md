@@ -68,3 +68,6 @@ No firmware build, firmware flash, EC mutation, kernel build/install/activation,
 ## Validation
 
 The new validator checks the six immutable source pins, pipeline classifications, license/provenance status, critical-risk quarantines, and the prohibition on automatic build/install/flash/signing/startup actions. Fixture tests exercise these invariants. CI validation does not execute any upstream source.
+
+
+The offline contract validator and fixture suite are wired into `.github/workflows/validate-project-inventory.yml`; this CI gate checks metadata and policy only, never executes the six upstream repositories.
