@@ -106,5 +106,11 @@
     "chromiumos-git-source-to-kde"
   ],
   "lacros_lifecycle_registry": "integrations/lacros-lifecycle.json",
-  "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target"
+  "browser_lifecycle_policy": "Lacros-is-deprecated-discontinued-and-not-a-supported-build-target",
+  "embedded_web_engine_registry": "integrations/qt-embedded-web-engines.json",
+  "embedded_web_engine_consumers": [
+    "chromium-browser-git-source-to-kde",
+    "chromiumos-git-source-to-kde"
+  ],
+  "embedded_web_engine_policy": "Qt-WebEngine-only-primary-Qt-browser-engine-QtCef-and-QmlWeb-not-interchangeable"
 }
