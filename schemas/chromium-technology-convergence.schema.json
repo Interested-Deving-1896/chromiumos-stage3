@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/chromium-technology-convergence.schema.json",
+  "title": "Chromium Technology Convergence Contract",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "initiative",
+    "status",
+    "authorities",
+    "compatibility",
+    "components",
+    "fsa",
+    "bdfs",
+    "security",
+    "qualification_gates"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "initiative": {
+      "const": "chromium-technology-convergence"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "design-and-discovery",
+        "audit-in-progress",
+        "qualification-in-progress",
+        "qualified"
+      ]
+    },
+    "authorities": {
+      "type": "object",
+      "required": [
+        "chromium_browser",
+        "node_runtime",
+        "electron_runtime",
+        "stage3_product_ui",
+        "source_orchestration",
+        "artifact_provenance"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "required": [
+        "v8_binary_shared_between_processes",
+        "electron_requires_matched_chromium_node_v8_tuple",
+        "chromium_v8_revision_source",
+        "node_v8_revision_source",
+        "electron_v8_revision_source",
+        "independent_release_cadences"
+      ],
+      "properties": {
+        "v8_binary_shared_between_processes": {
+          "const": false
+        },
+        "electron_requires_matched_chromium_node_v8_tuple": {
+          "const": true
+        },
+        "chromium_v8_revision_source": {
+          "type": "string"
+        },
+        "node_v8_revision_source": {
+          "type": "string"
+        },
+        "electron_v8_revision_source": {
+          "type": "string"
+        },
+        "independent_release_cadences": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "repository",
+          "role",
+          "disposition",
+          "source_authority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "disposition": {
+            "type": "string"
+          },
+          "source_authority": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "fsa": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "bdfs": {
+      "type": "object",
+      "additionalProperties": {}
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "qualification_gates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}
