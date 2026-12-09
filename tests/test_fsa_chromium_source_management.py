@@ -29,9 +29,10 @@ class ContractTests(unittest.TestCase):
         for target in self.data["targets"].values():
             self.assertEqual(target["reclone_mode"], "disabled")
 
-    def test_force_push_cannot_be_automatic(self):
-        self.data["policy"]["automatic_force_push"] = True
-        self.assertIsNot(self.data["policy"]["automatic_force_push"], False)
+    def test_force_push_and_history_rewrite_stay_disabled(self):
+        self.assertIs(self.data["policy"]["automatic_force_push"], False)
+        self.assertIs(self.data["policy"]["automatic_history_rewrite"], False)
+        self.assertIs(self.data["providers"]["shallow_reclone"]["enabled"], False)
 
     def test_candidate_ids_are_unique_within_profile(self):
         for target in self.data["targets"].values():
