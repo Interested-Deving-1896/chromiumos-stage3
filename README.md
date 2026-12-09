@@ -3,7 +3,6 @@
 [![Built with Ona](https://ona.com/build-with-ona.svg)](https://app.ona.com/#https://github.com/Interested-Deving-1896/chromiumos-stage3)
 
 ## Purpose
-
 ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-contract project. ChromiumOS remains authoritative for its source manifest, board workflows, kernel, firmware, verified boot, recovery and update semantics. Experimental and adjacent integrations are isolated behind pinned contracts and validation gates.
 
 ## Architecture
@@ -13,6 +12,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 - [Source and recovery acquisition policy](docs/source-and-recovery-acquisition.md), [source registry](integrations/source-acquisition.json), [source fetcher](scripts/acquire-current-sources.py), and quarantined recovery importer.
 - [Complete ChromiumOS source ingestion and Qt/QML/KDE downstream architecture](docs/chromiumos-qt-qml-kde-downstream.md), [machine-readable downstream policy](integrations/chromiumos-qt-qml-kde-downstream.json), and [complete source snapshot schema](schemas/chromiumos-source-snapshot.schema.json): full immutable `repo` manifest and Chromium `DEPS` graph, with KDE Plasma 6 / Qt 6 / QML as the intended Stage3 defaults.
 - [V8 JavaScript engine subsystem](docs/v8-subsystem.md) with [machine-readable source, adapter, repository-classification and safety contract](integrations/v8-subsystem.json): Chromium `DEPS` is the sole browser V8 revision authority; GN/Ninja/depot_tools remain the build authority; optional language bindings and research forks are isolated and quarantined until qualified.
+- [WebAssembly subsystem](docs/webassembly-subsystem.md) with [machine-readable repository inventory, runtime/compiler policy and fail-closed security contract](integrations/webassembly-subsystem.json) and [schema](schemas/webassembly-subsystem.schema.json): Chromium-matched V8 remains the browser WebAssembly runtime; standalone WASI/OCI runtimes and compilers are separately pinned and sandbox-qualified.
 - [Qt-first Chromium Web Platform and rendering architecture](docs/qt-first-chromium-web-platform.md) with [machine-readable policy and upstream/fork snapshot](integrations/qt-first-chromium-web-platform.json): Qt/QML/KDE Union owns Stage3 product UI; Blink/V8 and Skia/cc/Viz remain the web-platform and content-rendering authorities; Qt WebEngine is consumed only as a matched Qt/Chromium release.
 - [Gentoo KDE packaging, NodeGui, Node.qml, node-3d/qml and Canonic integration](docs/gentoo-kde-nodegui-node-qml-canonic.md) with [machine-readable source roles and safety contract](integrations/gentoo-kde-nodegui-node-qml-canonic.json).
 - [Chromium/ChromiumOS Git-source-to-Qt engines](docs/chromium-qt-source-engines.md) with [machine-readable contracts](integrations/qt-source-engines.json).
