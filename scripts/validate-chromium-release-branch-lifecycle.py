@@ -23,6 +23,20 @@ def validate(record):
     for key in ("v8", "skia", "webrtc"):
         if not components.get(key):
             errors.append(f"release.components.{key} is required")
+    dash = release.get("chromium_dash_observation")
+    if dash is not None:
+        expected_ref = f"refs/branch-heads/{release.get('branch_number', '')}"
+        if dash.get("endpoint") != "https://chromiumdash.appspot.com/fetch_milestones":
+            errors.append("Chromium Dash observation must use the documented milestones API")
+        if dash.get("branch_ref") != expected_ref:
+            errors.append("Chromium Dash branch_ref must match the announcement branch number")
+        if not dash.get("schedule_phase") or not isinstance(dash.get("schedule_active"), bool):
+            errors.append("Chromium Dash observation requires phase and boolean active state")
+        if not dash.get("fetched_at") or not dash.get("workflow_run"):
+            errors.append("Chromium Dash observation requires timestamp and workflow evidence")
+        digest = dash.get("raw_payload_sha256", "")
+        if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+            errors.append("Chromium Dash observation requires a SHA-256 payload digest")
     if announcement.get("source_type") != "mailing-list-email":
         errors.append("announcement.source_type must identify a mailing-list email")
     if not announcement.get("source_file") or not announcement.get("date"):
