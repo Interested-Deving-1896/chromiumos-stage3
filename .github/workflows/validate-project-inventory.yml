@@ -16,6 +16,11 @@ on:
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
       - "integrations/qt-embedded-web-engines.json"
+      - "integrations/qt-first-chromium-web-platform.json"
+      - "schemas/qt-first-chromium-web-platform.schema.json"
+      - "docs/qt-first-chromium-web-platform.md"
+      - "scripts/validate-qt-first-chromium-web-platform.py"
+      - "tests/test_qt_first_chromium_web_platform.py"
       - "integrations/migration-reverse-engineering-engine.json"
       - "docs/migration-reverse-engineering-engine.md"
       - "scripts/validate-migration-reverse-engineering-engine.py"
@@ -80,6 +85,11 @@ on:
       - "integrations/source-acquisition.json"
       - "integrations/qt-source-engines.json"
       - "integrations/qt-embedded-web-engines.json"
+      - "integrations/qt-first-chromium-web-platform.json"
+      - "schemas/qt-first-chromium-web-platform.schema.json"
+      - "docs/qt-first-chromium-web-platform.md"
+      - "scripts/validate-qt-first-chromium-web-platform.py"
+      - "tests/test_qt_first_chromium_web_platform.py"
       - "integrations/migration-reverse-engineering-engine.json"
       - "docs/migration-reverse-engineering-engine.md"
       - "scripts/validate-migration-reverse-engineering-engine.py"
@@ -144,6 +154,10 @@ jobs:
         run: python3 scripts/validate-qt-embedded-web-engines.py
       - name: Test Qt embedded web technology contracts
         run: python3 -m unittest discover -s tests -p "test_qt_embedded_web_engines.py" -v
+      - name: Validate Qt-first Chromium Web Platform architecture
+        run: python3 scripts/validate-qt-first-chromium-web-platform.py
+      - name: Test Qt-first Chromium Web Platform architecture
+        run: python3 -m unittest discover -s tests -p "test_qt_first_chromium_web_platform.py" -v
       - name: Validate KDE source-engine contracts
         run: python3 scripts/validate-kde-source-engines.py
       - name: Validate BDFS Blended Unified Namespace and bidirectional contracts

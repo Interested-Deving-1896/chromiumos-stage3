@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "chromiumos-stage3",
-  "purpose": "Declarative contracts for KDE-facing Chromium and ChromiumOS source workflows. KDE is a developer interface and application integration layer, not a replacement platform build or boot authority.",
+  "purpose": "Declarative KDE-facing source workflows and the Qt/QML/KDE default desktop target for the ChromiumOS-stage3 downstream; native ChromiumOS build and low-level platform authority is preserved.",
   "policy": {
     "source_discovery": "explicit-and-auditable",
     "build_inputs": "immutable-commit-and-dependency-lock-required",
@@ -10,7 +10,7 @@
     "automatic_device_mutation": false,
     "automatic_vboot_or_firmware_signing": false,
     "unverified_source_state": "quarantined",
-    "kde_role": "separate-developer-ui-and-application-layer"
+    "kde_role": "default-Stage3-desktop-session-and-application-framework-plus-developer-control-plane"
   },
   "engines": [
     {
@@ -60,11 +60,11 @@
       },
       "kde_adapter": {
         "desktop_stack": "KDE-Plasma-6-and-KF6",
-        "role": "host-side-ChromiumOS-source-explorer-and-developer-control-plane",
+        "role": "default-Stage3-KDE-Plasma-6-desktop-session-and-Qt-QML-system-application-layer-plus-source-developer-control-plane",
         "interface": "read-only-normalized-JSON-models-and-explicit-allowlisted-CLI-adapters",
         "native_build_authority": "ChromiumOS-repo-GN-Ninja-Portage-and-board-workflows",
-        "system_ui_policy": "does-not-replace-Ash-Chrome-or-ChromiumOS-system-UI",
-        "deployment_policy": "host-or-KDE-Neon-developer-environment-only-until-separately-qualified"
+        "system_ui_policy": "KDE-Plasma-6-is-the-intended-default-Stage3-downstream-session; Ash-remains-a-selectable-compatibility-session-until-feature-parity-and-board-qualification; this-does-not-change-upstream-ChromeOS",
+        "deployment_policy": "Stage3-downstream-target-only-after-board-session-graphics-input-power-accessibility-and-recovery-qualification"
       },
       "outputs": [
         "immutable-manifest-and-project-lock",
@@ -79,16 +79,18 @@
         "KDE-front-end-must-not-bypass-ChromiumOS-build-and-signing-contracts",
         "no-device-flashing-firmware-or-partition-write-actions",
         "no-production-vboot-keys-or-enrollment-operations",
-        "no-replacement-of-Ash-Chrome-or-ChromiumOS-system-UI"
+        "do-not-remove-Ash-until-KDE-session-feature-parity-and-board-qualification-pass",
+        "preserve-Chrome-and-ChromiumOS-native-services-unless-a-separately-reviewed-compatible-replacement-is-qualified"
       ]
     }
   ],
   "explicit_exclusions": [
-    "replacing-ChromiumOS-Ash-or-Chrome-with-KDE-Plasma",
     "replacing-ChromiumOS-repo-GN-Ninja-Portage-or-board-build-workflows",
     "treating-KDE-browser-shell-as-the-Chromium-browser-source-tree",
     "automatic-source-execution-installation-flashing-or-signing",
-    "unmatched-Qt-WebEngine-and-Chromium-revision-pairings"
+    "unmatched-Qt-WebEngine-and-Chromium-revision-pairings",
+    "mechanically-rewriting-kernel-drivers-firmware-or-verified-boot-as-Qt-QML",
+    "blindly-rewriting-all-upstream-components-without-component-specific-API-ABI-license-and-security-review"
   ],
   "desktop_session_integration_registry": "integrations/desktop-session-engines.json",
   "desktop_session_consumers": [

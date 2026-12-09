@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "v8-subsystem",
+  "observed_at": "2026-12-08",
+  "purpose": "First-class V8 integration contract for ChromiumOS-stage3, with Chromium DEPS as the only browser V8 revision authority and owner-scoped repositories classified by role and qualification status.",
+  "authority": {
+    "browser_v8_source": "chromium-src-DEPS-resolved-V8-revision",
+    "build_system": "chromium-GN-Ninja-depot_tools",
+    "javascript_engine": "V8",
+    "web_platform": "Blink",
+    "qt_frontend": "Qt6-QML-KDE-Union",
+    "independent_v8_fork_allowed": false,
+    "automatic_clone": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_runtime": false,
+    "device_mutation": false,
+    "firmware_flash": false,
+    "vboot_signing": false,
+    "unqualified_state": "quarantined"
+  },
+  "source_lock_requirements": [
+    "chromium_repo_manifest_commit",
+    "chromium_DEPS_commit_and_resolved_V8_git_sha",
+    "V8_source_tree_hash",
+    "GN_args_and_toolchain",
+    "target_os_cpu_and_sysroot",
+    "patch_inventory",
+    "license_and_third_party_notices",
+    "security_advisory_evidence",
+    "build_artifact_hashes"
+  ],
+  "consumers": [
+    "blink-javascript-bindings",
+    "chromium-renderer",
+    "web-workers-and-service-workers",
+    "webassembly",
+    "extensions-and-browser-services",
+    "headless-chromium-tests"
+  ],
+  "optional_adapter_policy": {
+    "allowed_for_evaluation_only": [
+      "rusty_v8",
+      "mini-v8",
+      "v8pp",
+      "Javet",
+      "V8-iOS",
+      "v8js",
+      "V8-R",
+      "plv8",
+      "fibjs"
+    ],
+    "requirements": [
+      "separate-target-and-process",
+      "exact-V8-API-version-match",
+      "ABI-and-toolchain-qualification",
+      "license-and-provenance-audit",
+      "sandbox-and-resource-limits",
+      "consumer-specific-tests"
+    ],
+    "must_not_replace_chromium_browser_v8": true
+  },
+  "qualification_profiles": [
+    "offline-repository-inventory",
+    "chromium-DEPS-V8-revision-resolution",
+    "host-GN-Ninja-V8-build",
+    "V8-upstream-test-suite",
+    "Chromium-renderer-integration",
+    "JavaScript-WebAssembly-worker-conformance",
+    "sandbox-GC-snapshot-and-process-isolation",
+    "target-board-qualification"
+  ],
+  "hard_gates": [
+    "reject-floating-V8-build-revision",
+    "reject-V8-revision-not-resolved-from-selected-Chromium-DEPS",
+    "reject-independent-build-system-for-browser-V8",
+    "reject-unreviewed-patches-or-third-party-notices",
+    "reject-unverified-security-fix-level",
+    "reject-production-research-instrumentation",
+    "reject-unqualified-architecture-fork",
+    "require-reproducible-build-and-artifact-hashes",
+    "require-Chromium-browser-and-board-qualification"
+  ],
+  "repositories": [
+    [
+      "v8",
+      "legacy-go-bindings",
+      "quarantined",
+      "README says unsupported and severely out of date; not canonical V8 source"
+    ],
+    [
+      "v8-cmake",
+      "alternate-build-system-port",
+      "reference-only",
+      "Experimental CMake port; Chromium GN/Ninja remains authoritative"
+    ],
+    [
+      "go-v8",
+      "language-binding-go",
+      "quarantined",
+      "Legacy Go bindings; current V8 API and maintenance unverified"
+    ],
+    [
+      "rusty_v8",
+      "language-binding-rust",
+      "optional-adapter-candidate",
+      "Separate Rust binding; pin exact V8 version and build independently"
+    ],
+    [
+      "v8-rs",
+      "language-binding-rust",
+      "quarantined",
+      "README says not actively maintained"
+    ],
+    [
+      "v8pp",
+      "cpp-binding-helper",
+      "optional-adapter-candidate",
+      "C++ helper library; compatibility and license audit required"
+    ],
+    [
+      "v8py",
+      "language-binding-python",
+      "quarantined",
+      "README unavailable in sampled default branch"
+    ],
+    [
+      "v8js",
+      "language-binding-php",
+      "optional-adapter-candidate",
+      "PHP extension; server-side integration only"
+    ],
+    [
+      "V8-iOS",
+      "platform-embedding-ios",
+      "quarantined",
+      "Platform-specific embedding; source, ABI and license audit required"
+    ],
+    [
+      "v8mips",
+      "historical-architecture-port",
+      "research-only",
+      "Historical MIPS port; modern upstream support not established"
+    ],
+    [
+      "v8z",
+      "historical-architecture-port",
+      "research-only",
+      "Historical S/390 port; modern upstream support not established"
+    ],
+    [
+      "v8ppc",
+      "historical-architecture-port",
+      "research-only",
+      "Historical PowerPC/AIX port; modern upstream support not established"
+    ],
+    [
+      "v8eval",
+      "multi-language-binding",
+      "quarantined",
+      "README targets V8 7.1; stale for current browser integration"
+    ],
+    [
+      "V8-R",
+      "language-binding-r",
+      "quarantined",
+      "Separate R integration; current API, build and license audit required"
+    ],
+    [
+      "v8-nocr",
+      "alternate-build-pipeline",
+      "reference-only",
+      "Windows-oriented standalone pipeline; cannot replace Chromium DEPS/GN"
+    ],
+    [
+      "v8-Natives",
+      "engine-internals-tooling",
+      "research-only",
+      "Old Node/Chrome diagnostic internals; never enable privileged natives in production"
+    ],
+    [
+      "mini-v8",
+      "language-binding-rust",
+      "optional-adapter-candidate",
+      "Minimal Rust wrapper; separate embedding/test target only"
+    ],
+    [
+      "v8-nuget",
+      "prebuilt-windows-packages",
+      "excluded-from-chromiumos",
+      "Prebuilt Windows binaries and packages"
+    ],
+    [
+      "Javenode",
+      "language-binding-java-or-node",
+      "quarantined",
+      "README unavailable in sampled default branch; role unverified"
+    ],
+    [
+      "Javet",
+      "language-binding-java",
+      "quarantined",
+      "README unavailable in sampled default branch; full audit required"
+    ],
+    [
+      "visiblev8",
+      "research-instrumentation",
+      "research-only",
+      "V8/Chromium instrumentation; isolated research profile only"
+    ],
+    [
+      "plv8",
+      "postgresql-extension",
+      "optional-server-integration",
+      "PostgreSQL procedural language, not browser runtime"
+    ],
+    [
+      "libv8",
+      "language-binding-ruby-distribution",
+      "quarantined",
+      "README marks project unmaintained"
+    ],
+    [
+      "fibjs",
+      "independent-javascript-runtime",
+      "optional-userspace-runtime",
+      "Separate V8-based runtime; not Chromium browser runtime"
+    ],
+    [
+      "gjstest",
+      "test-tooling",
+      "quarantined",
+      "Purpose and current status not established"
+    ],
+    [
+      "Blinker-fluid",
+      "unclassified-search-match",
+      "quarantined",
+      "No V8 role established by sampled evidence"
+    ],
+    [
+      "node-systemd",
+      "node-system-service-adapter",
+      "optional-userspace-adapter",
+      "Node/systemd integration, not V8 engine source"
+    ],
+    [
+      "agent-os",
+      "unclassified-search-match",
+      "excluded-pending-evidence",
+      "No V8 integration role established"
+    ]
+  ],
+  "references": [
+    "https://v8.dev/",
+    "https://chromium.googlesource.com/v8/v8/",
+    "https://chromium.googlesource.com/chromium/src/+/main/DEPS",
+    "https://github.com/Interested-Deving-1896"
+  ]
+}

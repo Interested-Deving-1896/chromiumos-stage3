@@ -11,6 +11,18 @@ on:
       - "schemas/platform-build-plan.schema.json"
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
+      - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
+      - "integrations/ash-aura-mus-pychrome-serving-builds.json"
+      - "docs/ash-aura-mus-pychrome-serving-builds.md"
+      - "integrations/kde-union-engine-chromium-graphics-input.json"
+      - "docs/kde-union-engine-chromium-graphics-input.md"
+      - "schemas/chromiumos-source-snapshot.schema.json"
+      - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
+      - "scripts/validate-chromiumos-qt-qml-kde.py"
+      - "scripts/acquire-current-sources.py"
+      - "scripts/test-acquire-current-sources.py"
       - ".github/workflows/validate-neon-reference.yml"
   push:
     branches: ['**']
@@ -23,6 +35,14 @@ on:
       - "schemas/platform-build-plan.schema.json"
       - "docs/unified-platform-build-orchestration.md"
       - "scripts/validate-platform-build-orchestration.py"
+      - "integrations/chromiumos-qt-qml-kde-downstream.json"
+      - "integrations/gentoo-kde-nodegui-node-qml-canonic.json"
+      - "schemas/chromiumos-source-snapshot.schema.json"
+      - "docs/chromiumos-qt-qml-kde-downstream.md"
+      - "docs/gentoo-kde-nodegui-node-qml-canonic.md"
+      - "scripts/validate-chromiumos-qt-qml-kde.py"
+      - "scripts/acquire-current-sources.py"
+      - "scripts/test-acquire-current-sources.py"
       - ".github/workflows/validate-neon-reference.yml"
 
 permissions:
@@ -40,3 +60,15 @@ jobs:
         run: python3 scripts/validate-neon-reference.py
       - name: Validate unified platform build orchestration
         run: python3 scripts/validate-platform-build-orchestration.py
+      - name: Validate ChromiumOS Qt/QML/KDE downstream target
+        run: python3 scripts/validate-chromiumos-qt-qml-kde.py
+      - name: Syntax-check source acquisition utility without running it
+        run: python3 -m py_compile scripts/acquire-current-sources.py
+      - name: Validate Gentoo KDE and Node/QML integration JSON
+        run: python3 -m json.tool integrations/gentoo-kde-nodegui-node-qml-canonic.json > /dev/null
+      - name: Validate Ash Aura MUS Pychrome and serving-build integration JSON
+        run: python3 -m json.tool integrations/ash-aura-mus-pychrome-serving-builds.json > /dev/null
+      - name: Validate KDE Union Engine input and graphics contract
+        run: python3 -m json.tool integrations/kde-union-engine-chromium-graphics-input.json > /dev/null
+      - name: Test complete manifest project locking with temporary Git fixtures
+        run: python3 scripts/test-acquire-current-sources.py

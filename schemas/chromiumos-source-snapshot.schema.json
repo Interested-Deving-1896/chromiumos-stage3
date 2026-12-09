@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/schemas/chromiumos-source-snapshot.schema.json",
+  "title": "ChromiumOS complete source snapshot lock",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_kind",
+    "canonical_url",
+    "resolved_revision",
+    "projects",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source_kind": {
+      "enum": [
+        "chromiumos-repo-manifest",
+        "chromium-deps-graph"
+      ]
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "resolved_revision": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 64
+    },
+    "manifest_digest": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "remote",
+          "revision"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "remote": {
+            "type": "string",
+            "format": "uri"
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 40,
+            "maxLength": 64
+          },
+          "license": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object_format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolved_at",
+        "resolver_version",
+        "source_lock_digest"
+      ],
+      "properties": {
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolver_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_lock_digest": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    }
+  }
+}

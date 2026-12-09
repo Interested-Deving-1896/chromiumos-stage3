@@ -1,0 +1,33 @@
+name: Validate WebAssembly subsystem integration
+on:
+  pull_request:
+    paths:
+      - "integrations/webassembly-subsystem.json"
+      - "schemas/webassembly-subsystem.schema.json"
+      - "docs/webassembly-subsystem.md"
+      - "scripts/validate-webassembly-subsystem.py"
+      - "tests/test_webassembly_subsystem.py"
+      - ".github/workflows/validate-webassembly-subsystem.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/webassembly-subsystem.json"
+      - "schemas/webassembly-subsystem.schema.json"
+      - "docs/webassembly-subsystem.md"
+      - "scripts/validate-webassembly-subsystem.py"
+      - "tests/test_webassembly_subsystem.py"
+      - ".github/workflows/validate-webassembly-subsystem.yml"
+permissions:
+  contents: read
+jobs:
+  validate-webassembly-subsystem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate WebAssembly subsystem policy
+        run: python scripts/validate-webassembly-subsystem.py
+      - name: Test WebAssembly subsystem policy
+        run: python -m unittest discover -s tests -p "test_webassembly_subsystem.py" -v

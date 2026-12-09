@@ -1,0 +1,229 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Interested-Deving-1896.github.io/chromiumos-stage3/schemas/qt-first-chromium-web-platform.schema.json",
+  "title": "Qt-first Chromium Web Platform contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "id",
+    "purpose",
+    "policy",
+    "components",
+    "qt_webengine_upstream_audit",
+    "compatibility_tuple",
+    "hard_gates",
+    "pipeline_mapping",
+    "qualification_profiles",
+    "explicit_non_goals",
+    "references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project": {
+      "const": "chromiumos-stage3"
+    },
+    "id": {
+      "const": "qt-first-chromium-web-platform"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "default_frontend",
+        "web_platform_authority",
+        "javascript_authority",
+        "browser_security_authority",
+        "web_content_rendering",
+        "qt_browser_integration",
+        "desktop_compositor",
+        "kde_union_role",
+        "automatic_source_refresh",
+        "automatic_build",
+        "automatic_install",
+        "automatic_runtime",
+        "automatic_device_mutation",
+        "automatic_firmware_flash",
+        "automatic_vboot_signing",
+        "unqualified_source_state"
+      ],
+      "properties": {
+        "automatic_source_refresh": {
+          "const": false
+        },
+        "automatic_build": {
+          "const": false
+        },
+        "automatic_install": {
+          "const": false
+        },
+        "automatic_runtime": {
+          "const": false
+        },
+        "automatic_device_mutation": {
+          "const": false
+        },
+        "automatic_firmware_flash": {
+          "const": false
+        },
+        "automatic_vboot_signing": {
+          "const": false
+        },
+        "unqualified_source_state": {
+          "const": "quarantined"
+        }
+      },
+      "additionalProperties": true
+    },
+    "components": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "owns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "must_not_own": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "must_not": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "qt_webengine_upstream_audit": {
+      "type": "object",
+      "required": [
+        "observed_at",
+        "canonical_repository",
+        "canonical_branch",
+        "canonical_commit",
+        "canonical_chromium_base",
+        "fork_repository",
+        "fork_branch",
+        "fork_commit",
+        "fork_chromium_base",
+        "fork_security_patch_level",
+        "canonical_compare_ahead_by",
+        "canonical_compare_behind_by",
+        "merge_base",
+        "interpretation",
+        "disposition",
+        "canonical_chromium_submodule_commit",
+        "fork_chromium_submodule_commit",
+        "submodule_update"
+      ],
+      "properties": {
+        "canonical_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "fork_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "canonical_compare_ahead_by": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "canonical_compare_behind_by": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "canonical_chromium_submodule_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "fork_chromium_submodule_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "submodule_update": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "compatibility_tuple": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hard_gates": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "pipeline_mapping": {
+      "type": "object",
+      "minProperties": 6,
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "qualification_profiles": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "explicit_non_goals": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string"
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "additionalProperties": false
+}
