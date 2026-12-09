@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/chromiumos-release-lifecycle.schema.json",
+  "title": "ChromiumOS Stage3 release lifecycle contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "integration", "status", "release", "source_authority", "channels", "qualification_gates", "promotion_policy", "discovery_sources", "safety"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "integration": {"const": "chromiumos_release_lifecycle"},
+    "status": {"enum": ["architecture-defined", "intake-recorded", "qualified", "blocked"]},
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product", "version", "branch", "channel", "board_targets", "release_evidence"],
+      "properties": {
+        "product": {"const": "ChromiumOS Stage3"},
+        "version": {"type": ["string", "null"]},
+        "branch": {"type": ["string", "null"]},
+        "channel": {"type": ["string", "null"], "enum": ["stable", "beta", "dev", "canary", null]},
+        "board_targets": {"type": "array", "items": {"type": "string"}},
+        "release_evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "note"],
+          "properties": {
+            "status": {"enum": ["not-yet-resolved", "reviewed", "qualified"]},
+            "note": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "source_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_url", "release_process_url", "manifest_revision_required", "full_project_lock_required", "local_manifest_and_include_closure_required", "chromium_browser_dependency", "chromium_dash_role"],
+      "properties": {
+        "manifest_url": {"const": "https://chromium.googlesource.com/chromiumos/manifest"},
+        "release_process_url": {"type": "string", "format": "uri"},
+        "manifest_revision_required": {"const": true},
+        "full_project_lock_required": {"const": true},
+        "local_manifest_and_include_closure_required": {"const": true},
+        "chromium_browser_dependency": {"type": "string", "minLength": 1},
+        "chromium_dash_role": {"type": "string", "minLength": 1}
+      }
+    },
+    "channels": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage3_channel_policy", "mapping_reference", "channels", "same_artifact_promotion_only", "cross_channel_rebuild_requires_new_qualification"],
+      "properties": {
+        "stage3_channel_policy": {"const": "independent-downstream-release-trains"},
+        "mapping_reference": {"type": "string"},
+        "channels": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"enum": ["stable", "beta", "dev", "canary"]}},
+        "same_artifact_promotion_only": {"const": true},
+        "cross_channel_rebuild_requires_new_qualification": {"const": true}
+      }
+    },
+    "qualification_gates": {"type": "array", "minItems": 10, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "promotion_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["require_all_gates", "automatic_channel_promotion", "automatic_release_publication", "automatic_update_rollout", "automatic_firmware_flash", "automatic_vboot_signing", "production_keys_access", "device_mutation"],
+      "properties": {
+        "require_all_gates": {"const": true},
+        "automatic_channel_promotion": {"const": false},
+        "automatic_release_publication": {"const": false},
+        "automatic_update_rollout": {"const": false},
+        "automatic_firmware_flash": {"const": false},
+        "automatic_vboot_signing": {"const": false},
+        "production_keys_access": {"const": false},
+        "device_mutation": {"const": false}
+      }
+    },
+    "discovery_sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chromium_dash_branches", "chromium_dev_group"],
+      "properties": {
+        "chromium_dash_branches": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "scope", "ingestion", "automatic_polling"],
+          "properties": {
+            "url": {"const": "https://chromiumdash.appspot.com/branches"},
+            "scope": {"const": "chromium-browser-only"},
+            "ingestion": {"const": "read-only-reviewed"},
+            "automatic_polling": {"const": false}
+          }
+        },
+        "chromium_dev_group": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url", "scope", "ingestion", "automatic_mailbox_access", "automatic_policy_override"],
+          "properties": {
+            "url": {"const": "https://groups.google.com/a/chromium.org/g/chromium-dev"},
+            "scope": {"const": "chromium-browser-development-announcements-and-discussion"},
+            "ingestion": {"const": "discovery-and-evidence-only"},
+            "automatic_mailbox_access": {"const": false},
+            "automatic_policy_override": {"const": false}
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_checkout", "build_execution", "package_installation", "device_mutation", "firmware_operation", "verified_boot_signing", "production_release", "fail_closed_on_missing_or_conflicting_evidence"],
+      "properties": {
+        "source_checkout": {"const": false},
+        "build_execution": {"const": false},
+        "package_installation": {"const": false},
+        "device_mutation": {"const": false},
+        "firmware_operation": {"const": false},
+        "verified_boot_signing": {"const": false},
+        "production_release": {"const": false},
+        "fail_closed_on_missing_or_conflicting_evidence": {"const": true}
+      }
+    }
+  }
+}
