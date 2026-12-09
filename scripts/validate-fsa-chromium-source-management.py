@@ -10,6 +10,9 @@ SCHEMA = json.loads((ROOT / "schemas/fsa-chromium-source-management.schema.json"
 assert SCHEMA["$schema"].endswith("2020-12/schema")
 assert DATA["schema_version"] == 1
 assert set(DATA["targets"]) == {"chromium_browser", "chromiumos"}
+inventory = DATA["live_inventory"]
+assert inventory["complete"] is True and inventory["total_projects"] == 380
+assert inventory["pages"] == 4 and inventory["include_subgroups"] is True
 for name, target in DATA["targets"].items():
     assert target["discovery_enabled"] is True, name
     assert target["reclone_mode"] == "disabled", name
@@ -18,6 +21,8 @@ for name, target in DATA["targets"].items():
         assert isinstance(project["id"], int) and project["id"] > 0
         assert project["id"] not in ids, f"{name}: duplicate project ID"
         assert project["path"] not in paths, f"{name}: duplicate project path"
+        assert project["source_authority_verified"] is False, f"{name}: unverified source marked authoritative"
+        assert project["reclone_eligible"] is False, f"{name}: unverified source marked reclone eligible"
         ids.add(project["id"])
         paths.add(project["path"])
 provider = DATA["providers"]["inventory"]
