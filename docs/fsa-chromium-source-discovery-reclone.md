@@ -23,6 +23,12 @@ Shallow reclone is disabled for both profiles. A future rewrite requires separat
 
 Stage3 CI has no GitLab credentials. No force-push, branch deletion, history rewrite, source promotion, package installation, build, device mutation, firmware flash or verified-boot signing is authorized by this contract.
 
+## Live GitLab inventory snapshot
+
+A read-only GitLab connector inventory was collected on 2026-12-09 from group ID 130505615, including subgroups and excluding shared projects. GitLab reported 380 projects across four pages; all four pages were retrieved. Targeted searches returned 21 matches for chromium, 3 for chromiumos, 19 for chrome, 1 for platform2, 8 for kernel and 1 for vanadium (search sets overlap). Selected candidates and their exact GitLab paths, default branches, import URLs, commit counts and repository sizes are recorded in the machine-readable contract.
+
+The inventory confirms that project naming alone is insufficient to establish canonical authority. For example, project 81774450 is imported from ArthurSonzogni/chromiumos-platform2, not from the ChromiumOS canonical manifest source. It remains a third-party import candidate. GitLab group defaults show branch protection level 2, push access level 40 (Maintainer) and force-push disabled; individual project branch protections still require inspection before any proposed write.
+
 ## Browser and platform qualification
 
 Browser qualification requires Chromium build/test and browser security gates. ChromiumOS qualification requires manifest/sysroot/board/image and platform security/recovery gates. This contract adds policy metadata and CI validation only; it does not call GitLab, enumerate live projects, clone, build or run either FSA workflow.
