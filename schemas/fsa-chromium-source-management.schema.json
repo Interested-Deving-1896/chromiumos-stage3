@@ -7,6 +7,23 @@
     "schema_version": {"const": 1},
     "name": {"const": "fsa-chromium-source-management"},
     "providers": {"type": "object"},
+    "live_inventory": {
+      "type": "object",
+      "required": ["provider", "group_id", "group_path", "observed_at", "total_projects", "pages", "include_subgroups", "complete"],
+      "properties": {
+        "provider": {"const": "GitLab group projects API"},
+        "group_id": {"type": "integer"},
+        "group_path": {"type": "string"},
+        "observed_at": {"type": "string", "format": "date"},
+        "total_projects": {"type": "integer", "minimum": 0},
+        "pages": {"type": "integer", "minimum": 1},
+        "include_subgroups": {"const": true},
+        "complete": {"const": true},
+        "targeted_search_counts": {"type": "object"},
+        "group_default_branch_protection": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
     "targets": {
       "type": "object",
       "required": ["chromium_browser", "chromiumos"],
@@ -34,7 +51,14 @@
             "required": ["id", "path"],
             "properties": {
               "id": {"type": "integer", "minimum": 1},
-              "path": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)+$"}
+              "path": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)+$"},
+              "default_branch": {"type": "string"},
+              "import_url": {"type": "string"},
+              "commit_count": {"type": "integer", "minimum": 0},
+              "repository_size_bytes": {"type": "integer", "minimum": 0},
+              "classification": {"type": "string"},
+              "source_authority_verified": {"const": false},
+              "reclone_eligible": {"const": false}
             },
             "additionalProperties": false
           }
