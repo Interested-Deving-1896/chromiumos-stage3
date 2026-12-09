@@ -58,8 +58,11 @@ def validate_snapshot(snapshot):
     errors = []
     if not isinstance(snapshot, dict) or snapshot.get("schema_version") != 1:
         return ["snapshot must be a schema_version 1 object"]
-    source = snapshot.get("source", {})
-    if not isinstance(source, dict) or source.get("endpoint") != ENDPOINT:
+    source = snapshot.get("source")
+    if not isinstance(source, dict):
+        errors.append("source must be an object")
+        source = {}
+    if source.get("endpoint") != ENDPOINT:
         errors.append("source.endpoint must be the Chromium Dash milestones API")
     if source.get("query") != "num={n}&only_branched=true&only_active=true":
         errors.append("source.query must identify the active, branched milestone query")
@@ -88,8 +91,14 @@ def validate_snapshot(snapshot):
                     break
         except (AttributeError, ValueError) as exc:
             errors.append(f"invalid branch records: {exc}")
-    if not isinstance(snapshot.get("fetched_at"), str) or not snapshot["fetched_at"]:
+    fetched_at = snapshot.get("fetched_at")
+    if not isinstance(fetched_at, str) or not fetched_at:
         errors.append("fetched_at is required")
+    else:
+        try:
+            datetime.datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
+        except ValueError:
+            errors.append("fetched_at must be an ISO-8601 timestamp")
     return errors
 
 
