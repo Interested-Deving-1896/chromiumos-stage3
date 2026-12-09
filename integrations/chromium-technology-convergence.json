@@ -1,0 +1,159 @@
+{
+  "contract_version": "1.0.0",
+  "initiative": "chromium-technology-convergence",
+  "repository": "Interested-Deving-1896/chromiumos-stage3",
+  "status": "design-and-discovery",
+  "authorities": {
+    "chromium_browser": "chromium-src-manifest-DEPS-GN-Ninja",
+    "node_runtime": "canonical-nodejs-node-release-and-build-graph",
+    "electron_runtime": "electron-release-matched-chromium-and-node",
+    "stage3_product_ui": "qt6-qml-kde-plasma6-kde-union",
+    "source_orchestration": "FSA",
+    "artifact_provenance": "BDFS-blended-unified-namespace"
+  },
+  "compatibility": {
+    "v8_binary_shared_between_processes": false,
+    "electron_requires_matched_chromium_node_v8_tuple": true,
+    "chromium_v8_revision_source": "chromium-DEPS",
+    "node_v8_revision_source": "node-release-source-lock",
+    "electron_v8_revision_source": "electron-release-matrix-and-vendored-source-lock",
+    "independent_release_cadences": true
+  },
+  "components": [
+    {
+      "id": "chromium",
+      "repository": "chromium/chromium",
+      "role": "browser-platform",
+      "disposition": "authoritative",
+      "source_authority": "chromium-src-manifest-DEPS-GN-Ninja"
+    },
+    {
+      "id": "nodejs-upstream",
+      "repository": "nodejs/node",
+      "role": "standalone-javascript-runtime",
+      "disposition": "authoritative-upstream",
+      "source_authority": "nodejs-release-and-build-graph"
+    },
+    {
+      "id": "nodejs-owned-fork",
+      "repository": "Interested-Deving-1896/node",
+      "role": "nodejs-source-fork",
+      "disposition": "audit-required",
+      "source_authority": "none-until-ancestry-and-release-branch-audit"
+    },
+    {
+      "id": "electron-upstream",
+      "repository": "electron/electron",
+      "role": "chromium-node-desktop-framework",
+      "disposition": "authoritative-upstream",
+      "source_authority": "electron-release-matrix"
+    },
+    {
+      "id": "electron-owned-fork",
+      "repository": "Interested-Deving-1896/electron",
+      "role": "electron-source-fork",
+      "disposition": "audit-required",
+      "source_authority": "none-until-ancestry-and-patch-audit"
+    },
+    {
+      "id": "nodeos",
+      "repository": "Interested-Deving-1896/NodeOS",
+      "role": "historical-node-userspace-os-reference",
+      "disposition": "reference-only",
+      "source_authority": "none"
+    },
+    {
+      "id": "nodegui",
+      "repository": "Interested-Deving-1896/nodegui",
+      "role": "node-qt-widget-adapter",
+      "disposition": "optional-audit-required",
+      "source_authority": "none"
+    },
+    {
+      "id": "setup-node",
+      "repository": "Interested-Deving-1896/setup-node",
+      "role": "github-actions-node-setup",
+      "disposition": "optional-audit-required",
+      "source_authority": "none"
+    },
+    {
+      "id": "node-build",
+      "repository": "Interested-Deving-1896/node-build",
+      "role": "node-version-build-tool",
+      "disposition": "optional-audit-required",
+      "source_authority": "none"
+    },
+    {
+      "id": "electronos",
+      "repository": "Interested-Deving-1896/ElectronOS",
+      "role": "toy-linux-emulator",
+      "disposition": "reference-only",
+      "source_authority": "none"
+    },
+    {
+      "id": "browseros-electron",
+      "repository": "Interested-Deving-1896/BrowserOS-Electron",
+      "role": "electron-os-browser-prototype",
+      "disposition": "historical-reference-only",
+      "source_authority": "none"
+    },
+    {
+      "id": "electron-migration-monorepo",
+      "repository": "Interested-Deving-1896/merge-migration-monorepo-chromium-electron-nwjs-node",
+      "role": "wip-migration-reference",
+      "disposition": "reference-only",
+      "source_authority": "none"
+    },
+    {
+      "id": "electron-builder",
+      "repository": "Interested-Deving-1896/electron-builder",
+      "role": "electron-packaging-tool",
+      "disposition": "optional-audit-required",
+      "source_authority": "none"
+    }
+  ],
+  "fsa": {
+    "source_discovery": true,
+    "fork_ancestry_audit": true,
+    "immutable_source_locks": true,
+    "controlled_update_prs": true,
+    "native_ci_and_security_gates": true,
+    "automatic_merge": false,
+    "automatic_source_promotion": false,
+    "execute_unreviewed_lifecycle_scripts": false
+  },
+  "bdfs": {
+    "namespace": "BDFS-blended-unified-namespace",
+    "immutable_source_snapshots": true,
+    "content_addressed_artifacts": true,
+    "sbom_and_provenance_required": true,
+    "quarantine_before_qualification": true,
+    "digest_alone_confers_trust": false,
+    "automatic_trust_promotion": false
+  },
+  "security": {
+    "node_privileged_service_default": false,
+    "electron_renderer_sandbox_required": true,
+    "electron_context_isolation_required": true,
+    "electron_node_integration_default": false,
+    "unreviewed_preload_bridge_allowed": false,
+    "shared_browser_profile_secrets": false,
+    "device_mutation": false,
+    "firmware_flash": false,
+    "verified_boot_signing": false,
+    "production_release": false
+  },
+  "qualification_gates": [
+    "immutable-source-and-fork-ancestry",
+    "per-file-and-transitive-license-audit",
+    "chromium-node-electron-v8-compatibility-matrix",
+    "dependency-lock-and-lifecycle-script-review",
+    "sbom-provenance-and-security-advisory-evidence",
+    "reproducible-project-native-builds",
+    "node-service-sandbox-tests",
+    "electron-renderer-and-ipc-sandbox-tests",
+    "bdfs-namespace-exchange-tests",
+    "fsa-update-patch-and-ci-tests",
+    "chromiumos-target-board-qualification"
+  ]
+}
