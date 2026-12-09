@@ -9,9 +9,9 @@ The initial record is [M160](../integrations/chromium-release-branch-lifecycle.j
 ## Upstream sources consumed
 
 - [Chromium Dash branches](https://chromiumdash.appspot.com/branches): read-only source for active Chromium browser branch identities and merge eligibility/phase. It is not a ChromiumOS branch or OS release authority.
-- [Chromium merge request process on main](https://chromium.googlesource.com/chromium/src.git/+/refs/heads/main/docs/process/merge_request.md): current process documentation. This is the procedural authority over abbreviated announcement text when the two differ.
+- [Chromium merge request process on main](https://chromium.googlesource.com/chromium/src.git/+/refs/heads/main/docs/process/merge_request.md) and the supplied [master-ref path](https://chromium.googlesource.com/chromium/src.git/+/master/docs/process/merge_request.md): moving branch references to the same process document; main is the explicit current branch reference used for this integration. This is the procedural authority over abbreviated announcement text when the two differ.
 - [Chromium-dev group](https://groups.google.com/a/chromium.org/g/chromium-dev): announcement and discussion discovery source. A post is evidence, not a replacement for current process documentation.
-- [M160 branch announcement](https://groups.google.com/a/chromium.org/g/chromium-dev/c/UNmGWw0kkjM): evidence for the M160 branch number/revision/component labels and the announcement's four-step summary.
+- [M160 branch announcement](https://groups.google.com/a/chromium.org/g/chromium-dev/c/UNmGWw0kkjM), also addressed by the supplied [message-ID URL](https://groups.google.com/a/chromium.org/d/msgid/chromium-dev/CAMwPyMKHnjLDGAj-Pk1cd6df95uNX_kfSnT-XSxwe5M8gZPCnw%40mail.gmail.com): evidence for the M160 branch number/revision/component labels and the announcement's four-step summary.
 
 The branch dashboard is an interactive page and did not expose a stable inspectable response schema during this intake. The current increment therefore records it as a reviewed read-only source; it does not claim to implement a live API client, polling, or freshness guarantees. Resolve branch number, branch-head ref and exact commits independently before any source operation.
 
