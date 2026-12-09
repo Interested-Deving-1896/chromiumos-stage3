@@ -13,12 +13,25 @@ This engine governs **ChromiumOS Stage3 operating-system releases**. It is a pee
 ## Authoritative source inputs
 
 1. ChromiumOS manifest: https://chromium.googlesource.com/chromiumos/manifest
-2. ChromiumOS release process documentation: https://chromium.googlesource.com/chromiumos/docs/+/HEAD/releases.md
-3. Selected manifest revision and all included manifests, local manifests, remotes, projects, paths and pinned revisions.
-4. Chromium browser's independently qualified source manifest and complete DEPS dependency graph.
-5. Existing Stage3 channel mapping: `integrations/chromiumos-neon-channel-matrix.json`. The Stable/Beta/Dev/Canary to Neon User/Testing/Developer/Unstable mapping is a Stage3 downstream policy, not an upstream Google ChromeOS guarantee.
+2. [ChromeOS Releases](https://www.chromium.org/chromium-os/developer-library/reference/release/releases/), now hosted in the ChromeOS Developer Library (the older `chromiumos/docs/releases.md` URL is a migration stub).
+3. [ChromiumOS branch guide](https://www.chromium.org/chromium-os/developer-library/guides/development/work-on-branch/) for release branch names, repo checkout and merge approval.
+4. [Life of a ChromeOS commit](https://www.chromium.org/chromium-os/developer-library/reference/development/cros-commit-pipeline/) for review, dry-run, Commit-Queue, board hardware tests, post-submit and release Canary builders.
+5. [Local and remote source tree layout](https://www.chromium.org/chromium-os/developer-library/reference/development/source-layout/) for manifest, project, overlay and branch organization.
+6. Selected manifest revision and all included manifests, local manifests, remotes, projects, paths and pinned revisions.
+7. Chromium browser's independently qualified source manifest and complete DEPS dependency graph.
+8. Existing Stage3 channel mapping: `integrations/chromiumos-neon-channel-matrix.json`. The Stable/Beta/Dev/Canary to Neon User/Testing/Developer/Unstable mapping is a Stage3 downstream policy, not an upstream Google ChromeOS guarantee.
 
 The Chromium Dash branches page (https://chromiumdash.appspot.com/branches) is a read-only browser-side reference. Stage3 now has an on-demand/PR-triggered read-only intake of its documented `fetch_milestones` API, based on the request parameters and response fields used by Chromium build and ChromiumOS infra recipe clients. The snapshot is retained as a short-lived CI artifact, not committed as an OS release record. No scheduled polling is configured. The resulting Chromium branch refs remain browser metadata; they are not ChromiumOS manifest revisions or immutable commit pins.
+
+## Upstream ChromeOS release model versus Stage3 policy
+
+The current ChromeOS Developer Library describes a newer cadence than the historical four-week-only cycle: from M153 onward, ChromeOS branches every two weeks alongside Chrome Browser, with Dev and Beta phases; Stable promotion follows a four-week cadence and only even-numbered milestones are promoted to Stable, with weekly critical/security respins. LTS releases occur every 12 milestones, and LTC is the stabilization track preceding LTS. The same documentation describes Stable, Beta, Dev and Canary, plus LTS/LTC support tracks.
+
+ChromeOS platform version and Chrome browser version are separate values. ChromeOS versioning uses `[Milestone.]<TIP_BUILD>.<BRANCH_BUILD>.<BRANCH_BRANCH_BUILD>`; the same Chrome milestone can appear across multiple subsequent ChromeOS platform releases. Therefore the engine stores the platform version, Chrome browser version and Chrome milestone in separate fields. A Chrome M160 announcement cannot populate the OS version.
+
+For ChromiumOS release branches, the branch guide documents `release-R<milestone>-<OS major version>.B` as a typical pattern; the manifest and each project's actual refs remain authoritative. Release-branch merge approval belongs to the ChromeOS TPM, while project-specific factory/stabilize branches use the kernel/firmware lead or SIE. The ChromeOS commit pipeline includes review, CQ dry-run, full CQ compile/unit/hardware tests, post-submit builders and release Canary builders across all boards.
+
+These upstream rules are recorded as **reference policy**, not automatically imposed as Stage3's own cadence. Stage3 currently defines four downstream channels through its Neon matrix. LTS/LTC are represented in the contract, but no Stage3 LTS/LTC channel mapping is configured. Any adoption requires an explicit downstream decision and its own qualification plan.
 
 ## Release lifecycle
 
