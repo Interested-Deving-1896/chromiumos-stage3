@@ -28,8 +28,6 @@ The owner-scoped GitHub repository search for `V8` returned these relevant or po
 | [V8-R](https://github.com/Interested-Deving-1896/V8-R) | R-language integration candidate; separate optional adapter pending audit |
 | [v8-nocr](https://github.com/Interested-Deving-1896/v8-nocr) | Non-Chromium V8 static-library pipeline, Windows-focused; not a replacement for Chromium GN/DEPS |
 | [v8-Natives](https://github.com/Interested-Deving-1896/v8-Natives) | Exposes V8 internals; last tested against old Node/Chrome; diagnostic research only, never enable privileged natives in production |
-| [v8pp](https://github.com/Interested-Deving-1896/v8pp) | C++ V8 binding helper; optional adapter candidate |
-| [v8py](https://github.com/Interested-Deving-1896/v8py) | Python embedding candidate, but repository README was not available in this snapshot; quarantine |
 | [mini-v8](https://github.com/Interested-Deving-1896/mini-v8) | Minimal Rust wrapper; optional isolated embedding/test candidate |
 | [rusty_v8](https://github.com/Interested-Deving-1896/rusty_v8) | Rust V8 bindings; versioned independently and must match exact V8 source/API |
 | [v8-rs](https://github.com/Interested-Deving-1896/v8-rs) | Legacy Rust bindings; quarantine |
