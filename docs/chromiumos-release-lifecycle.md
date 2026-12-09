@@ -39,14 +39,14 @@ These upstream rules are recorded as **reference policy**, not automatically imp
 2. **Resolve** the selected manifest revision and every project revision, including include/local-manifest closure. Record full source locks, Git object formats, hashes, remotes, paths, licenses and provenance.
 3. **Compose** the browser/platform pair by consuming the Chromium engine's exact Chromium and DEPS lock. Validate browser, platform, ABI, toolchain, kernel, board and Portage compatibility.
 4. **Build in isolation** only after source and execution gates are separately approved. Preserve ChromiumOS-native repo/Portage/board/sysroot/image tooling; Qt/QML/KDE remains the Stage3 product UI and does not replace native platform foundations.
-5. **Qualify** reproducibility, tests, security, license obligations, SBOM, board behavior, boot, update, recovery and rollback. Store immutable snapshots and artifacts through BDFS with provenance and quarantine/qualification evidence.
+5. **Qualify** reproducibility, tests, security, license obligations, SBOM, board behavior, boot, update, recovery and rollback. Preserve upstream-style CQ dry-run, full CQ compile/unit/hardware, post-submit and release-Canary evidence where available; Stage3 does not claim access to Google's internal CQ or board labs. Store immutable snapshots and artifacts through BDFS with provenance and quarantine/qualification evidence.
 6. **Promote** the same qualified artifact through Stage3 channels only after all required gates and human approval. A rebuild or source change creates a new artifact requiring qualification.
 
 ## Channels and release identity
 
 The Stage3 channel lanes are Stable, Beta, Dev and Canary, with the current downstream Neon source mapping documented in `integrations/chromiumos-neon-channel-matrix.json`. These are independent downstream release trains. A channel label is metadata, not a compile-time switch. Promotion is same-artifact only; rebuilding for another lane requires a new source lock, build provenance and qualification.
 
-No ChromiumOS Stage3 release version, branch, board target or channel is inferred in the initial contract. Those fields remain null/empty until supported by a reviewed OS-specific source record.
+No ChromiumOS Stage3 release version, platform version, paired Chrome browser version/milestone, branch, board target or channel is inferred in the initial contract. Those fields remain null/empty until supported by a reviewed OS-specific source record.
 
 ## How the two lifecycle engines interact
 
@@ -77,4 +77,4 @@ The Chromium browser's branch dashboard and merge-request policy govern browser 
 
 The machine-readable contract and validator intentionally keep source checkout, build execution, package installation, device mutation, firmware operations, verified-boot signing, production keys and release publication disabled. No automated channel promotion, update rollout or firmware flash is enabled.
 
-This increment establishes lifecycle policy, schemas, offline validation and tests. It does not claim a resolved OS release, a live Chromium Dash API integration, a complete ChromiumOS checkout, a successful build, board qualification or a production-ready update system.
+This increment establishes lifecycle policy, schemas, offline validation and tests. It does not claim a resolved OS release, automated ingestion of a ChromiumOS release feed, a complete ChromiumOS checkout, a successful build, board qualification or a production-ready update system. Chromium Dash API intake is browser-side and does not stand in for an OS release feed.
