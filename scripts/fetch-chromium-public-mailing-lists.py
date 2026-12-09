@@ -30,7 +30,7 @@ class ArchiveParser(HTMLParser):
         href = dict(attrs).get("href", "")
         match = CONVERSATION.match(href)
         if match and match.group(1) == self.group:
-            self.current = {"url": "https://groups.google.com" + href.split("#", 1)[0], "conversation_id": match.group(2), "title": ""}
+            self.current = {"url": f"https://groups.google.com/a/chromium.org/g/{match.group(1)}/c/{match.group(2)}", "conversation_id": match.group(2), "title": ""}
     def handle_data(self, data):
         if self.current is not None:
             self.current["title"] += data
