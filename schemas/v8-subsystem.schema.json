@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Interested-Deving-1896.github.io/chromiumos-stage3/schemas/v8-subsystem.schema.json",
+  "title": "ChromiumOS-stage3 V8 subsystem contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "id",
+    "observed_at",
+    "purpose",
+    "authority",
+    "source_lock_requirements",
+    "consumers",
+    "optional_adapter_policy",
+    "qualification_profiles",
+    "hard_gates",
+    "repositories",
+    "references"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "project": {
+      "const": "chromiumos-stage3"
+    },
+    "id": {
+      "const": "v8-subsystem"
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "browser_v8_source",
+        "build_system",
+        "javascript_engine",
+        "web_platform",
+        "independent_v8_fork_allowed",
+        "automatic_clone",
+        "automatic_build",
+        "automatic_install",
+        "automatic_runtime",
+        "device_mutation",
+        "firmware_flash",
+        "vboot_signing",
+        "unqualified_state"
+      ],
+      "properties": {
+        "independent_v8_fork_allowed": {
+          "const": false
+        },
+        "automatic_clone": {
+          "const": false
+        },
+        "automatic_build": {
+          "const": false
+        },
+        "automatic_install": {
+          "const": false
+        },
+        "automatic_runtime": {
+          "const": false
+        },
+        "device_mutation": {
+          "const": false
+        },
+        "firmware_flash": {
+          "const": false
+        },
+        "vboot_signing": {
+          "const": false
+        },
+        "unqualified_state": {
+          "const": "quarantined"
+        }
+      },
+      "additionalProperties": true
+    },
+    "source_lock_requirements": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "optional_adapter_policy": {
+      "type": "object",
+      "required": [
+        "allowed_for_evaluation_only",
+        "requirements",
+        "must_not_replace_chromium_browser_v8"
+      ],
+      "properties": {
+        "allowed_for_evaluation_only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_not_replace_chromium_browser_v8": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "qualification_profiles": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hard_gates": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "string"
+      }
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          },
+          {
+            "enum": [
+              "quarantined",
+              "reference-only",
+              "optional-adapter-candidate",
+              "research-only",
+              "excluded-from-chromiumos",
+              "optional-server-integration",
+              "optional-userspace-runtime",
+              "optional-userspace-adapter",
+              "excluded-pending-evidence"
+            ]
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "minItems": 4,
+        "maxItems": 4
+      }
+    },
+    "references": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "additionalProperties": false
+}
