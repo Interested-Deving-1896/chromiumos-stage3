@@ -108,6 +108,47 @@
             }
           },
           "additionalProperties": false
+        },
+        "chromium_dash_observation": {
+          "type": "object",
+          "required": [
+            "fetched_at",
+            "endpoint",
+            "branch_ref",
+            "schedule_phase",
+            "schedule_active",
+            "raw_payload_sha256",
+            "workflow_run"
+          ],
+          "properties": {
+            "fetched_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endpoint": {
+              "const": "https://chromiumdash.appspot.com/fetch_milestones"
+            },
+            "branch_ref": {
+              "type": "string",
+              "pattern": "^refs/branch-heads/[0-9]+$"
+            },
+            "schedule_phase": {
+              "type": "string",
+              "minLength": 1
+            },
+            "schedule_active": {
+              "type": "boolean"
+            },
+            "raw_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "workflow_run": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

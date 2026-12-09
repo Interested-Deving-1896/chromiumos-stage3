@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/chromium-dash-branches.schema.json",
+  "title": "Reviewed Chromium Dash branch snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "fetched_at", "raw_payload_sha256", "branches"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source": {"type": "object", "additionalProperties": false, "required": ["endpoint", "query"], "properties": {
+      "endpoint": {"const": "https://chromiumdash.appspot.com/fetch_milestones"},
+      "query": {"const": "num={n}&only_branched=true&only_active=true"}
+    }},
+    "fetched_at": {"type": "string", "format": "date-time"},
+    "raw_payload_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "branches": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["milestone", "branch_number", "branch_ref", "schedule_phase"],
+      "properties": {
+        "milestone": {"type": "integer", "minimum": 1},
+        "branch_number": {"type": "string", "pattern": "^[0-9]+$"},
+        "branch_ref": {"type": "string", "pattern": "^refs/branch-heads/[0-9]+$"},
+        "schedule_phase": {"type": "string", "minLength": 1},
+        "schedule_active": {"type": "boolean"}
+      }
+    }}
+  }
+}

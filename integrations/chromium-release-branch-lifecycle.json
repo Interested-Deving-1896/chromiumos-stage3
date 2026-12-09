@@ -18,7 +18,16 @@
       "date": "2026-12-01",
       "source_file": "Gmail - [chromium-dev] M160 Branch is here!.PDF",
       "source_type": "mailing-list-email",
-      "evidence_scope": "Values transcribed from the supplied one-page email; upstream refs and exact commit identities still require independent verification."
+      "evidence_scope": "Milestone, branch number/revision and component labels transcribed from the supplied email; Chromium branch number 8195 and ref refs/branch-heads/8195 independently corroborated by the active Chromium Dash milestones API on 2026-12-09; exact Chromium commit SHA and component commit pins remain unresolved."
+    },
+    "chromium_dash_observation": {
+      "fetched_at": "2026-12-09T19:31:53.276950+00:00",
+      "endpoint": "https://chromiumdash.appspot.com/fetch_milestones",
+      "branch_ref": "refs/branch-heads/8195",
+      "schedule_phase": "stable_cut",
+      "schedule_active": true,
+      "raw_payload_sha256": "22c6673a0c28a4d218b946f6f08b5f4c7a12fc6a8032bfa6311f3d09d70c9d63",
+      "workflow_run": "https://github.com/Interested-Deving-1896/chromiumos-stage3/actions/runs/48386948943"
     }
   },
   "merge_policy": {

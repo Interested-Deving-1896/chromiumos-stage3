@@ -7,6 +7,7 @@ on:
       - 'schemas/chromium-release-branch-lifecycle.schema.json'
       - 'scripts/validate-chromium-release-branch-lifecycle.py'
       - 'tests/test_chromium_release_branch_lifecycle.py'
+      - 'docs/chromium-release-branch-lifecycle.md'
       - '.github/workflows/validate-chromium-release-branch-lifecycle.yml'
   workflow_dispatch:
 

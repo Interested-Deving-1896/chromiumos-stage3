@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "integration": "chromiumos_release_lifecycle",
+  "status": "architecture-defined",
+  "release": {
+    "product": "ChromiumOS Stage3",
+    "version": null,
+    "branch": null,
+    "channel": null,
+    "board_targets": [],
+    "release_evidence": {
+      "status": "not-yet-resolved",
+      "note": "No ChromiumOS Stage3 release number, branch, channel promotion, or board qualification is inferred from Chrome M160."
+    },
+    "platform_version": null,
+    "chrome_browser_version": null,
+    "chrome_browser_milestone": null,
+    "upstream_channel": null,
+    "upstream_support_track": null
+  },
+  "source_authority": {
+    "manifest_url": "https://chromium.googlesource.com/chromiumos/manifest",
+    "release_process_url": "https://www.chromium.org/chromium-os/developer-library/reference/release/releases/",
+    "manifest_revision_required": true,
+    "full_project_lock_required": true,
+    "local_manifest_and_include_closure_required": true,
+    "chromium_browser_dependency": "Consume the separately qualified Chromium Release Lifecycle Engine record and its exact Chromium DEPS lock; never infer ChromiumOS release identity from a Chrome milestone.",
+    "chromium_dash_role": "Chromium browser branch and merge-phase reference only; not a ChromiumOS manifest, branch, board, or OS release authority.",
+    "branch_guide_url": "https://www.chromium.org/chromium-os/developer-library/guides/development/work-on-branch/",
+    "commit_pipeline_url": "https://www.chromium.org/chromium-os/developer-library/reference/development/cros-commit-pipeline/",
+    "source_layout_url": "https://www.chromium.org/chromium-os/developer-library/reference/development/source-layout/"
+  },
+  "channels": {
+    "stage3_channel_policy": "independent-downstream-release-trains",
+    "mapping_reference": "integrations/chromiumos-neon-channel-matrix.json",
+    "channels": [
+      "stable",
+      "beta",
+      "dev",
+      "canary"
+    ],
+    "same_artifact_promotion_only": true,
+    "cross_channel_rebuild_requires_new_qualification": true,
+    "upstream_release_channels": [
+      "stable",
+      "beta",
+      "dev",
+      "canary"
+    ],
+    "upstream_support_tracks": [
+      "lts",
+      "ltc"
+    ],
+    "stage3_channel_mapping_for_lts_ltc": "not-configured"
+  },
+  "qualification_gates": [
+    "immutable_chromiumos_manifest_and_complete_project_lock",
+    "chromium_deps_lock_and_browser_os_compatibility_record",
+    "platform-version-and-Chrome-browser-version-pairing-record",
+    "portage_ebuild_dependency_and_sysroot_closure",
+    "toolchain_kernel_and_board_compatibility",
+    "license_security_sbom_and_source_provenance",
+    "reproducible_build_and_artifact_digest",
+    "ChromiumOS-CQ-dry-run-full-CQ-and-release-Canary-builder-evidence",
+    "automated_and_board_specific_regression_tests",
+    "boot_update_recovery_and_rollback_qualification",
+    "bdfs_immutable_snapshot_and_artifact_qualification",
+    "human_release_approval"
+  ],
+  "promotion_policy": {
+    "require_all_gates": true,
+    "automatic_channel_promotion": false,
+    "automatic_release_publication": false,
+    "automatic_update_rollout": false,
+    "automatic_firmware_flash": false,
+    "automatic_vboot_signing": false,
+    "production_keys_access": false,
+    "device_mutation": false
+  },
+  "discovery_sources": {
+    "chromium_dash_branches": {
+      "url": "https://chromiumdash.appspot.com/branches",
+      "scope": "chromium-browser-only",
+      "ingestion": "read-only-reviewed",
+      "automatic_polling": false
+    },
+    "chromium_dev_group": {
+      "url": "https://groups.google.com/a/chromium.org/g/chromium-dev",
+      "scope": "chromium-browser-development-announcements-and-discussion",
+      "ingestion": "discovery-and-evidence-only",
+      "automatic_mailbox_access": false,
+      "automatic_policy_override": false
+    }
+  },
+  "safety": {
+    "source_checkout": false,
+    "build_execution": false,
+    "package_installation": false,
+    "device_mutation": false,
+    "firmware_operation": false,
+    "verified_boot_signing": false,
+    "production_release": false,
+    "fail_closed_on_missing_or_conflicting_evidence": true
+  },
+  "upstream_release_model": {
+    "platform_and_browser_versions_are_independent": true,
+    "platform_version_format": "[Milestone.]<TIP_BUILD>.<BRANCH_BUILD>.<BRANCH_BRANCH_BUILD>",
+    "branching_cadence": "Two-week branching alongside Chrome Browser from M153 onward, with two-week Dev and Beta phases per milestone.",
+    "stable_release_cadence": "Four-week Stable cadence; only even-numbered milestones are promoted to Stable, with weekly critical-bug and security respins.",
+    "lts_interval_milestones": 12,
+    "support_tracks": {
+      "lts": "Long-term support track for security issues and critical bugs.",
+      "ltc": "Stabilization period before an LTS release; regression fixes are accepted."
+    },
+    "merge_approval_authority": "ChromeOS TPM for release branches; project-specific factory/stabilize branches use the kernel/firmware lead or SIE.",
+    "commit_pipeline": [
+      "code-review",
+      "CQ dry-run compile-and-unit-tests",
+      "CQ full compile-unit-and-hardware-tests",
+      "post-submit-builders",
+      "release-Canary-builders-across-all-boards"
+    ],
+    "stage3_adoption": "reference-only-until-explicit-downstream-policy"
+  }
+}

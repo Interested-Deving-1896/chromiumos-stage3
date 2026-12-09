@@ -47,6 +47,17 @@ class ChromiumReleaseLifecycleTests(unittest.TestCase):
             self.record["stage3_policy"]["component_branches_are_alignment_metadata_not_source_pins"]
         )
 
+    def test_live_dash_observation_matches_m160_branch(self):
+        observation = self.record["release"]["chromium_dash_observation"]
+        self.assertEqual(observation["branch_ref"], "refs/branch-heads/8195")
+        self.assertEqual(observation["schedule_phase"], "stable_cut")
+        self.assertTrue(observation["schedule_active"])
+
+    def test_dash_branch_mismatch_fails_closed(self):
+        record = copy.deepcopy(self.record)
+        record["release"]["chromium_dash_observation"]["branch_ref"] = "refs/branch-heads/9999"
+        self.assertTrue(any("must match" in e for e in MODULE.validate(record)))
+
 
 if __name__ == "__main__":
     unittest.main()
