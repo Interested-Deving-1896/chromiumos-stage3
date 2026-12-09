@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "webassembly-subsystem",
+  "observed_at": "2026-12-08",
+  "purpose": "First-class WebAssembly platform contract for ChromiumOS-stage3, separating Chromium browser WebAssembly authority from optional runtimes, compilers, WASI adapters, libraries and research tooling.",
+  "authority": {
+    "browser_wasm_runtime": "Chromium-source-graph-V8-WebAssembly-implementation",
+    "browser_api_and_security": "Chromium-Blink-and-renderer-process-security-model",
+    "browser_build": "Chromium-repo-DEPS-GN-Ninja-depot_tools",
+    "qt_frontend": "Qt6-QML-KDE-Union",
+    "standalone_runtime": "separately-qualified-userspace-runtime-only",
+    "independent_browser_runtime_replacement_allowed": false,
+    "browser_runtime_from_owner_search_allowed": false,
+    "automatic_clone": false,
+    "automatic_build": false,
+    "automatic_install": false,
+    "automatic_runtime": false,
+    "network_access_by_default": false,
+    "host_filesystem_access_by_default": false,
+    "device_mutation": false,
+    "firmware_flash": false,
+    "vboot_signing": false,
+    "unqualified_state": "quarantined"
+  },
+  "source_lock_requirements": [
+    "chromium_repo_manifest_commit",
+    "chromium_DEPS_commit_and_resolved_V8_git_sha",
+    "WebAssembly_feature_set_and_proposal_versions",
+    "browser_GN_args_toolchain_target_OS_CPU_sysroot",
+    "WASI_abi_and_sysroot_version_for_standalone_modules",
+    "compiler_and_runtime_source_commits",
+    "module_SHA256_and_provenance",
+    "imports_exports_and_capability_manifest",
+    "license_and_third_party_notices",
+    "security_advisory_and_CVE_evidence",
+    "reproducible_build_and_test_artifact_hashes"
+  ],
+  "consumers": [
+    "Chromium-Blink-WebAssembly-JavaScript-API",
+    "WebAssembly-in-Web-Workers",
+    "WebAssembly-threads-and-SharedArrayBuffer-under-browser-isolation-policy",
+    "WebAssembly-memory-table-and-reference-types",
+    "WebAssembly-JS-API-and-module-instantiation",
+    "optional-WASI-userspace-services",
+    "optional-OCI-Wasm-artifact-adapter",
+    "Qt-QML-KDE-Union-management-and-diagnostics-only"
+  ],
+  "optional_runtime_policy": {
+    "allowed_for_evaluation_only": [
+      "wasmer-js",
+      "agent-os"
+    ],
+    "requirements": [
+      "separate-process-or-worker-isolation",
+      "no-host-filesystem-or-network-access-without-explicit-capability-grant",
+      "resource-fuel-memory-stack-and-time-limits",
+      "signed-or-hashed-immutable-module-artifacts",
+      "WASI-version-and-ABI-pinning",
+      "sandbox-escape-and-host-call-review",
+      "license-provenance-and-security-audit",
+      "runtime-specific-conformance-and-fuzz-tests"
+    ],
+    "must_not_replace_chromium_browser_runtime": true
+  },
+  "compiler_and_tooling_policy": {
+    "allowed_for_evaluation_only": [
+      "assemblyscript",
+      "cheerp-meta",
+      "wax",
+      "modern-wasm-starter"
+    ],
+    "requirements": [
+      "pin-compiler-and-linker-versions",
+      "reproducible-output-and-source-map-review",
+      "validate-target-feature-set",
+      "audit-generated-JS-and-WASM-imports",
+      "license-and-third-party-audit"
+    ],
+    "must_not_change_chromium_browser_toolchain": true
+  },
+  "qualification_profiles": [
+    "repository-inventory-and-provenance",
+    "Chromium-DEPS-V8-WebAssembly-feature-resolution",
+    "WebAssembly-spec-and-proposal-conformance",
+    "WPT-WebAssembly-browser-conformance",
+    "WASI-ABI-and-sysroot-qualification",
+    "module-validation-and-fuzzing",
+    "sandbox-capability-and-resource-limit-tests",
+    "threads-memory-GC-exceptions-and-component-model-feature-gates",
+    "reproducible-compiler-and-artifact-verification",
+    "target-board-qualification"
+  ],
+  "hard_gates": [
+    "Chromium-DEPS-remains-browser-runtime-source-of-truth",
+    "reject-independent-runtime-substitution-in-Chromium",
+    "reject-floating-compiler-runtime-or-WASI-versions",
+    "reject-unreviewed-WASM-proposals-or-feature-enablement",
+    "deny-ambient-host-filesystem-network-and-process-access",
+    "require-import-export-capability-review",
+    "require-resource-limits-and-fuel-or-equivalent",
+    "require-module-hash-and-provenance",
+    "require-license-and-security-review",
+    "require-WPT-and-runtime-conformance-before-promotion",
+    "keep-research-and-demo-projects-out-of-production-defaults"
+  ],
+  "repositories": [
+    [
+      "assemblyscript",
+      "typescript-to-wasm-compiler",
+      "optional-compiler-candidate",
+      "Compiler/toolchain candidate; not a runtime; pin Binaryen/target feature versions and audit output."
+    ],
+    [
+      "typescript-types-only-wasm-runtime",
+      "experimental-typescript-type-level-interpreter",
+      "research-only",
+      "Demonstration implemented in TypeScript types; not a production WebAssembly runtime."
+    ],
+    [
+      "wasmer-js",
+      "javascript-sdk-for-wasmer-wasi-wasix",
+      "optional-runtime-adapter",
+      "Runs Wasmer packages including WASI/WASIX; evaluate as separate userspace runtime with strict cross-origin isolation and capability controls."
+    ],
+    [
+      "hash-wasm",
+      "wasm-cryptographic-hash-library",
+      "optional-library-candidate",
+      "Bundled WebAssembly hash algorithms; audit algorithm implementations, module provenance and cryptographic suitability before security-sensitive use."
+    ],
+    [
+      "rust-oci-wasm",
+      "oci-wasm-artifact-rust-library",
+      "optional-artifact-adapter",
+      "OCI Wasm artifact type wrapper; metadata/distribution adapter only, not runtime or trust authority."
+    ],
+    [
+      "cheerp-meta",
+      "cheerp-cpp-to-wasm-compiler-meta",
+      "reference-only",
+      "Cheerp compiler distribution metadata; full compiler lives in related upstream repositories; evaluate separately from Chromium toolchain."
+    ],
+    [
+      "quickjs",
+      "quickjs-javascript-engine-compiled-to-wasm",
+      "optional-isolated-runtime",
+      "QuickJS hosted inside WebAssembly for isolated application scripting; not V8 and not a replacement for browser JavaScript."
+    ],
+    [
+      "wasi-fs-access",
+      "wasi-filesystem-access-adapter",
+      "quarantined",
+      "README and architecture description incomplete; no filesystem capability integration until source and permission model are audited."
+    ],
+    [
+      "pack",
+      "rust-apk-aab-compiler-with-wasm-target",
+      "optional-tooling-candidate",
+      "Rust package compiler with WebAssembly target and APK/AAB signing features; signing operations remain disabled; audit key handling and scope."
+    ],
+    [
+      "wasm-git",
+      "webassembly-related-project-unverified",
+      "quarantined",
+      "README does not identify purpose or architecture; classify only after source inspection."
+    ],
+    [
+      "libcurl.js",
+      "javascript-libcurl-wasm-project-unverified",
+      "quarantined",
+      "README is incomplete; verify implementation, network permissions and actual WASM role."
+    ],
+    [
+      "wax",
+      "multi-target-language-compiler-with-wasm-backend",
+      "optional-compiler-candidate",
+      "Experimental language transpiler with direct WebAssembly backend; compiler candidate only after language and output validation."
+    ],
+    [
+      "wasmagic",
+      "libmagic-wasm-file-type-detection",
+      "optional-library-candidate",
+      "WASM-compiled file type detection for Node/Bun/Deno; userspace library, not browser runtime."
+    ],
+    [
+      "agent-os",
+      "linux-compatible-vm-and-wasm-command-runtime",
+      "optional-runtime-adapter",
+      "Separate VM/workload runtime with V8 default and optional Wasmtime backend; must remain isolated from Chromium renderer and host privileges."
+    ],
+    [
+      "qt",
+      "legacy-qt-language-bindings",
+      "excluded-from-wasm-subsystem",
+      "Repository describes Go/JavaScript/Dart/Swift Qt bindings; no WebAssembly subsystem role established."
+    ],
+    [
+      "modern-wasm-starter",
+      "cpp-to-wasm-project-template",
+      "reference-only",
+      "Emscripten/CMake/Glue starter template; reference for downstream application modules, not Chromium build integration."
+    ]
+  ],
+  "references": [
+    "https://webassembly.org/",
+    "https://www.w3.org/TR/wasm-core-2/",
+    "https://chromium.googlesource.com/chromium/src/+/main/DEPS",
+    "https://chromium.googlesource.com/v8/v8/",
+    "https://github.com/WebAssembly/WASI"
+  ]
+}
