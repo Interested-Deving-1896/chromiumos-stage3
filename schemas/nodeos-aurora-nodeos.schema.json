@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Interested-Deving-1896.github.io/chromiumos-stage3/schemas/nodeos-aurora-nodeos.schema.json",
+  "title": "ChromiumOS-stage3 NodeOS and Aurora integration contract",
+  "type": "object",
+  "required": ["schema_version", "project", "id", "observed_at", "purpose", "authority", "repositories", "integration_boundaries", "qualification_profiles", "hard_gates", "references"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project": {"const": "chromiumos-stage3"},
+    "id": {"const": "nodeos-aurora-nodeos"},
+    "observed_at": {"type": "string", "format": "date"},
+    "purpose": {"type": "string", "minLength": 1},
+    "authority": {
+      "type": "object",
+      "required": ["platform", "default_product_ui", "browser_engine", "nodeos_replaces_chromiumos_platform", "aurora_replaces_stage3_product_ui", "automatic_clone", "automatic_npm_install", "npm_lifecycle_scripts", "automatic_build", "automatic_boot", "automatic_install", "automatic_runtime", "host_filesystem_access", "host_network_access", "device_mutation", "firmware_flash", "vboot_signing", "unqualified_state"],
+      "properties": {
+        "nodeos_replaces_chromiumos_platform": {"const": false},
+        "aurora_replaces_stage3_product_ui": {"const": false},
+        "automatic_clone": {"const": false},
+        "automatic_npm_install": {"const": false},
+        "npm_lifecycle_scripts": {"const": false},
+        "automatic_build": {"const": false},
+        "automatic_boot": {"const": false},
+        "automatic_install": {"const": false},
+        "automatic_runtime": {"const": false},
+        "host_filesystem_access": {"const": false},
+        "host_network_access": {"const": false},
+        "device_mutation": {"const": false},
+        "firmware_flash": {"const": false},
+        "vboot_signing": {"const": false},
+        "unqualified_state": {"const": "reference-only"}
+      },
+      "additionalProperties": true
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["name", "revision", "role", "disposition"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "role": {"type": "string", "minLength": 1},
+          "disposition": {"enum": ["reference-only", "quarantined", "optional-adapter-candidate"]},
+          "upstream": {"type": "string"},
+          "upstream_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "fork_comparison": {"type": "string"},
+          "evidence": {"type": "string"},
+          "allowed_evaluation": {"type": "array", "items": {"type": "string"}},
+          "prohibited": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "integration_boundaries": {"type": "object", "minProperties": 5},
+    "qualification_profiles": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"type": "string"}},
+    "hard_gates": {"type": "array", "minItems": 8, "uniqueItems": true, "items": {"type": "string"}},
+    "references": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "format": "uri"}}
+  },
+  "additionalProperties": false
+}

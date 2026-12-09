@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "project": "chromiumos-stage3",
+  "id": "nodeos-aurora-nodeos",
+  "observed_at": "2026-12-08",
+  "purpose": "Classify canonical NodeOS and the owned Aurora-NodeOS fork as optional userspace research and historical Ash/Aura UI references while preserving ChromiumOS and Qt-first Stage3 authority.",
+  "authority": {
+    "platform": "chromiumos-native-platform",
+    "default_product_ui": "qt6-qml-kde-plasma6-kde-union",
+    "browser_engine": "chromium-blink-v8-skia-cc-viz",
+    "nodeos_replaces_chromiumos_platform": false,
+    "aurora_replaces_stage3_product_ui": false,
+    "automatic_clone": false,
+    "automatic_npm_install": false,
+    "npm_lifecycle_scripts": false,
+    "automatic_build": false,
+    "automatic_boot": false,
+    "automatic_install": false,
+    "automatic_runtime": false,
+    "host_filesystem_access": false,
+    "host_network_access": false,
+    "device_mutation": false,
+    "firmware_flash": false,
+    "vboot_signing": false,
+    "unqualified_state": "reference-only"
+  },
+  "repositories": [
+    {
+      "name": "NodeOS/NodeOS",
+      "revision": "43f3ddb6153f24ffaa3b1e23abe3cf662624eb2f",
+      "role": "nodejs-userspace-operating-system",
+      "disposition": "reference-only",
+      "evidence": "README describes Linux-based barebones, initramfs and usersfs layers with Node.js userspace and npm packages; package metadata is version 1.0.0-RC3; latest sampled upstream commit is from 2018.",
+      "allowed_evaluation": ["isolated-nodejs-service", "single-purpose-workload", "api-adapter-research"],
+      "prohibited": ["host-init-replacement", "kernel-or-driver-replacement", "portage-replacement", "boot-chain-replacement", "unreviewed-npm-execution"]
+    },
+    {
+      "name": "Interested-Deving-1896/aurora-NodeOS",
+      "revision": "3afc1c70facbf78030e58ce543c93131d979a7b8",
+      "role": "historical-ash-aura-nodeos-gui",
+      "disposition": "reference-only",
+      "upstream": "joshgarde/aurora",
+      "upstream_revision": "3afc1c70facbf78030e58ce543c93131d979a7b8",
+      "fork_comparison": "sampled-master-identical-zero-ahead-zero-behind",
+      "allowed_evaluation": ["historical-ash-aura-ui-analysis", "dependency-graph-reference"],
+      "prohibited": ["stage3-default-ui", "current-chromium-shell-assumption", "browser-engine-replacement", "unreviewed-legacy-source-import"]
+    },
+    {
+      "name": "joshgarde/aurora",
+      "revision": "3afc1c70facbf78030e58ce543c93131d979a7b8",
+      "role": "canonical-aurora-reference",
+      "disposition": "reference-only",
+      "allowed_evaluation": ["historical-ash-aura-ui-analysis"]
+    }
+  ],
+  "integration_boundaries": {
+    "nodejs_services": "separate-unprivileged-sandboxed-process",
+    "service_api": "versioned-authenticated-least-privilege-interface",
+    "npm_dependencies": "immutable-lock-provenance-license-and-security-audit",
+    "aurora_ui": "historical-reference-only",
+    "ash_compatibility": "separately-selectable-only-if-current-chromium-and-board-profile-support",
+    "qt_qml_kde_union": "default-stage3-product-ui",
+    "plasma_kwin": "desktop-compositor-and-window-management-authority",
+    "chromium_web_content": "blink-v8-skia-cc-viz"
+  },
+  "qualification_profiles": [
+    "complete-source-and-submodule-inventory",
+    "fork-ancestry-and-diff-audit",
+    "license-and-third-party-notice-audit",
+    "npm-lockfile-and-lifecycle-script-audit",
+    "modern-nodejs-toolchain-and-abi-compatibility",
+    "sandbox-and-capability-boundary-tests",
+    "service-api-integration-tests",
+    "target-board-qualification"
+  ],
+  "hard_gates": [
+    "reject-nodeos-as-chromiumos-platform-replacement",
+    "reject-aurora-as-default-stage3-ui",
+    "reject-floating-npm-or-git-dependencies",
+    "reject-unreviewed-lifecycle-scripts",
+    "reject-unbounded-host-filesystem-or-network-access",
+    "reject-ambient-root-or-device-access",
+    "require-source-license-and-provenance-review",
+    "require-reproducible-build-and-security-tests",
+    "require-current-chromium-and-board-compatibility-for-ash-adapters"
+  ],
+  "references": [
+    "https://github.com/NodeOS/NodeOS",
+    "https://github.com/Interested-Deving-1896/aurora-NodeOS",
+    "https://github.com/joshgarde/aurora"
+  ]
+}
