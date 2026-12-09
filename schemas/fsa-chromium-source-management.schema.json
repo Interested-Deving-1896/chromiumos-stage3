@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FSA Chromium source management",
+  "type": "object",
+  "required": ["schema_version", "name", "providers", "targets", "policy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"const": "fsa-chromium-source-management"},
+    "providers": {"type": "object"},
+    "targets": {
+      "type": "object",
+      "required": ["chromium_browser", "chromiumos"],
+      "properties": {
+        "chromium_browser": {"$ref": "#/$defs/target"},
+        "chromiumos": {"$ref": "#/$defs/target"}
+      },
+      "additionalProperties": false
+    },
+    "policy": {"type": "object"}
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "required": ["canonical_source", "source_system", "discovery_enabled", "reclone_mode", "candidate_projects"],
+      "properties": {
+        "canonical_source": {"type": "string"},
+        "source_system": {"type": "string"},
+        "discovery_enabled": {"const": true},
+        "reclone_mode": {"const": "disabled"},
+        "candidate_projects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "path"],
+            "properties": {
+              "id": {"type": "integer", "minimum": 1},
+              "path": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)+$"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
