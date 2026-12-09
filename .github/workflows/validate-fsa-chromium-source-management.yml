@@ -1,0 +1,38 @@
+name: Validate FSA Chromium source management
+
+on:
+  pull_request:
+    paths:
+      - "docs/fsa-chromium-source-discovery-reclone.md"
+      - "integrations/fsa-chromium-source-management.json"
+      - "schemas/fsa-chromium-source-management.schema.json"
+      - "scripts/validate-fsa-chromium-source-management.py"
+      - "tests/test_fsa_chromium_source_management.py"
+      - ".github/workflows/validate-fsa-chromium-source-management.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/fsa-chromium-source-discovery-reclone.md"
+      - "integrations/fsa-chromium-source-management.json"
+      - "schemas/fsa-chromium-source-management.schema.json"
+      - "scripts/validate-fsa-chromium-source-management.py"
+      - "tests/test_fsa_chromium_source_management.py"
+      - ".github/workflows/validate-fsa-chromium-source-management.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fsa-chromium-source-management-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Validate contract
+        run: python3 scripts/validate-fsa-chromium-source-management.py
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -p 'test_fsa_chromium_source_management.py' -v
