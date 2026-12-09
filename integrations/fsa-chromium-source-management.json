@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "name": "fsa-chromium-source-management",
+  "providers": {
+    "inventory": {
+      "workflow": "Interested-Deving-1896/fork-sync-all/.github/workflows/list-chromium-repos.yml",
+      "script": "Interested-Deving-1896/fork-sync-all/scripts/list-chromium-gl-repos.py",
+      "group_path": "openos-project/chromium_browser-os_deving",
+      "mode": "read_only",
+      "includes_subgroups": true
+    },
+    "shallow_reclone": {
+      "workflow": "Interested-Deving-1896/fork-sync-all/.github/workflows/shallow-reclone-chromium.yml",
+      "script": "Interested-Deving-1896/fork-sync-all/scripts/shallow-reclone-gl.sh",
+      "mode": "plan_only",
+      "enabled": false,
+      "history_rewrite": true,
+      "force_push": true,
+      "requires_per_project_approval": true
+    }
+  },
+  "targets": {
+    "chromium_browser": {
+      "canonical_source": "Chromium source checkout and DEPS graph",
+      "source_system": "chromium.googlesource.com",
+      "discovery_enabled": true,
+      "reclone_mode": "disabled",
+      "candidate_projects": [
+        {"id": 81834684, "path": "brave-software/chromium-releases"},
+        {"id": 81774947, "path": "chromium-browser-deving/vanadium"}
+      ]
+    },
+    "chromiumos": {
+      "canonical_source": "Selected ChromiumOS repo manifest and pinned project revisions",
+      "source_system": "chromium.googlesource.com/chromiumos/manifest",
+      "discovery_enabled": true,
+      "reclone_mode": "disabled",
+      "candidate_projects": [
+        {"id": 81771700, "path": "openfyde/chromiumos-overlay"},
+        {"id": 81774450, "path": "chromiumos-deving/chromiumos-platform2"},
+        {"id": 81771677, "path": "openfyde/kernel-rockchip-6"},
+        {"id": 81770634, "path": "fydeos-for-you-overlays/kernel-rockchip"},
+        {"id": 81770361, "path": "fydeos-for-you-overlays/kernel-rpi"},
+        {"id": 81770372, "path": "fydeos-for-you-overlays/kernel-surface"},
+        {"id": 81771853, "path": "openfyde/foundation-rk3588"},
+        {"id": 81771833, "path": "openfyde/foundation-realtek"}
+      ]
+    }
+  },
+  "policy": {
+    "inventory_read_only": true,
+    "partial_inventory_marked_incomplete": true,
+    "verify_project_id_and_path": true,
+    "canonical_sources_never_rewritten": true,
+    "automatic_force_push": false,
+    "automatic_history_rewrite": false,
+    "automatic_source_promotion": false,
+    "stage3_ci_has_gitlab_credentials": false,
+    "bdfs_snapshot": "immutable_untrusted_until_qualified",
+    "fsa_refresh": "reviewable_pull_request",
+    "per_project_rewrite_approval": true
+  }
+}
