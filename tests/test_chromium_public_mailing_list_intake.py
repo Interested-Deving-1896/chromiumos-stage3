@@ -27,11 +27,12 @@ class ArchiveParserTests(unittest.TestCase):
     def test_deduplication_key_is_canonical_url(self):
         parser = MODULE.ArchiveParser("chromium-dev")
         parser.feed("""
-          <a href="/a/chromium.org/g/chromium-dev/c/id1"> First </a>
-          <a href="/a/chromium.org/g/chromium-dev/c/id1"> First duplicate </a>
+          <a href="/a/chromium.org/g/chromium-dev/c/id1?pli=1"> First </a>
+          <a href="/a/chromium.org/g/chromium-dev/c/id1#latest"> First duplicate </a>
         """)
         unique = {item["url"]: item for item in parser.items}
         self.assertEqual(len(unique), 1)
+        self.assertEqual(next(iter(unique)), "https://groups.google.com/a/chromium.org/g/chromium-dev/c/id1")
 
 if __name__ == "__main__":
     unittest.main()
