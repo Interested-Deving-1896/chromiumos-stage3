@@ -1,0 +1,38 @@
+name: Validate Brave Chromium Core integration
+
+on:
+  pull_request:
+    paths:
+      - "docs/brave-chromium-core-integration.md"
+      - "integrations/brave-chromium-core.json"
+      - "schemas/brave-chromium-core.schema.json"
+      - "scripts/validate-brave-chromium-core.py"
+      - "tests/test_brave_chromium_core.py"
+      - ".github/workflows/validate-brave-chromium-core.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/brave-chromium-core-integration.md"
+      - "integrations/brave-chromium-core.json"
+      - "schemas/brave-chromium-core.schema.json"
+      - "scripts/validate-brave-chromium-core.py"
+      - "tests/test_brave_chromium_core.py"
+      - ".github/workflows/validate-brave-chromium-core.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brave-chromium-core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Validate integration contract
+        run: python3 scripts/validate-brave-chromium-core.py
+      - name: Run focused tests
+        run: python3 -m unittest discover -s tests -p 'test_brave_chromium_core.py' -v

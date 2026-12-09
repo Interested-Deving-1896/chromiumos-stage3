@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "name": "brave-chromium-core",
+  "observed_at": "2026-12-09",
+  "repositories": {
+    "upstream": {
+      "repository": "brave/brave-core",
+      "default_branch": "master",
+      "package_version": "1.103.23",
+      "chromium_tag": "160.0.8195.11",
+      "chromium_repository": "https://chromium.googlesource.com/chromium/src.git",
+      "license": "MPL-2.0",
+      "authority": "upstream_brave_core"
+    },
+    "owned_fork": {
+      "repository": "Interested-Deving-1896/brave-core",
+      "default_branch": "master",
+      "package_version": "1.92.32",
+      "chromium_tag": "148.0.7778.96",
+      "chromium_repository": "https://chromium.googlesource.com/chromium/src.git",
+      "license": "MPL-2.0",
+      "authority": "owned_fork_pending_ancestry_audit",
+      "readme_origin_claim": "no upstream fork",
+      "origin_claim_conflicts_with_observed_upstream": true
+    }
+  },
+  "profiles": {
+    "chromium_browser_core": {
+      "display_name": "Chromium-Core",
+      "source_authority": "Chromium source checkout and DEPS graph",
+      "browser_customization": "optional Brave Core layer",
+      "brave_core_enabled_by_default": false,
+      "source_graph": ["chromium", "brave_core", "chromium_deps", "cipd", "toolchains"],
+      "fsa_sync": "reviewable_pr_only",
+      "bdfs_artifacts": "immutable_provenance_gated"
+    },
+    "chromiumos_core": {
+      "display_name": "ChromiumOS-Core",
+      "source_authority": "selected ChromiumOS repo manifest",
+      "browser_customization": "qualified browser package only",
+      "brave_core_is_os_authority": false,
+      "source_graph": ["chromiumos_manifest", "overlays", "platform_components", "kernel_board", "stage3"],
+      "fsa_sync": "reviewable_pr_only",
+      "bdfs_artifacts": "immutable_provenance_gated"
+    }
+  },
+  "discovery": {
+    "read_only": true,
+    "upstream_version_gap_requires_review": true,
+    "ancestry_verified": false,
+    "fork_only_patch_inventory_complete": false,
+    "dependency_audit_complete": false,
+    "license_audit_complete": false,
+    "security_audit_complete": false,
+    "build_qualification_complete": false
+  },
+  "policy": {
+    "automatic_fork_reset": false,
+    "automatic_force_push": false,
+    "automatic_history_rewrite": false,
+    "automatic_merge": false,
+    "automatic_source_promotion": false,
+    "execute_package_lifecycle_scripts": false,
+    "execute_gclient_hooks": false,
+    "run_upstream_builds_in_discovery": false,
+    "install_browser": false,
+    "device_mutation": false,
+    "firmware_flash": false,
+    "verified_boot_signing": false,
+    "require_resolved_commit_locks": true,
+    "require_fork_ancestry_audit": true,
+    "require_patch_inventory": true,
+    "require_license_and_security_gates": true,
+    "require_reproducible_build_qualification": true
+  }
+}
