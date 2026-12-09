@@ -28,7 +28,7 @@
     "chromium_dash_role": "Chromium browser branch and merge-phase reference only; not a ChromiumOS manifest, branch, board, or OS release authority.",
     "branch_guide_url": "https://www.chromium.org/chromium-os/developer-library/guides/development/work-on-branch/",
     "commit_pipeline_url": "https://www.chromium.org/chromium-os/developer-library/reference/development/cros-commit-pipeline/",
-    "source_layout_url": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/source_layout.md"
+    "source_layout_url": "https://www.chromium.org/chromium-os/developer-library/reference/development/source-layout/"
   },
   "channels": {
     "stage3_channel_policy": "independent-downstream-release-trains",
