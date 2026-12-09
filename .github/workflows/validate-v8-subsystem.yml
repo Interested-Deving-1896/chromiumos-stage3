@@ -1,0 +1,36 @@
+name: Validate V8 subsystem integration
+
+on:
+  pull_request:
+    paths:
+      - "integrations/v8-subsystem.json"
+      - "schemas/v8-subsystem.schema.json"
+      - "docs/v8-subsystem.md"
+      - "scripts/validate-v8-subsystem.py"
+      - "tests/test_v8_subsystem.py"
+      - ".github/workflows/validate-v8-subsystem.yml"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/v8-subsystem.json"
+      - "schemas/v8-subsystem.schema.json"
+      - "docs/v8-subsystem.md"
+      - "scripts/validate-v8-subsystem.py"
+      - "tests/test_v8_subsystem.py"
+      - ".github/workflows/validate-v8-subsystem.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-v8-subsystem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate V8 subsystem policy
+        run: python scripts/validate-v8-subsystem.py
+      - name: Test V8 subsystem policy
+        run: python -m unittest discover -s tests -p "test_v8_subsystem.py" -v
