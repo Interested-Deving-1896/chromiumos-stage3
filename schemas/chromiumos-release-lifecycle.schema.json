@@ -169,8 +169,7 @@
           "const": "https://chromium.googlesource.com/chromiumos/manifest"
         },
         "release_process_url": {
-          "type": "string",
-          "format": "uri"
+          "const": "https://www.chromium.org/chromium-os/developer-library/reference/release/releases/"
         },
         "manifest_revision_required": {
           "const": true
@@ -198,8 +197,7 @@
           "format": "uri"
         },
         "source_layout_url": {
-          "type": "string",
-          "format": "uri"
+          "const": "https://www.chromium.org/chromium-os/developer-library/reference/development/source-layout/"
         }
       }
     },
