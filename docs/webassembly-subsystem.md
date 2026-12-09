@@ -24,7 +24,7 @@ Qt 6 / QML / KDE Union ------> management UI, policy and diagnostics
 
 ## Repository inventory
 
-The owner-scoped GitHub repository search for `WebAssembly` returned 15 repositories. This is a discovery snapshot, not proof of source freshness, upstream relationship, license compatibility, security or production readiness.
+The owner-scoped GitHub repository search for `WebAssembly` returned 16 repositories. This is a discovery snapshot, not proof of source freshness, upstream relationship, license compatibility, security or production readiness.
 
 | Repository | Role and disposition |
 |---|---|
