@@ -19,6 +19,18 @@ class ContractTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_live_inventory_is_complete_and_paginated(self):
+        inventory = self.data["live_inventory"]
+        self.assertEqual(inventory["total_projects"], 380)
+        self.assertEqual(inventory["pages"], 4)
+        self.assertTrue(inventory["complete"])
+
+    def test_candidates_are_not_treated_as_canonical_or_reclone_targets(self):
+        for target in self.data["targets"].values():
+            for project in target["candidate_projects"]:
+                self.assertIs(project["source_authority_verified"], False)
+                self.assertIs(project["reclone_eligible"], False)
+
     def test_profiles_are_distinct(self):
         self.assertNotEqual(
             self.data["targets"]["chromium_browser"]["canonical_source"],
