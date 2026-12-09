@@ -1,0 +1,44 @@
+name: Fetch Chromium Dash Branch Metadata
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/fetch-chromium-dash-branches.py'
+      - 'tests/test_chromium_dash_branches.py'
+      - 'schemas/chromium-dash-branches.schema.json'
+      - '.github/workflows/fetch-chromium-dash-branches.yml'
+  workflow_dispatch:
+    inputs:
+      num:
+        description: Maximum active branched milestones to retrieve
+        required: false
+        default: '100'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate-intake:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline parser and safety tests
+        run: python -m unittest discover -s tests -p 'test_chromium_dash_branches.py' -v
+      - name: Fetch Chromium Dash only on manual dispatch
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          mkdir -p artifacts
+          python scripts/fetch-chromium-dash-branches.py --num '${{ inputs.num }}' --output artifacts/chromium-dash-branches.json
+          python scripts/fetch-chromium-dash-branches.py --input artifacts/chromium-dash-branches.json
+      - name: Upload reviewed-source snapshot
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-dash-active-branches
+          path: artifacts/chromium-dash-branches.json
+          if-no-files-found: error
+          retention-days: 14
