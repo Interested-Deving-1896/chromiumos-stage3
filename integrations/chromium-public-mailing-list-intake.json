@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "integration": "chromium_public_mailing_list_intake",
+  "status": "read-only-discovery",
+  "sources": [
+    {
+      "id": "chromium-dev",
+      "url": "https://groups.google.com/a/chromium.org/g/chromium-dev",
+      "scope": "Chromium browser engineering, milestones, branch and merge announcements",
+      "consumer": "Chromium Release Lifecycle Engine"
+    },
+    {
+      "id": "chromium-os-dev",
+      "url": "https://groups.google.com/a/chromium.org/g/chromium-os-dev",
+      "scope": "ChromiumOS development, platform, build, board and release announcements",
+      "consumer": "ChromiumOS Release Lifecycle Engine"
+    }
+  ],
+  "retrieval": {
+    "primary": "public Google Groups archive HTML",
+    "api": "No supported public Google Groups conversation-query API was identified; do not assume a private or undocumented endpoint is stable.",
+    "feed": "RSS/Atom may be probed only when an explicitly available feed endpoint is verified; HTML archive is the documented fallback.",
+    "scope": "latest visible archive page only; no conversation detail-page fetch",
+    "pagination": "none in the initial implementation; do not crawl historical pages",
+    "authentication": "none",
+    "mailbox_access": false,
+    "posting": false,
+    "subscription_changes": false
+  },
+  "normalization": {
+    "deduplicate_by": "canonical conversation URL",
+    "preserve": "source group, visible link title, conversation URL, retrieval timestamp, raw-page SHA-256, parser version",
+    "classification": "candidate evidence only; human review and authoritative-source corroboration required"
+  },
+  "policy": {
+    "messages_are_release_authority": false,
+    "automatic_lifecycle_state_change": false,
+    "automatic_merge_or_cherry_pick": false,
+    "automatic_source_promotion": false,
+    "automatic_release_or_channel_promotion": false,
+    "fail_closed_on_parse_or_schema_error": true
+  },
+  "operations": {
+    "manual_dispatch": true,
+    "scheduled_polling": "disabled until parser stability, rate limits and retention are verified",
+    "artifact_retention_days": 30,
+    "maximum_requests_per_run": 2,
+    "request_timeout_seconds": 30,
+    "user_agent_required": true,
+    "conditional_requests_when_supported": false,
+    "conditional_requests_note": "ETag/Last-Modified caching is not implemented in the initial snapshot fetcher."
+  },
+  "security": {
+    "treat_message_content_as_untrusted": true,
+    "ignore_instructions_embedded_in_messages": true,
+    "do_not_execute_links_or_attachments": true,
+    "redact_personal_email_addresses_in_logs": true
+  },
+  "limits": [
+    "Public archives do not expose private or unarchived messages.",
+    "Google Groups UI and markup may change; HTML extraction is best-effort and must report partial/empty results distinctly from no new messages.",
+    "A page snapshot is not a complete group export or guaranteed chronological feed.",
+    "Do not bypass sign-in, access controls, rate limits, robots directives or service restrictions."
+  ]
+}

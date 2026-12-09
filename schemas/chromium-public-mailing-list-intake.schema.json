@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/chromiumos-stage3/blob/main/schemas/chromium-public-mailing-list-intake.schema.json",
+  "title": "Chromium public mailing-list intake contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "integration",
+    "status",
+    "sources",
+    "retrieval",
+    "normalization",
+    "policy",
+    "operations",
+    "security",
+    "limits"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "integration": {
+      "const": "chromium_public_mailing_list_intake"
+    },
+    "status": {
+      "enum": [
+        "read-only-discovery",
+        "disabled",
+        "review-required"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "url",
+          "scope",
+          "consumer"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "chromium-dev",
+              "chromium-os-dev"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consumer": {
+            "enum": [
+              "Chromium Release Lifecycle Engine",
+              "ChromiumOS Release Lifecycle Engine"
+            ]
+          }
+        }
+      }
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "api",
+        "feed",
+        "scope",
+        "pagination",
+        "authentication",
+        "mailbox_access",
+        "posting",
+        "subscription_changes"
+      ],
+      "properties": {
+        "primary": {
+          "type": "string"
+        },
+        "api": {
+          "type": "string"
+        },
+        "feed": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "pagination": {
+          "type": "string"
+        },
+        "authentication": {
+          "const": "none"
+        },
+        "mailbox_access": {
+          "const": false
+        },
+        "posting": {
+          "const": false
+        },
+        "subscription_changes": {
+          "const": false
+        }
+      }
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deduplicate_by",
+        "preserve",
+        "classification"
+      ],
+      "properties": {
+        "deduplicate_by": {
+          "type": "string"
+        },
+        "preserve": {
+          "type": "string"
+        },
+        "classification": {
+          "const": "candidate evidence only; human review and authoritative-source corroboration required"
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "messages_are_release_authority",
+        "automatic_lifecycle_state_change",
+        "automatic_merge_or_cherry_pick",
+        "automatic_source_promotion",
+        "automatic_release_or_channel_promotion",
+        "fail_closed_on_parse_or_schema_error"
+      ],
+      "properties": {
+        "messages_are_release_authority": {
+          "const": false
+        },
+        "automatic_lifecycle_state_change": {
+          "const": false
+        },
+        "automatic_merge_or_cherry_pick": {
+          "const": false
+        },
+        "automatic_source_promotion": {
+          "const": false
+        },
+        "automatic_release_or_channel_promotion": {
+          "const": false
+        },
+        "fail_closed_on_parse_or_schema_error": {
+          "const": true
+        }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manual_dispatch",
+        "scheduled_polling",
+        "artifact_retention_days",
+        "maximum_requests_per_run",
+        "request_timeout_seconds",
+        "user_agent_required",
+        "conditional_requests_when_supported"
+      ],
+      "properties": {
+        "manual_dispatch": {
+          "const": true
+        },
+        "scheduled_polling": {
+          "type": "string"
+        },
+        "artifact_retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "maximum_requests_per_run": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "request_timeout_seconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 60
+        },
+        "user_agent_required": {
+          "const": true
+        },
+        "conditional_requests_when_supported": {
+          "const": false
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "treat_message_content_as_untrusted",
+        "ignore_instructions_embedded_in_messages",
+        "do_not_execute_links_or_attachments",
+        "redact_personal_email_addresses_in_logs"
+      ],
+      "properties": {
+        "treat_message_content_as_untrusted": {
+          "const": true
+        },
+        "ignore_instructions_embedded_in_messages": {
+          "const": true
+        },
+        "do_not_execute_links_or_attachments": {
+          "const": true
+        },
+        "redact_personal_email_addresses_in_logs": {
+          "const": true
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
