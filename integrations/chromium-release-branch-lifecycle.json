@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "integration": "chromium_release_branch_lifecycle",
+  "status": "announcement-recorded",
+  "release": {
+    "product": "Chrome",
+    "milestone": 160,
+    "branch_number": "8195",
+    "chromium_branch_revision": "1758256",
+    "components": {
+      "v8": "16.0",
+      "skia": "m160",
+      "webrtc": "8195"
+    },
+    "announcement": {
+      "subject": "[chromium-dev] M160 Branch is here!",
+      "sender": "Daniel Yip via Chromium-dev",
+      "date": "2026-12-01",
+      "source_file": "Gmail - [chromium-dev] M160 Branch is here!.PDF",
+      "source_type": "mailing-list-email",
+      "evidence_scope": "Values transcribed from the supplied one-page email; upstream refs and exact commit identities still require independent verification."
+    }
+  },
+  "merge_policy": {
+    "sequence": [
+      {
+        "step": 1,
+        "requirement": "Land the change on trunk/main and verify it works as intended."
+      },
+      {
+        "step": 2,
+        "requirement": "Wait until the change has been in a Canary or Dev release for at least 24 hours; verify there are no unintended side effects."
+      },
+      {
+        "step": 3,
+        "requirement": "Update the issue Merge-Request field with the target milestone, e.g. 160."
+      },
+      {
+        "step": 4,
+        "requirement": "Land the change only after approval."
+      }
+    ],
+    "minimum_canary_or_dev_hours": 24,
+    "issue_field": "Merge-Request",
+    "issue_field_value": "160",
+    "approval_required": true,
+    "automatic_cherry_pick": false,
+    "automatic_merge": false,
+    "automatic_branch_promotion": false,
+    "automatic_release_signing": false
+  },
+  "stage3_policy": {
+    "chromium_source_authority": "selected Chromium source manifest and its pinned DEPS graph",
+    "chromiumos_source_authority": "ChromiumOS repo manifest and platform source graph; independent from browser release branch",
+    "component_branches_are_alignment_metadata_not_source_pins": true,
+    "require_exact_commit_locks_before_build": true,
+    "require_provenance_and_qualification_before_promotion": true,
+    "preserve_qt_qml_kde_product_ui": true,
+    "preserve_blink_v8_skia_webrtc_chromium_authority": true
+  },
+  "automation": {
+    "parse_gmail_mailbox": false,
+    "poll_public_mailing_list_archive": false,
+    "scheduled_branch_discovery": false,
+    "accept_manual_or_reviewed_intake": true,
+    "fail_closed_on_missing_or_conflicting_fields": true
+  }
+}
