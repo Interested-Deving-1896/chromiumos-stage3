@@ -74,7 +74,7 @@ def validate(record):
     if "even-numbered" not in model.get("stable_release_cadence", ""):
         errors.append("upstream stable cadence must preserve the even-milestone rule")
     pipeline = model.get("commit_pipeline", [])
-    for required_stage in ("CQ dry-run", "full CQ", "release-Canary"):
+    for required_stage in ("CQ dry-run", "CQ full", "release-Canary"):
         if not any(required_stage in stage for stage in pipeline):
             errors.append(f"upstream commit pipeline must include {required_stage}")
     if model.get("stage3_adoption") != "reference-only-until-explicit-downstream-policy":
