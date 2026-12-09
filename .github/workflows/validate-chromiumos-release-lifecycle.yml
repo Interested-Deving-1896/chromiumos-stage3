@@ -1,0 +1,28 @@
+name: Validate ChromiumOS Release Lifecycle
+
+on:
+  pull_request:
+    paths:
+      - 'integrations/chromiumos-release-lifecycle.json'
+      - 'schemas/chromiumos-release-lifecycle.schema.json'
+      - 'scripts/validate-chromiumos-release-lifecycle.py'
+      - 'tests/test_chromiumos_release_lifecycle.py'
+      - 'docs/chromiumos-release-lifecycle.md'
+      - '.github/workflows/validate-chromiumos-release-lifecycle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-chromiumos-release-lifecycle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate ChromiumOS release lifecycle contract
+        run: python scripts/validate-chromiumos-release-lifecycle.py
+      - name: Run ChromiumOS release lifecycle safety tests
+        run: python -m unittest discover -s tests -p 'test_chromiumos_release_lifecycle.py' -v
