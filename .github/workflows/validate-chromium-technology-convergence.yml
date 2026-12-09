@@ -1,0 +1,38 @@
+name: Validate Chromium technology convergence
+
+on:
+  pull_request:
+    paths:
+      - "docs/chromium-technology-convergence.md"
+      - "integrations/chromium-technology-convergence.json"
+      - "schemas/chromium-technology-convergence.schema.json"
+      - "scripts/validate-chromium-technology-convergence.py"
+      - "tests/test_chromium_technology_convergence.py"
+      - ".github/workflows/validate-chromium-technology-convergence.yml"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "docs/chromium-technology-convergence.md"
+      - "integrations/chromium-technology-convergence.json"
+      - "schemas/chromium-technology-convergence.schema.json"
+      - "scripts/validate-chromium-technology-convergence.py"
+      - "tests/test_chromium_technology_convergence.py"
+      - ".github/workflows/validate-chromium-technology-convergence.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate convergence policy
+        run: python scripts/validate-chromium-technology-convergence.py
+      - name: Test convergence policy
+        run: python -m unittest discover -s tests -p "test_chromium_technology_convergence.py" -v
