@@ -18,7 +18,7 @@ This engine governs **ChromiumOS Stage3 operating-system releases**. It is a pee
 4. Chromium browser's independently qualified source manifest and complete DEPS dependency graph.
 5. Existing Stage3 channel mapping: `integrations/chromiumos-neon-channel-matrix.json`. The Stable/Beta/Dev/Canary to Neon User/Testing/Developer/Unstable mapping is a Stage3 downstream policy, not an upstream Google ChromeOS guarantee.
 
-The Chromium Dash branches page (https://chromiumdash.appspot.com/branches) is retained as a read-only browser-side reference. Its interactive page did not expose a stable, inspectable response schema in this intake, so this increment does not pretend to implement a live branch API client or schedule polling. The branch metadata is manually reviewed until a supported API shape and freshness/consistency behavior are verified.
+The Chromium Dash branches page (https://chromiumdash.appspot.com/branches) is a read-only browser-side reference. Stage3 now has an on-demand/PR-triggered read-only intake of its documented `fetch_milestones` API, based on the request parameters and response fields used by Chromium build and ChromiumOS infra recipe clients. The snapshot is retained as a short-lived CI artifact, not committed as an OS release record. No scheduled polling is configured. The resulting Chromium branch refs remain browser metadata; they are not ChromiumOS manifest revisions or immutable commit pins.
 
 ## Release lifecycle
 
