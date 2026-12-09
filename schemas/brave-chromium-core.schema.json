@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brave Chromium Core integration",
+  "type": "object",
+  "required": ["schema_version", "name", "observed_at", "repositories", "profiles", "discovery", "policy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "name": {"const": "brave-chromium-core"},
+    "observed_at": {"type": "string", "format": "date"},
+    "repositories": {
+      "type": "object",
+      "required": ["upstream", "owned_fork"],
+      "properties": {
+        "upstream": {"$ref": "#/$defs/repository"},
+        "owned_fork": {"$ref": "#/$defs/repository"}
+      },
+      "additionalProperties": false
+    },
+    "profiles": {
+      "type": "object",
+      "required": ["chromium_browser_core", "chromiumos_core"],
+      "properties": {
+        "chromium_browser_core": {"type": "object"},
+        "chromiumos_core": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "discovery": {"type": "object"},
+    "policy": {"type": "object"}
+  },
+  "$defs": {
+    "repository": {
+      "type": "object",
+      "required": ["repository", "default_branch", "package_version", "chromium_tag", "chromium_repository", "license"],
+      "properties": {
+        "repository": {"type": "string"},
+        "default_branch": {"type": "string"},
+        "package_version": {"type": "string"},
+        "chromium_tag": {"type": "string"},
+        "chromium_repository": {"type": "string", "format": "uri"},
+        "license": {"type": "string"},
+        "authority": {"type": "string"},
+        "readme_origin_claim": {"type": "string"},
+        "origin_claim_conflicts_with_observed_upstream": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
