@@ -26,8 +26,72 @@
       "discovery_enabled": true,
       "reclone_mode": "disabled",
       "candidate_projects": [
-        {"id": 81834684, "path": "brave-software/chromium-releases"},
-        {"id": 81774947, "path": "chromium-browser-deving/vanadium"}
+        {
+          "id": 81834684,
+          "path": "openos-project/chromium_browser-os_deving/brave-software/chromium-releases",
+          "default_branch": "master",
+          "import_url": "https://github.com/brave/chromium-releases.git",
+          "commit_count": 2,
+          "repository_size_bytes": 1032389766,
+          "classification": "browser_release_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81834306,
+          "path": "openos-project/chromium_browser-os_deving/brave-software/chromium-source-tarball",
+          "default_branch": "master",
+          "import_url": "https://github.com/brave/chromium-source-tarball.git",
+          "commit_count": 505,
+          "repository_size_bytes": 454759,
+          "classification": "browser_source_tarball_tool_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81834244,
+          "path": "openos-project/chromium_browser-os_deving/brave-software/libchromiumcontent",
+          "default_branch": "master",
+          "import_url": "https://github.com/brave/libchromiumcontent.git",
+          "commit_count": 1043,
+          "repository_size_bytes": 1391724,
+          "classification": "legacy_chromium_content_library_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81834272,
+          "path": "openos-project/chromium_browser-os_deving/brave-software/brightray",
+          "default_branch": "master",
+          "import_url": "https://github.com/brave/brightray.git",
+          "commit_count": 1111,
+          "repository_size_bytes": 1103739,
+          "classification": "legacy_chromium_content_shim_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81834755,
+          "path": "openos-project/chromium_browser-os_deving/brave-software/format-chromium-histogram",
+          "default_branch": "main",
+          "import_url": "https://github.com/brave/format-chromium-histogram.git",
+          "commit_count": 1,
+          "repository_size_bytes": 15113,
+          "classification": "browser_developer_tool_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81774947,
+          "path": "openos-project/chromium_browser-os_deving/chromium-browser-deving/vanadium",
+          "default_branch": "main",
+          "import_url": "https://github.com/GrapheneOS/Vanadium",
+          "commit_count": 1131,
+          "repository_size_bytes": 353576402,
+          "classification": "chromium_browser_fork_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        }
       ]
     },
     "chromiumos": {
@@ -36,14 +100,138 @@
       "discovery_enabled": true,
       "reclone_mode": "disabled",
       "candidate_projects": [
-        {"id": 81771700, "path": "openfyde/chromiumos-overlay"},
-        {"id": 81774450, "path": "chromiumos-deving/chromiumos-platform2"},
-        {"id": 81771677, "path": "openfyde/kernel-rockchip-6"},
-        {"id": 81770634, "path": "fydeos-for-you-overlays/kernel-rockchip"},
-        {"id": 81770361, "path": "fydeos-for-you-overlays/kernel-rpi"},
-        {"id": 81770372, "path": "fydeos-for-you-overlays/kernel-surface"},
-        {"id": 81771853, "path": "openfyde/foundation-rk3588"},
-        {"id": 81771833, "path": "openfyde/foundation-realtek"}
+        {
+          "id": 81771700,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/openfyde/chromiumos-overlay",
+          "default_branch": "release-R114-15437.B-openfyde",
+          "import_url": "https://github.com/openFyde/chromiumos-overlay",
+          "commit_count": 245567,
+          "repository_size_bytes": 1482677436,
+          "classification": "chromiumos_overlay_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81774450,
+          "path": "openos-project/chromium_browser-os_deving/chromiumos-deving/chromiumos-platform-2",
+          "default_branch": "main",
+          "import_url": "https://github.com/ArthurSonzogni/chromiumos-platform2",
+          "commit_count": 64161,
+          "repository_size_bytes": 169350217,
+          "classification": "third_party_platform2_import_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81771677,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/openfyde/kernel-rockchip-6",
+          "default_branch": "noble",
+          "import_url": "https://github.com/openFyde/kernel-rockchip_6",
+          "commit_count": 1272343,
+          "repository_size_bytes": 2367357568,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81770634,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fydeos-for-you-overlays/kernel-rockchip",
+          "default_branch": "fydeos-release-4.4",
+          "import_url": "https://github.com/FydeOS-for-You-overlays/kernel-rockchip",
+          "commit_count": 14,
+          "repository_size_bytes": 1664512774,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81770372,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fydeos-for-you-overlays/kernel-surface",
+          "default_branch": "master",
+          "import_url": "https://github.com/FydeOS-for-You-overlays/kernel-surface",
+          "commit_count": 1,
+          "repository_size_bytes": 192467998,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81770361,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fydeos-for-you-overlays/kernel-rpi",
+          "default_branch": "fydeos-5.4",
+          "import_url": "https://github.com/FydeOS-for-You-overlays/kernel-rpi",
+          "commit_count": 7,
+          "repository_size_bytes": 197121049,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81770140,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fyde-innovations/kernel-tinkerboard",
+          "default_branch": "4.4-cros_r59",
+          "import_url": "https://github.com/FydeOS/kernel-tinkerboard",
+          "commit_count": 574456,
+          "repository_size_bytes": 1163723255,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81770102,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fyde-innovations/kernel-raspberrypi",
+          "default_branch": "master",
+          "import_url": "https://github.com/FydeOS/kernel-raspberrypi",
+          "commit_count": 573027,
+          "repository_size_bytes": 1246742504,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81769450,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fyde-innovations/kernel-raspberry-pi",
+          "default_branch": "cros-5.4",
+          "import_url": "https://github.com/FydeOS/kernel-raspberry_pi",
+          "commit_count": 12,
+          "repository_size_bytes": 193737859,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81769364,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/fyde-innovations/kernel-fydeos-for-pc",
+          "default_branch": "fydeos_kernel-5_4",
+          "import_url": "https://github.com/FydeOS/kernel-fydeos_for_pc",
+          "commit_count": 19,
+          "repository_size_bytes": 199571613,
+          "classification": "board_kernel_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81771853,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/openfyde/foundation-rk-3588",
+          "default_branch": "r120-dev",
+          "import_url": "https://github.com/openFyde/foundation-rk3588",
+          "commit_count": 168,
+          "repository_size_bytes": 331093971,
+          "classification": "board_platform_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        },
+        {
+          "id": 81771833,
+          "path": "openos-project/chromium_browser-os_deving/fydeos-openfyde/openfyde/foundation-realtek",
+          "default_branch": "main",
+          "import_url": "https://github.com/openFyde/foundation-realtek",
+          "commit_count": 134,
+          "repository_size_bytes": 166012906,
+          "classification": "board_platform_mirror_candidate",
+          "source_authority_verified": false,
+          "reclone_eligible": false
+        }
       ]
     }
   },
@@ -59,5 +247,30 @@
     "bdfs_snapshot": "immutable_untrusted_until_qualified",
     "fsa_refresh": "reviewable_pull_request",
     "per_project_rewrite_approval": true
+  },
+  "live_inventory": {
+    "provider": "GitLab group projects API",
+    "group_id": 130505615,
+    "group_path": "openos-project/chromium_browser-os_deving",
+    "observed_at": "2026-12-09",
+    "total_projects": 380,
+    "pages": 4,
+    "include_subgroups": true,
+    "with_shared": false,
+    "complete": true,
+    "targeted_search_counts": {
+      "chromium": 21,
+      "chromiumos": 3,
+      "chrome": 19,
+      "platform2": 1,
+      "kernel": 8,
+      "vanadium": 1
+    },
+    "group_default_branch_protection": {
+      "level": 2,
+      "allowed_to_push_access_level": 40,
+      "allow_force_push": false,
+      "note": "Group default protection only; each target project's effective branch protection must still be checked."
+    }
   }
 }
