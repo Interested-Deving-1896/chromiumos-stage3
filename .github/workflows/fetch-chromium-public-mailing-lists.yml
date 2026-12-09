@@ -1,0 +1,52 @@
+name: Fetch public Chromium mailing-list archives
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: Public group to inspect
+        required: true
+        type: choice
+        options:
+          - all
+          - chromium-dev
+          - chromium-os-dev
+        default: all
+  pull_request:
+    paths:
+      - "scripts/fetch-chromium-public-mailing-lists.py"
+      - "tests/test_chromium_public_mailing_list_intake.py"
+      - "integrations/chromium-public-mailing-list-intake.json"
+      - "schemas/chromium-public-mailing-list-intake.schema.json"
+      - ".github/workflows/fetch-chromium-public-mailing-lists.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chromium-public-mailing-list-intake
+  cancel-in-progress: true
+
+jobs:
+  validate-and-fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate contract and parser tests
+        run: |
+          python3 -m json.tool integrations/chromium-public-mailing-list-intake.json >/dev/null
+          python3 -m json.tool schemas/chromium-public-mailing-list-intake.schema.json >/dev/null
+          python3 -m unittest discover -s tests -p 'test_chromium_public_mailing_list_intake.py' -v
+      - name: Fetch public archive snapshot
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python3 scripts/fetch-chromium-public-mailing-lists.py --group "${{ inputs.group }}" > chromium-public-mailing-lists.json
+      - name: Upload read-only discovery snapshot
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-public-mailing-lists-${{ github.run_id }}
+          path: chromium-public-mailing-lists.json
+          retention-days: 30
