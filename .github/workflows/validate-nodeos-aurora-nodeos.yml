@@ -1,0 +1,38 @@
+name: Validate NodeOS and Aurora integration
+
+on:
+  pull_request:
+    paths:
+      - "integrations/nodeos-aurora-nodeos.json"
+      - "schemas/nodeos-aurora-nodeos.schema.json"
+      - "docs/nodeos-aurora-nodeos-integration.md"
+      - "scripts/validate-nodeos-aurora-nodeos.py"
+      - "tests/test_nodeos_aurora_nodeos.py"
+      - ".github/workflows/validate-nodeos-aurora-nodeos.yml"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "integrations/nodeos-aurora-nodeos.json"
+      - "schemas/nodeos-aurora-nodeos.schema.json"
+      - "docs/nodeos-aurora-nodeos-integration.md"
+      - "scripts/validate-nodeos-aurora-nodeos.py"
+      - "tests/test_nodeos_aurora_nodeos.py"
+      - ".github/workflows/validate-nodeos-aurora-nodeos.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-nodeos-aurora-nodeos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate NodeOS/Aurora integration policy
+        run: python scripts/validate-nodeos-aurora-nodeos.py
+      - name: Test NodeOS/Aurora integration policy
+        run: python -m unittest discover -s tests -p "test_nodeos_aurora_nodeos.py" -v
