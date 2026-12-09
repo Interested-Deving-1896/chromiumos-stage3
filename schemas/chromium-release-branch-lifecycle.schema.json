@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.invalid/schemas/chromium-release-branch-lifecycle.schema.json",
+  "title": "Chromium release branch lifecycle record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "integration",
+    "status",
+    "release",
+    "merge_policy",
+    "stage3_policy",
+    "automation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "integration": {
+      "const": "chromium_release_branch_lifecycle"
+    },
+    "status": {
+      "enum": [
+        "announcement-recorded",
+        "reviewed",
+        "qualified",
+        "blocked"
+      ]
+    },
+    "release": {
+      "type": "object",
+      "required": [
+        "product",
+        "milestone",
+        "branch_number",
+        "chromium_branch_revision",
+        "components",
+        "announcement"
+      ],
+      "properties": {
+        "product": {
+          "const": "Chrome"
+        },
+        "milestone": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "branch_number": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "chromium_branch_revision": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "components": {
+          "type": "object",
+          "required": [
+            "v8",
+            "skia",
+            "webrtc"
+          ],
+          "properties": {
+            "v8": {
+              "type": "string",
+              "minLength": 1
+            },
+            "skia": {
+              "type": "string",
+              "minLength": 1
+            },
+            "webrtc": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "announcement": {
+          "type": "object",
+          "required": [
+            "subject",
+            "sender",
+            "date",
+            "source_file",
+            "source_type",
+            "evidence_scope"
+          ],
+          "properties": {
+            "subject": {
+              "type": "string"
+            },
+            "sender": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_file": {
+              "type": "string"
+            },
+            "source_type": {
+              "const": "mailing-list-email"
+            },
+            "evidence_scope": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "merge_policy": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "minimum_canary_or_dev_hours",
+        "issue_field",
+        "issue_field_value",
+        "approval_required",
+        "automatic_cherry_pick",
+        "automatic_merge",
+        "automatic_branch_promotion",
+        "automatic_release_signing"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "requirement"
+            ],
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              },
+              "requirement": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "minimum_canary_or_dev_hours": {
+          "const": 24
+        },
+        "issue_field": {
+          "const": "Merge-Request"
+        },
+        "issue_field_value": {
+          "type": "string",
+          "pattern": "^[0-9]+$"
+        },
+        "approval_required": {
+          "const": true
+        },
+        "automatic_cherry_pick": {
+          "const": false
+        },
+        "automatic_merge": {
+          "const": false
+        },
+        "automatic_branch_promotion": {
+          "const": false
+        },
+        "automatic_release_signing": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "stage3_policy": {
+      "type": "object",
+      "required": [
+        "chromium_source_authority",
+        "chromiumos_source_authority",
+        "component_branches_are_alignment_metadata_not_source_pins",
+        "require_exact_commit_locks_before_build",
+        "require_provenance_and_qualification_before_promotion",
+        "preserve_qt_qml_kde_product_ui",
+        "preserve_blink_v8_skia_webrtc_chromium_authority"
+      ],
+      "properties": {
+        "chromium_source_authority": {
+          "type": "string"
+        },
+        "chromiumos_source_authority": {
+          "type": "string"
+        },
+        "component_branches_are_alignment_metadata_not_source_pins": {
+          "const": true
+        },
+        "require_exact_commit_locks_before_build": {
+          "const": true
+        },
+        "require_provenance_and_qualification_before_promotion": {
+          "const": true
+        },
+        "preserve_qt_qml_kde_product_ui": {
+          "const": true
+        },
+        "preserve_blink_v8_skia_webrtc_chromium_authority": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "automation": {
+      "type": "object",
+      "required": [
+        "parse_gmail_mailbox",
+        "poll_public_mailing_list_archive",
+        "scheduled_branch_discovery",
+        "accept_manual_or_reviewed_intake",
+        "fail_closed_on_missing_or_conflicting_fields"
+      ],
+      "properties": {
+        "parse_gmail_mailbox": {
+          "const": false
+        },
+        "poll_public_mailing_list_archive": {
+          "const": false
+        },
+        "scheduled_branch_discovery": {
+          "const": false
+        },
+        "accept_manual_or_reviewed_intake": {
+          "const": true
+        },
+        "fail_closed_on_missing_or_conflicting_fields": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+name: Validate Chromium Release Branch Lifecycle
+
+on:
+  pull_request:
+    paths:
+      - 'integrations/chromium-release-branch-lifecycle.json'
+      - 'schemas/chromium-release-branch-lifecycle.schema.json'
+      - 'scripts/validate-chromium-release-branch-lifecycle.py'
+      - 'tests/test_chromium_release_branch_lifecycle.py'
+      - '.github/workflows/validate-chromium-release-branch-lifecycle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-release-record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate M160 release record
+        run: python scripts/validate-chromium-release-branch-lifecycle.py
+      - name: Run lifecycle safety tests
+        run: python -m unittest discover -s tests -p 'test_chromium_release_branch_lifecycle.py' -v
