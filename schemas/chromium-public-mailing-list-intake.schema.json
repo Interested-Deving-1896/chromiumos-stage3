@@ -200,7 +200,7 @@
           "const": true
         },
         "conditional_requests_when_supported": {
-          "const": true
+          "const": false
         }
       }
     },
