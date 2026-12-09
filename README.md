@@ -7,6 +7,8 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 
 ## Architecture
 
+- [FSA Chromium source discovery and mirror refresh](docs/fsa-chromium-source-discovery-reclone.md) with [separate Chromium Browser/ChromiumOS source-management contract](integrations/fsa-chromium-source-management.json), schema, validator and tests. FSA inventory is read-only; shallow reclone/history rewrite remains disabled pending per-project provenance and explicit approval.
+
 - [Chromium Technology Convergence](docs/chromium-technology-convergence.md) with [machine-readable Chromium/Node.js/Electron source, compatibility, FSA and BDFS contract](integrations/chromium-technology-convergence.json), [schema](schemas/chromium-technology-convergence.schema.json), validator and tests. Chromium, Node.js and Electron retain distinct source/build/release authorities; Electron consumes a matched Chromium/Node/V8 tuple, Qt/QML/KDE remains the Stage3 product UI, FSA orchestrates controlled source updates, and BDFS owns immutable artifact provenance and qualification.
 - [Build status and safety gate](BUILDING.md): the legacy build remains disabled pending a secure, reproducible replacement.
 - [Adjacent project integration plan](docs/project-integration.md) and [pinned inventory](integrations/chromiumos-projects.json).
