@@ -43,7 +43,7 @@ The owner-scoped GitHub repository search for `V8` returned these relevant or po
 | [node-systemd](https://github.com/Interested-Deving-1896/node-systemd) | Node/systemd integration, not V8 engine source; optional system-service adapter only |
 | [agent-os](https://github.com/Interested-Deving-1896/agent-os) | Search match only; no V8 integration role established; exclude pending evidence |
 
-The search included duplicate name hits in the original result set; this table normalizes those into unique repositories. The inventory is deliberately conservative: no repository is promoted to the browser's V8 source authority based on its name.
+The table records one row per repository returned by the owner-scoped search. The inventory is deliberately conservative: no repository is promoted to the browser's V8 source authority based on its name.
 
 ## Integration layers
 
