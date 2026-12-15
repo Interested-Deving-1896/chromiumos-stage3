@@ -190,6 +190,7 @@ def fetch_server_builds(contract: dict) -> dict:
         "source": source["url"],
         "payload_shape": type(payload).__name__,
         "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
+        "builds_keys": sorted(payload.get("builds", {}).keys()) if isinstance(payload, dict) and isinstance(payload.get("builds"), dict) else [],
         "payload_preview": json.dumps(payload, sort_keys=True)[:4000],
         "board_found": board is not None,
         "version_records": records,
