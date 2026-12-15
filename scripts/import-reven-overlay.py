@@ -73,12 +73,12 @@ def numeric_platform_milestone(records: list[dict]) -> int | None:
     return max(milestones) if milestones else None
 
 
-def find_board_payload(payload: dict, board: str) -> dict | None:
+def find_board_payload(payload: dict, board: str) -> dict | list | None:
     builds = payload.get("builds", payload)
     if not isinstance(builds, dict):
         return None
     for key, value in builds.items():
-        if key.lower() == board.lower() and isinstance(value, dict):
+        if key.lower() == board.lower() and isinstance(value, (dict, list)):
             return value
     return None
 
