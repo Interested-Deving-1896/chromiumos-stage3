@@ -8,7 +8,7 @@ Use a hybrid intake and reconciliation pipeline, not a blind merge of two unrela
 2. Official release metadata: ChromiumDash's public fetch_serving_builds response using the **ChromeOS Flex** device category, scoped to the reven board. The generic `ChromeOS` category does not include the Flex `reven` board, so the category is explicit in the source contract. This is release/build metadata; it is not an alternate overlay repository.
 3. Compatibility reference: sebanc/brunch and the latest release metadata from sebanc/brunch-unstable. Brunch is a downstream framework for generic x86_64 ChromeOS images, not the canonical Reven board overlay.
 
-The import stores an immutable official overlay commit and archive SHA-256. Brunch files are never copied into the official overlay. Instead, the pipeline compares the Brunch release milestone with every available serving-build version record and emits a reviewable reconciliation report. A mismatch stops promotion and requests review; it must not silently downgrade the board or substitute a Brunch framework archive for the overlay.
+The import stores an immutable official overlay commit and archive SHA-256. Brunch files are never copied into the official overlay. Instead, the pipeline compares the Chrome browser milestone (from each serving record's `chromeVersion`) with the Brunch release milestone, while retaining the separate ChromeOS platform `version` for each model/channel and emits a reviewable reconciliation report. A mismatch stops promotion and requests review; it must not silently downgrade the board or substitute a Brunch framework archive for the overlay.
 
 ## Current upstream observations
 
@@ -24,7 +24,7 @@ scripts/import-reven-overlay.py performs read-only acquisition:
 - Download only the overlay-reven source archive at that commit, enforce a bounded response size, reject unsafe archive paths, and validate required board contract files (README.md, toolchain.conf, profiles/repo_name, and metadata/layout.conf).
 - Query ChromiumDash for current serving-build metadata, handle keyed and list-shaped payloads, and retain model/channel context on parseable version records rather than guessing a single model/channel.
 - Query the GitHub Releases API for the latest Brunch unstable release metadata and its published SHA-256 digest. The large Brunch release asset itself is not downloaded.
-- Emit intake-report.json and overlay-reven.tar.gz as CI artifacts. The report records the source commit, archive checksum, server versions, Brunch tag/milestone and reconciliation verdict. It also includes bounded ChromiumDash payload diagnostics (top-level keys and a 4 KiB preview) to make schema drift inspectable without exposing an unbounded response. Transient HTTP 429/5xx responses receive bounded retries. Public GitHub release/commit metadata requests use the workflow's short-lived, read-only `GITHUB_TOKEN` to avoid unauthenticated API rate limits; the token is not written to the report or artifacts.
+- Emit intake-report.json and overlay-reven.tar.gz as CI artifacts. The report records the source commit, archive checksum, model/channel-specific Chrome browser milestones and ChromeOS platform versions, Brunch tag/milestone and reconciliation verdict. It also includes bounded ChromiumDash payload diagnostics (top-level keys and a 4 KiB preview) to make schema drift inspectable without exposing an unbounded response. Transient HTTP 429/5xx responses receive bounded retries. Public GitHub release/commit metadata requests use the workflow's short-lived, read-only `GITHUB_TOKEN` to avoid unauthenticated API rate limits; the token is not written to the report or artifacts.
 
 The first implementation is report-only. It does not write upstream sources into the repository, commit generated snapshots, or change the Stage3 build input. A later promotion step can consume a reviewed report and pinned archive after source, licensing, dependency and board-build checks pass.
 
@@ -38,7 +38,7 @@ Required before promotion:
 
 - Review the official overlay diff from the last accepted immutable commit.
 - Review Brunch release notes and compatibility implications; do not merge its framework files.
-- Resolve channel/model-specific ChromiumOS serving versions and the correct paired Brunch milestone.
+- Resolve channel/model-specific ChromiumOS serving versions and the correct paired Chrome browser milestone and distinct ChromeOS platform build version.
 - Verify source licenses, package dependencies, board toolchain and manifest lock.
 - Run ChromiumOS-native setup_board, package build, image build and board-specific test suites in an appropriately provisioned runner.
 - Complete VM and physical-hardware qualification separately.
