@@ -159,7 +159,7 @@ class RevenOverlayImportTests(unittest.TestCase):
             "stable_chrome_milestone": 158,
         }
         sebanc = {"milestone": 158}
-        report = MODULE.build_report(contract, overlay, server, sebanc)
+        report = MODULE.build_report(contract, overlay, server, sebanc, None)
         self.assertFalse(report["reconciliation"]["automatic_promotion"])
         self.assertFalse(report["policy"]["upstream_code_executed"])
 
