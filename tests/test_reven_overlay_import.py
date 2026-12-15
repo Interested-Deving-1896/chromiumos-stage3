@@ -20,6 +20,18 @@ class RevenOverlayImportTests(unittest.TestCase):
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1), "R158")
 
+    def test_stable_release_branch_uses_platform_build_number(self):
+        server = {
+            "stable_chrome_milestone": 158,
+            "version_records": [
+                {"channel": "stable", "version": "16868.39.0"}
+            ],
+        }
+        self.assertEqual(
+            MODULE.release_branch_for_stable(server),
+            "release-R158-16868.B",
+        )
+
     def test_brunch_tag_milestone(self):
         self.assertEqual(
             MODULE.milestone_from_tag("r158-unstable-20261209"), 158
@@ -113,7 +125,7 @@ class RevenOverlayImportTests(unittest.TestCase):
             "stable_chrome_milestone": 161,
         }
         sebanc = {"milestone": 158}
-        report = MODULE.build_report(contract, overlay, server, sebanc)
+        report = MODULE.build_report(contract, overlay, server, sebanc, None)
         self.assertEqual(
             report["reconciliation"]["status"], "review_required"
         )
@@ -131,7 +143,7 @@ class RevenOverlayImportTests(unittest.TestCase):
             "stable_chrome_milestone": 158,
         }
         report = MODULE.build_report(
-            contract, {}, server, {"milestone": 158}
+            contract, {}, server, {"milestone": 158}, None
         )
         self.assertEqual(report["reconciliation"]["status"], "aligned")
         self.assertIn("Stable M158", report["reconciliation"]["reason"])
