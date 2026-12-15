@@ -5,7 +5,7 @@
 Use a hybrid intake and reconciliation pipeline, not a blind merge of two unrelated source trees.
 
 1. Authoritative board source: the public ChromiumOS overlay-reven directory in chromiumos/overlays/board-overlays.
-2. Official release metadata: ChromiumDash's public fetch_serving_builds response, scoped to the reven board. This is release/build metadata; it is not an alternate overlay repository.
+2. Official release metadata: ChromiumDash's public fetch_serving_builds response using the **ChromeOS Flex** device category, scoped to the reven board. The generic `ChromeOS` category does not include the Flex `reven` board, so the category is explicit in the source contract. This is release/build metadata; it is not an alternate overlay repository.
 3. Compatibility reference: sebanc/brunch and the latest release metadata from sebanc/brunch-unstable. Brunch is a downstream framework for generic x86_64 ChromeOS images, not the canonical Reven board overlay.
 
 The import stores an immutable official overlay commit and archive SHA-256. Brunch files are never copied into the official overlay. Instead, the pipeline compares the Brunch release milestone with every available serving-build version record and emits a reviewable reconciliation report. A mismatch stops promotion and requests review; it must not silently downgrade the board or substitute a Brunch framework archive for the overlay.
