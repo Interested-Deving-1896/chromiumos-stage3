@@ -12,6 +12,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -28,9 +29,12 @@ USER_AGENT = "chromiumos-stage3-reven-overlay-intake/1.0"
 
 
 def request_bytes(url: str, *, accept: str = "application/json") -> bytes:
-    request = urllib.request.Request(
-        url, headers={"User-Agent": USER_AGENT, "Accept": accept}
-    )
+    headers = {"User-Agent": USER_AGENT, "Accept": accept}
+    token = os.environ.get("GITHUB_TOKEN")
+    if url.startswith("https://api.github.com/") and token:
+        headers["Authorization"] = f"Bearer {token}"
+        headers["X-GitHub-Api-Version"] = "2022-11-28"
+    request = urllib.request.Request(url, headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(request, timeout=45) as response:
