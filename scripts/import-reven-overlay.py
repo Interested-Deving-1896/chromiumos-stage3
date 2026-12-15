@@ -70,6 +70,12 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
     if isinstance(node, dict):
         if isinstance(node.get("version"), (str, int, float)):
             record = {"path": path, "version": str(node["version"])}
+            chrome_version = node.get("chromeVersion")
+            if isinstance(chrome_version, (str, int, float)):
+                record["chrome_version"] = str(chrome_version)
+                match = re.match(r"^(\d+)\.", str(chrome_version))
+                if match:
+                    record["chrome_milestone"] = int(match.group(1))
             for field in ("board", "model", "channel", "device", "milestone"):
                 if field in node and isinstance(node[field], (str, int, float)):
                     record[field] = str(node[field])
@@ -82,10 +88,14 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
     return records
 
 
-def numeric_platform_milestone(records: list[dict]) -> int | None:
+def numeric_chrome_milestone(records: list[dict]) -> int | None:
+    """Return the browser milestone, never the unrelated platform build number."""
     milestones = []
     for record in records:
-        match = re.match(r"^R?(\d+)(?:[.-]|$)", record["version"], re.IGNORECASE)
+        if isinstance(record.get("chrome_milestone"), int):
+            milestones.append(record["chrome_milestone"])
+            continue
+        match = re.match(r"^R(\d+)(?:-|\.)", record["version"], re.IGNORECASE)
         if match:
             milestones.append(int(match.group(1)))
     return max(milestones) if milestones else None
@@ -198,7 +208,7 @@ def fetch_server_builds(contract: dict) -> dict:
         "payload_preview": json.dumps(payload, sort_keys=True)[:4000],
         "board_found": board is not None,
         "version_records": records,
-        "highest_platform_milestone": numeric_platform_milestone(records),
+        "highest_chrome_milestone": numeric_chrome_milestone(records),
     }
 
 
@@ -232,7 +242,7 @@ def fetch_sebanc_release(contract: dict) -> dict:
 
 
 def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> dict:
-    server_milestone = server["highest_platform_milestone"]
+    server_milestone = server["highest_chrome_milestone"]
     brunch_milestone = sebanc["milestone"]
     if not server["board_found"] or not server["version_records"]:
         status = "source_unavailable"
@@ -248,14 +258,14 @@ def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> d
     elif server_milestone == brunch_milestone:
         status = "aligned"
         reason = (
-            f"Observed serving-build milestone R{server_milestone} matches "
+            f"Observed Chrome milestone M{server_milestone} matches "
             f"Brunch tag milestone r{brunch_milestone}; this is metadata "
             "alignment, not board qualification."
         )
     else:
         status = "review_required"
         reason = (
-            f"Serving-build metadata reports up to R{server_milestone}, while "
+            f"Serving-build metadata reports Chrome milestone M{server_milestone}, while "
             f"the latest Brunch release tag is r{brunch_milestone}; inspect "
             "channel/model records and compatibility before adopting either."
         )
