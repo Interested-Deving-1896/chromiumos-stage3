@@ -37,5 +37,7 @@
     "firmware_operations": false,
     "verified_boot_signing": false,
     "production_rollout": false
-  }
+  },
+  "kernel_repository": "https://chromium.googlesource.com/chromiumos/third_party/kernel",
+  "manifest_repository": "https://chromium.googlesource.com/chromiumos/manifest"
 }
