@@ -49,7 +49,7 @@ jobs:
           path: chromiumos_stage3_*.tar.gz
           if-no-files-found: error
   release:
-    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
     name: Make a ChromiumOS Stage3 release
     permissions:
       contents: write
