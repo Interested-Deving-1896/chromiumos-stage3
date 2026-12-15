@@ -29,9 +29,10 @@ class RevenOverlayImportTests(unittest.TestCase):
         self.assertEqual(MODULE.numeric_platform_milestone(records), 161)
 
     def test_board_key_is_case_insensitive(self):
-        payload = {"builds": {"Reven": {"models": {}}}}
+        payload = {"builds": {"Reven": [{"model-a": {"version": "R161-16917.0.0"}}]}}
         self.assertEqual(
-            MODULE.find_board_payload(payload, "reven"), {"models": {}}
+            MODULE.find_board_payload(payload, "reven"),
+            [{"model-a": {"version": "R161-16917.0.0"}}],
         )
 
     def test_official_overlay_contract_files(self):
