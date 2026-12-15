@@ -178,6 +178,9 @@ def fetch_sebanc_release(contract: dict) -> dict:
             digest = None
     return {
         "repository": source["release_repository"],
+        "source_repository": source["source_repository"],
+        "source_commit": source_commit.get("sha", ""),
+        "source_commit_url": source_commit.get("html_url", ""),
         "tag": release.get("tag_name", ""),
         "published_at": release.get("published_at", ""),
         "milestone": milestone_from_tag(release.get("tag_name", "")),
