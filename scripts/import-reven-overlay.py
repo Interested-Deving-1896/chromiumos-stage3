@@ -85,12 +85,12 @@ def find_board_payload(payload, board: str):
                 return value
         if str(payload.get("board", "")).lower() == board.lower():
             return payload
-        # ChromiumDash has used both keyed maps and arrays under wrapper keys.
-        for key in ("builds", "boards", "devices", "data"):
-            if key in payload:
-                found = find_board_payload(payload[key], board)
-                if found is not None:
-                    return found
+        # ChromiumDash has used nested wrappers as well as keyed maps.
+        # Recurse through all values so wrapper names do not become schema assumptions.
+        for value in payload.values():
+            found = find_board_payload(value, board)
+            if found is not None:
+                return found
         return None
     if isinstance(payload, list):
         matches = [
