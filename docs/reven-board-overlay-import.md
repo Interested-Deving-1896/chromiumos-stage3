@@ -24,7 +24,7 @@ scripts/import-reven-overlay.py performs read-only acquisition:
 - Download only the overlay-reven source archive at that commit, enforce a bounded response size, reject unsafe archive paths, and validate required board contract files (README.md, toolchain.conf, profiles/repo_name, and metadata/layout.conf).
 - Query ChromiumDash for current serving-build metadata, handle keyed and list-shaped payloads, and retain model/channel context on parseable version records rather than guessing a single model/channel.
 - Query the GitHub Releases API for the latest Brunch unstable release metadata and its published SHA-256 digest. The large Brunch release asset itself is not downloaded.
-- Emit intake-report.json and overlay-reven.tar.gz as CI artifacts. The report records the source commit, archive checksum, server versions, Brunch tag/milestone and reconciliation verdict.
+- Emit intake-report.json and overlay-reven.tar.gz as CI artifacts. The report records the source commit, archive checksum, server versions, Brunch tag/milestone and reconciliation verdict. It also includes bounded ChromiumDash payload diagnostics (top-level keys and a 4 KiB preview) to make schema drift inspectable without exposing an unbounded response. Transient HTTP 429/5xx responses receive bounded retries.
 
 The first implementation is report-only. It does not write upstream sources into the repository, commit generated snapshots, or change the Stage3 build input. A later promotion step can consume a reviewed report and pinned archive after source, licensing, dependency and board-build checks pass.
 
