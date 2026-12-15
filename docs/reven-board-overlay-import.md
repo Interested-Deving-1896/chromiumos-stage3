@@ -22,7 +22,7 @@ scripts/import-reven-overlay.py performs read-only acquisition:
 
 - Resolve the immutable refs/heads/main commit from the official board-overlays Git repository.
 - Download only the overlay-reven source archive at that commit, enforce a bounded response size, reject unsafe archive paths, and validate required board contract files (README.md, toolchain.conf, profiles/repo_name, and metadata/layout.conf).
-- Query ChromiumDash for current serving-build metadata and retain all parseable version records rather than guessing a single model/channel.
+- Query ChromiumDash for current serving-build metadata, handle keyed and list-shaped payloads, and retain model/channel context on parseable version records rather than guessing a single model/channel.
 - Query the GitHub Releases API for the latest Brunch unstable release metadata and its published SHA-256 digest. The large Brunch release asset itself is not downloaded.
 - Emit intake-report.json and overlay-reven.tar.gz as CI artifacts. The report records the source commit, archive checksum, server versions, Brunch tag/milestone and reconciliation verdict.
 
@@ -32,7 +32,7 @@ The first implementation is report-only. It does not write upstream sources into
 
 The offline unit tests cover source-version extraction, case-insensitive board selection, the current upstream Reven overlay layout (`README.md`, `toolchain.conf`, `profiles/base/parent`, and `metadata/layout.conf`), and release-drift fail-closed behavior. The importer does not require the legacy `profiles/repo_name` marker, which is absent from the current upstream Reven tree. The workflow runs those tests and then performs live read-only intake on pull requests and pushes to this feature branch.
 
-A successful intake proves only that the public metadata and overlay archive were retrievable and structurally inspectable. It does not prove that reven packages compile, that the ChromeOS image boots, or that graphics, audio, networking, suspend/resume, TPM, verified boot, recovery, updates or physical hardware work.
+A successful intake requires the official overlay archive, a parseable Reven serving-build record, and Brunch metadata to be retrievable; a source-unavailable result is emitted as a failed workflow with its diagnostic report. A successful intake proves only that the public metadata and overlay archive were retrievable and structurally inspectable. It does not prove that reven packages compile, that the ChromeOS image boots, or that graphics, audio, networking, suspend/resume, TPM, verified boot, recovery, updates or physical hardware work.
 
 Required before promotion:
 
