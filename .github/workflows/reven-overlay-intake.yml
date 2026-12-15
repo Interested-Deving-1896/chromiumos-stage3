@@ -44,6 +44,8 @@ jobs:
       - name: Run offline tests
         run: python -m unittest discover -s tests -p 'test_reven_overlay_import.py' -v
       - name: Fetch and reconcile public sources (read-only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/import-reven-overlay.py --output-dir artifacts/reven-overlay-intake
       - name: Upload intake report and official overlay snapshot
         if: always()
