@@ -25,7 +25,7 @@
     "chromiumos_serving_builds": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "payload_shape", "top_level_keys", "builds_keys", "payload_preview", "board_found", "version_records"],
+      "required": ["source", "payload_shape", "top_level_keys", "builds_keys", "payload_preview", "board_found", "version_records", "stable_chrome_milestone"],
       "properties": {
         "source": {"type": "string", "format": "uri"},
         "payload_shape": {"type": "string"},
