@@ -101,7 +101,7 @@ def validate_overlay_files(names: list[str]) -> bool:
     required_suffixes = (
         "README.md",
         "toolchain.conf",
-        "profiles/repo_name",
+        "profiles/base/parent",
         "metadata/layout.conf",
     )
     return all(
@@ -133,7 +133,7 @@ def fetch_official_overlay(contract: dict, output_dir: Path) -> dict:
     valid = validate_overlay_files(names)
     if not valid:
         raise ValueError(
-            "official reven overlay is missing required board contract files"
+            "official reven overlay is missing required files: README.md, toolchain.conf, profiles/base/parent, metadata/layout.conf"
         )
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "overlay-reven.tar.gz").write_bytes(archive)
