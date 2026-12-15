@@ -133,7 +133,7 @@ class RevenOverlayImportTests(unittest.TestCase):
         server = {
             "board_found": True,
             "version_records": [{"path": "$", "version": "R158-1.0.0"}],
-            "highest_chrome_milestone": 158,
+            "stable_chrome_milestone": 158,
         }
         sebanc = {"milestone": 158}
         report = MODULE.build_report(contract, overlay, server, sebanc)
