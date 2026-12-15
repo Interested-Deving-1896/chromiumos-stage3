@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path, PurePosixPath
@@ -30,11 +31,20 @@ def request_bytes(url: str, *, accept: str = "application/json") -> bytes:
     request = urllib.request.Request(
         url, headers={"User-Agent": USER_AGENT, "Accept": accept}
     )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        data = response.read(MAX_RESPONSE_BYTES + 1)
-    if len(data) > MAX_RESPONSE_BYTES:
-        raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
-    return data
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=45) as response:
+                data = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(data) > MAX_RESPONSE_BYTES:
+                raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
+            return data
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            retry_after = error.headers.get("Retry-After")
+            delay = int(retry_after) if retry_after and retry_after.isdigit() else 2 ** attempt
+            time.sleep(min(delay, 15))
+    raise RuntimeError(f"unreachable retry state for {url}")
 
 
 def request_json(url: str) -> dict:
@@ -180,6 +190,7 @@ def fetch_server_builds(contract: dict) -> dict:
         "source": source["url"],
         "payload_shape": type(payload).__name__,
         "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
+        "payload_preview": json.dumps(payload, sort_keys=True)[:4000],
         "board_found": board is not None,
         "version_records": records,
         "highest_platform_milestone": numeric_platform_milestone(records),
