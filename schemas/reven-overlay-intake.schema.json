@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interested-deving-1896.github.io/chromiumos-stage3/schemas/reven-overlay-intake.schema.json",
+  "title": "ChromiumOS Stage3 Reven Overlay Intake Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "board", "observed_at", "official_overlay", "chromiumos_serving_builds", "sebanc_compatibility", "reconciliation", "policy"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "board": {"const": "reven"},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "official_overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "ref", "commit", "archive_sha256", "files"],
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "ref": {"type": "string"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "archive_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "files": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "required_contract_files_present": {"type": "boolean"}
+      }
+    },
+    "chromiumos_serving_builds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "board_found", "version_records"],
+      "properties": {
+        "source": {"type": "string", "format": "uri"},
+        "board_found": {"type": "boolean"},
+        "version_records": {"type": "array", "items": {"type": "object"}},
+        "highest_platform_milestone": {"type": ["integer", "null"]}
+      }
+    },
+    "sebanc_compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "published_at", "milestone", "asset_name", "asset_sha256"],
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "tag": {"type": "string"},
+        "published_at": {"type": "string"},
+        "milestone": {"type": ["integer", "null"]},
+        "asset_name": {"type": ["string", "null"]},
+        "asset_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason", "automatic_promotion"],
+      "properties": {
+        "status": {"enum": ["aligned", "review_required", "source_unavailable"]},
+        "reason": {"type": "string"},
+        "automatic_promotion": {"const": false}
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metadata_only", "upstream_code_executed", "device_or_firmware_mutated"],
+      "properties": {
+        "metadata_only": {"const": false},
+        "upstream_code_executed": {"const": false},
+        "device_or_firmware_mutated": {"const": false}
+      }
+    }
+  }
+}
