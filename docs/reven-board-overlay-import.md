@@ -30,7 +30,7 @@ The first implementation is report-only. It does not write upstream sources into
 
 ## Validation and release gates
 
-The offline unit tests cover source-version extraction, case-insensitive board selection, overlay contract checks, and release-drift fail-closed behavior. The workflow runs those tests and then performs live read-only intake on pull requests and pushes to this feature branch.
+The offline unit tests cover source-version extraction, case-insensitive board selection, the current upstream Reven overlay layout (`README.md`, `toolchain.conf`, `profiles/base/parent`, and `metadata/layout.conf`), and release-drift fail-closed behavior. The importer does not require the legacy `profiles/repo_name` marker, which is absent from the current upstream Reven tree. The workflow runs those tests and then performs live read-only intake on pull requests and pushes to this feature branch.
 
 A successful intake proves only that the public metadata and overlay archive were retrievable and structurally inspectable. It does not prove that reven packages compile, that the ChromeOS image boots, or that graphics, audio, networking, suspend/resume, TPM, verified boot, recovery, updates or physical hardware work.
 
