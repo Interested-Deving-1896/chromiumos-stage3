@@ -9,7 +9,7 @@
     "role": "authoritative_board_overlay"
   },
   "chromiumos_serving_builds": {
-    "url": "https://chromiumdash.appspot.com/cros/fetch_serving_builds?deviceCategory=ChromeOS",
+    "url": "https://chromiumdash.appspot.com/cros/fetch_serving_builds?deviceCategory=ChromeOS%20Flex",
     "board_key": "reven",
     "role": "official_release_metadata_only"
   },
