@@ -180,6 +180,58 @@ def git_remote_head(repository: str, ref: str) -> str:
     return rows[0][0]
 
 
+def git_remote_matching_refs(repository: str, ref_prefix: str) -> list[dict]:
+    result = subprocess.run(
+        ["git", "ls-remote", "--heads", repository, ref_prefix + "*"],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    refs = []
+    for line in result.stdout.splitlines():
+        fields = line.split()
+        if len(fields) == 2 and re.fullmatch(r"[0-9a-f]{40}", fields[0]):
+            refs.append({"commit": fields[0], "ref": fields[1]})
+    return sorted(refs, key=lambda item: item["ref"])
+
+
+def release_branch_for_stable(server: dict) -> str:
+    stable = next(
+        (record for record in server["version_records"]
+         if record.get("channel") == "stable"),
+        None,
+    )
+    if stable is None or server.get("stable_chrome_milestone") is None:
+        raise ValueError("cannot derive a release branch without a Stable serving record")
+    platform_match = re.match(r"^(\\d+)\\.", stable["version"])
+    if not platform_match:
+        raise ValueError(f"unrecognized Stable platform version: {stable['version']}")
+    return (
+        f"release-R{server['stable_chrome_milestone']}-"
+        f"{platform_match.group(1)}.B"
+    )
+
+
+def verify_release_branch(contract: dict, server: dict) -> dict:
+    branch = release_branch_for_stable(server)
+    ref = f"refs/heads/{branch}"
+    kernel_refs = git_remote_matching_refs(contract["kernel_repository"], ref)
+    if not kernel_refs:
+        raise ValueError(f"kernel repository has no matching refs for {branch}")
+    manifest_commit = git_remote_head(contract["manifest_repository"], ref)
+    overlay_commit = git_remote_head(
+        contract["official_overlay"]["repository"], ref
+    )
+    return {
+        "branch": branch,
+        "stable_platform_version": next(
+            record["version"] for record in server["version_records"]
+            if record.get("channel") == "stable"
+        ),
+        "kernel_refs": kernel_refs,
+        "manifest_commit": manifest_commit,
+        "board_overlay_commit": overlay_commit,
+    }
+
+
 def fetch_official_overlay(contract: dict, output_dir: Path) -> dict:
     source = contract["official_overlay"]
     commit = git_remote_head(source["repository"], source["ref"])
@@ -256,7 +308,7 @@ def fetch_sebanc_release(contract: dict) -> dict:
     }
 
 
-def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> dict:
+def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict, build_target: dict | None) -> dict:
     server_milestone = server["stable_chrome_milestone"]
     brunch_milestone = sebanc["milestone"]
     if not server["board_found"] or not server["version_records"]:
@@ -306,6 +358,7 @@ def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> d
         "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "official_overlay": overlay,
         "chromiumos_serving_builds": server,
+        "build_target": build_target,
         "sebanc_compatibility": sebanc,
         "reconciliation": {
             "status": status,
@@ -332,7 +385,11 @@ def main() -> int:
         overlay = fetch_official_overlay(contract, args.output_dir)
         server = fetch_server_builds(contract)
         sebanc = fetch_sebanc_release(contract)
-        report = build_report(contract, overlay, server, sebanc)
+        build_target = (
+            verify_release_branch(contract, server)
+            if server.get("stable_chrome_milestone") is not None else None
+        )
+        report = build_report(contract, overlay, server, sebanc, build_target)
     except (
         OSError, ValueError, KeyError, urllib.error.URLError,
         subprocess.SubprocessError, json.JSONDecodeError,
