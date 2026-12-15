@@ -59,6 +59,11 @@ class RevenOverlayImportTests(unittest.TestCase):
             [root_payload[1]],
         )
 
+    def test_board_lookup_recurses_through_unknown_wrappers(self):
+        board = {"stable": {"model-a": {"version": "R161-16917.0.0"}}}
+        payload = {"builds": {"ChromeOS": {"serving": {"reven": board}}}}
+        self.assertEqual(MODULE.find_board_payload(payload, "reven"), board)
+
     def test_version_records_preserve_model_and_channel(self):
         records = MODULE.collect_version_records([
             {"board": "reven", "model": "model-a", "channel": "stable",
