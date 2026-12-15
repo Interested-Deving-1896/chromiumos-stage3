@@ -79,6 +79,17 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
             for field in ("board", "model", "channel", "device", "milestone"):
                 if field in node and isinstance(node[field], (str, int, float)):
                     record[field] = str(node[field])
+            channel_match = re.search(r"\\.serving(Stable|Beta|Dev|Canary|Ltc|Ltr)$", path)
+            if channel_match and "channel" not in record:
+                record["channel"] = channel_match.group(1).lower()
+            path_parts = path.split(".")
+            if "model" not in record and len(path_parts) >= 3:
+                serving_index = next(
+                    (i for i, part in enumerate(path_parts) if part.startswith("serving")),
+                    None,
+                )
+                if serving_index is not None and serving_index >= 2 and path_parts[serving_index - 2] == "models":
+                    record["model"] = path_parts[serving_index - 1]
             records.append(record)
         for key, value in node.items():
             records.extend(collect_version_records(value, f"{path}.{key}"))
@@ -208,7 +219,11 @@ def fetch_server_builds(contract: dict) -> dict:
         "payload_preview": json.dumps(payload, sort_keys=True)[:4000],
         "board_found": board is not None,
         "version_records": records,
-        "highest_chrome_milestone": numeric_chrome_milestone(records),
+        "stable_chrome_milestone": max(
+            (record["chrome_milestone"] for record in records
+             if record.get("channel") == "stable" and isinstance(record.get("chrome_milestone"), int)),
+            default=None,
+        ),
     }
 
 
@@ -242,7 +257,7 @@ def fetch_sebanc_release(contract: dict) -> dict:
 
 
 def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> dict:
-    server_milestone = server["highest_chrome_milestone"]
+    server_milestone = server["stable_chrome_milestone"]
     brunch_milestone = sebanc["milestone"]
     if not server["board_found"] or not server["version_records"]:
         status = "source_unavailable"
@@ -252,15 +267,31 @@ def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> d
     elif server_milestone is None or brunch_milestone is None:
         status = "review_required"
         reason = (
-            "Could not normalize both platform and Brunch milestones; "
+            "Could not normalize the Stable Chrome milestone and Brunch milestone; "
             "human reconciliation is required."
         )
     elif server_milestone == brunch_milestone:
         status = "aligned"
+        channels = {}
+        for record in server["version_records"]:
+            channel = record.get("channel")
+            milestone = record.get("chrome_milestone")
+            if channel and isinstance(milestone, int):
+                channels[channel] = max(channels.get(channel, 0), milestone)
+        newer = [
+            f"{channel.title()} M{milestone}"
+            for channel, milestone in sorted(channels.items())
+            if channel != "stable" and milestone > server_milestone
+        ]
+        newer_note = (
+            " Other channels are newer (" + ", ".join(newer)
+            + ") and are not covered by this Stable comparison."
+            if newer else ""
+        )
         reason = (
-            f"Observed Chrome milestone M{server_milestone} matches "
-            f"Brunch tag milestone r{brunch_milestone}; this is metadata "
-            "alignment, not board qualification."
+            f"ChromeOS Flex Stable M{server_milestone} matches Brunch tag "
+            f"milestone r{brunch_milestone}; this is Stable-channel metadata "
+            f"alignment only, not board qualification.{newer_note}"
         )
     else:
         status = "review_required"
