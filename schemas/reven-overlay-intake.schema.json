@@ -25,11 +25,12 @@
     "chromiumos_serving_builds": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "payload_shape", "top_level_keys", "board_found", "version_records"],
+      "required": ["source", "payload_shape", "top_level_keys", "payload_preview", "board_found", "version_records"],
       "properties": {
         "source": {"type": "string", "format": "uri"},
         "payload_shape": {"type": "string"},
         "top_level_keys": {"type": "array", "items": {"type": "string"}},
+        "payload_preview": {"type": "string", "maxLength": 4000},
         "board_found": {"type": "boolean"},
         "version_records": {"type": "array", "items": {"type": "object"}},
         "highest_platform_milestone": {"type": ["integer", "null"]}
