@@ -43,6 +43,31 @@ class RevenOverlayImportTests(unittest.TestCase):
         self.assertTrue(MODULE.validate_overlay_files(files))
         self.assertFalse(MODULE.validate_overlay_files([name for name in files if not name.endswith("profiles/base/parent")]))
 
+    def test_board_lookup_supports_root_and_wrapped_arrays(self):
+        root_payload = [
+            {"board": "other", "model": "x", "version": "R159-1.0.0"},
+            {"board": "Reven", "model": "model-a", "channel": "stable",
+             "version": "R161-16917.0.0"},
+        ]
+        self.assertEqual(
+            MODULE.find_board_payload(root_payload, "reven"),
+            [root_payload[1]],
+        )
+        wrapped_payload = {"builds": root_payload}
+        self.assertEqual(
+            MODULE.find_board_payload(wrapped_payload, "reven"),
+            [root_payload[1]],
+        )
+
+    def test_version_records_preserve_model_and_channel(self):
+        records = MODULE.collect_version_records([
+            {"board": "reven", "model": "model-a", "channel": "stable",
+             "version": "R161-16917.0.0"}
+        ])
+        self.assertEqual(records[0]["board"], "reven")
+        self.assertEqual(records[0]["model"], "model-a")
+        self.assertEqual(records[0]["channel"], "stable")
+
     def test_reconciliation_flags_release_drift(self):
         contract = {"board": "reven"}
         overlay = {"commit": "a" * 40}
