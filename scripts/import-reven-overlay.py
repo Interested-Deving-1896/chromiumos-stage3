@@ -201,7 +201,7 @@ def release_branch_for_stable(server: dict) -> str:
     )
     if stable is None or server.get("stable_chrome_milestone") is None:
         raise ValueError("cannot derive a release branch without a Stable serving record")
-    platform_match = re.match(r"^(\\d+)\\.", stable["version"])
+    platform_match = re.match(r"^(\d+)\.", stable["version"])
     if not platform_match:
         raise ValueError(f"unrecognized Stable platform version: {stable['version']}")
     return (
