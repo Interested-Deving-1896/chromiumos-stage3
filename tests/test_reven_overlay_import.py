@@ -26,7 +26,25 @@ class RevenOverlayImportTests(unittest.TestCase):
         }
         records = MODULE.collect_version_records(board)
         self.assertEqual(len(records), 2)
-        self.assertEqual(MODULE.numeric_platform_milestone(records), 161)
+        self.assertEqual(MODULE.numeric_chrome_milestone(records), 161)
+
+    def test_chrome_milestone_comes_from_chrome_version(self):
+        records = MODULE.collect_version_records({
+            "models": {
+                "model-a": {
+                    "servingStable": {
+                        "chromeVersion": "160.0.8195.17",
+                        "version": "16905.10.0",
+                    }
+                }
+            }
+        })
+        self.assertEqual(records[0]["version"], "16905.10.0")
+        self.assertEqual(records[0]["chrome_milestone"], 160)
+        self.assertEqual(MODULE.numeric_chrome_milestone(records), 160)
+        self.assertIsNone(
+            MODULE.numeric_chrome_milestone([{"version": "16905.10.0"}])
+        )
 
     def test_board_key_is_case_insensitive(self):
         payload = {"builds": {"Reven": [{"model-a": {"version": "R161-16917.0.0"}}]}}
@@ -79,7 +97,7 @@ class RevenOverlayImportTests(unittest.TestCase):
         server = {
             "board_found": True,
             "version_records": [{"path": "$", "version": "R161-16917.0.0"}],
-            "highest_platform_milestone": 161,
+            "highest_chrome_milestone": 161,
         }
         sebanc = {"milestone": 158}
         report = MODULE.build_report(contract, overlay, server, sebanc)
