@@ -35,13 +35,13 @@ class RevenOverlayImportTests(unittest.TestCase):
             [{"model-a": {"version": "R161-16917.0.0"}}],
         )
 
-    def test_official_overlay_contract_files(self):
+    def test_current_official_overlay_contract_files(self):
         files = [
-            "README.md", "toolchain.conf", "profiles/repo_name",
-            "metadata/layout.conf",
+            "overlay-reven/README.md", "overlay-reven/toolchain.conf", "overlay-reven/profiles/base/parent",
+            "overlay-reven/metadata/layout.conf",
         ]
         self.assertTrue(MODULE.validate_overlay_files(files))
-        self.assertFalse(MODULE.validate_overlay_files(files[:-1]))
+        self.assertFalse(MODULE.validate_overlay_files([name for name in files if not name.endswith("profiles/base/parent")]))
 
     def test_reconciliation_flags_release_drift(self):
         contract = {"board": "reven"}
