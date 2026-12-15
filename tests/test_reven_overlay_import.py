@@ -41,6 +41,8 @@ class RevenOverlayImportTests(unittest.TestCase):
         })
         self.assertEqual(records[0]["version"], "16905.10.0")
         self.assertEqual(records[0]["chrome_milestone"], 160)
+        self.assertEqual(records[0]["channel"], "stable")
+        self.assertEqual(records[0]["model"], "model-a")
         self.assertEqual(MODULE.numeric_chrome_milestone(records), 160)
         self.assertIsNone(
             MODULE.numeric_chrome_milestone([{"version": "16905.10.0"}])
@@ -97,7 +99,7 @@ class RevenOverlayImportTests(unittest.TestCase):
         server = {
             "board_found": True,
             "version_records": [{"path": "$", "version": "R161-16917.0.0"}],
-            "highest_chrome_milestone": 161,
+            "stable_chrome_milestone": 161,
         }
         sebanc = {"milestone": 158}
         report = MODULE.build_report(contract, overlay, server, sebanc)
@@ -105,6 +107,25 @@ class RevenOverlayImportTests(unittest.TestCase):
             report["reconciliation"]["status"], "review_required"
         )
         self.assertFalse(report["reconciliation"]["automatic_promotion"])
+
+    def test_stable_reconciliation_does_not_use_newer_channels(self):
+        contract = {"board": "reven"}
+        server = {
+            "board_found": True,
+            "version_records": [
+                {"channel": "stable", "chrome_milestone": 158, "version": "16868.39.0"},
+                {"channel": "beta", "chrome_milestone": 160, "version": "16905.10.0"},
+                {"channel": "dev", "chrome_milestone": 161, "version": "16916.0.0"},
+            ],
+            "stable_chrome_milestone": 158,
+        }
+        report = MODULE.build_report(
+            contract, {}, server, {"milestone": 158}
+        )
+        self.assertEqual(report["reconciliation"]["status"], "aligned")
+        self.assertIn("Stable M158", report["reconciliation"]["reason"])
+        self.assertIn("Beta M160", report["reconciliation"]["reason"])
+        self.assertIn("Dev M161", report["reconciliation"]["reason"])
 
     def test_no_automatic_promotion(self):
         contract = {"board": "reven"}
