@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Read-only, reproducible intake for the ChromiumOS Stage3 reven board overlay.
+
+The official ChromiumOS board overlay is the only source of board-overlay files.
+Brunch is sampled as a compatibility reference; its framework files are never
+merged into the board overlay. ChromiumDash is queried for serving-build metadata
+only. No recovery images or release binaries are downloaded or executed.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tarfile
+import urllib.error
+import urllib.request
+from pathlib import Path, PurePosixPath
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACT = ROOT / "integrations/reven-overlay-import.json"
+MAX_RESPONSE_BYTES = 128 * 1024 * 1024
+USER_AGENT = "chromiumos-stage3-reven-overlay-intake/1.0"
+
+
+def request_bytes(url: str, *, accept: str = "application/json") -> bytes:
+    request = urllib.request.Request(
+        url, headers={"User-Agent": USER_AGENT, "Accept": accept}
+    )
+    with urllib.request.urlopen(request, timeout=45) as response:
+        data = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(data) > MAX_RESPONSE_BYTES:
+        raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes: {url}")
+    return data
+
+
+def request_json(url: str) -> dict:
+    return json.loads(request_bytes(url).decode("utf-8"))
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def milestone_from_tag(tag: str) -> int | None:
+    match = re.search(r"(?:^|[^a-z])r(\d+)(?:[^0-9]|$)", tag, re.IGNORECASE)
+    return int(match.group(1)) if match else None
+
+
+def collect_version_records(node, path: str = "$") -> list[dict]:
+    """Collect version leaves without assuming one channel/model is canonical."""
+    records: list[dict] = []
+    if isinstance(node, dict):
+        if isinstance(node.get("version"), (str, int, float)):
+            records.append({"path": path, "version": str(node["version"])})
+        for key, value in node.items():
+            records.extend(collect_version_records(value, f"{path}.{key}"))
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            records.extend(collect_version_records(value, f"{path}[{index}]"))
+    return records
+
+
+def numeric_platform_milestone(records: list[dict]) -> int | None:
+    milestones = []
+    for record in records:
+        match = re.match(r"^R?(\d+)(?:\.|$)", record["version"], re.IGNORECASE)
+        if match:
+            milestones.append(int(match.group(1)))
+    return max(milestones) if milestones else None
+
+
+def find_board_payload(payload: dict, board: str) -> dict | None:
+    builds = payload.get("builds", payload)
+    if not isinstance(builds, dict):
+        return None
+    for key, value in builds.items():
+        if key.lower() == board.lower() and isinstance(value, dict):
+            return value
+    return None
+
+
+def list_archive_members(data: bytes) -> list[str]:
+    import io
+
+    names: list[str] = []
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
+        for member in archive.getmembers():
+            name = PurePosixPath(member.name)
+            if name.is_absolute() or ".." in name.parts:
+                raise ValueError(f"unsafe path in upstream archive: {member.name}")
+            if member.isfile():
+                names.append(str(name))
+    return sorted(names)
+
+
+def validate_overlay_files(names: list[str]) -> bool:
+    required_suffixes = (
+        "README.md",
+        "toolchain.conf",
+        "profiles/repo_name",
+        "metadata/layout.conf",
+    )
+    return all(
+        any(name == suffix or name.endswith("/" + suffix) for name in names)
+        for suffix in required_suffixes
+    )
+
+
+def git_remote_head(repository: str, ref: str) -> str:
+    result = subprocess.run(
+        ["git", "ls-remote", repository, ref],
+        check=True, capture_output=True, text=True, timeout=60,
+    )
+    rows = [line.split() for line in result.stdout.splitlines() if line.strip()]
+    if not rows or not re.fullmatch(r"[0-9a-f]{40}", rows[0][0]):
+        raise ValueError(f"could not resolve immutable source commit for {ref}")
+    return rows[0][0]
+
+
+def fetch_official_overlay(contract: dict, output_dir: Path) -> dict:
+    source = contract["official_overlay"]
+    commit = git_remote_head(source["repository"], source["ref"])
+    archive_url = (
+        source["repository"].rstrip("/")
+        + "/+archive/" + commit + "/" + source["path"] + ".tar.gz"
+    )
+    archive = request_bytes(archive_url, accept="application/gzip")
+    names = list_archive_members(archive)
+    valid = validate_overlay_files(names)
+    if not valid:
+        raise ValueError(
+            "official reven overlay is missing required board contract files"
+        )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "overlay-reven.tar.gz").write_bytes(archive)
+    return {
+        "repository": source["repository"],
+        "ref": source["ref"],
+        "commit": commit,
+        "archive_sha256": sha256(archive),
+        "files": names,
+        "required_contract_files_present": valid,
+    }
+
+
+def fetch_server_builds(contract: dict) -> dict:
+    source = contract["chromiumos_serving_builds"]
+    payload = request_json(source["url"])
+    board = find_board_payload(payload, source["board_key"])
+    records = collect_version_records(board) if board is not None else []
+    return {
+        "source": source["url"],
+        "board_found": board is not None,
+        "version_records": records,
+        "highest_platform_milestone": numeric_platform_milestone(records),
+    }
+
+
+def fetch_sebanc_release(contract: dict) -> dict:
+    source = contract["sebanc_compatibility"]
+    release = request_json(source["release_api"])
+    assets = release.get("assets", [])
+    asset = next(
+        (item for item in assets if item.get("name", "").endswith(".tar.gz")),
+        None,
+    )
+    digest = None
+    if asset:
+        digest = asset.get("digest")
+        if digest and digest.startswith("sha256:"):
+            digest = digest.split(":", 1)[1]
+        else:
+            digest = None
+    return {
+        "repository": source["release_repository"],
+        "tag": release.get("tag_name", ""),
+        "published_at": release.get("published_at", ""),
+        "milestone": milestone_from_tag(release.get("tag_name", "")),
+        "asset_name": asset.get("name") if asset else None,
+        "asset_sha256": digest,
+    }
+
+
+def build_report(contract: dict, overlay: dict, server: dict, sebanc: dict) -> dict:
+    server_milestone = server["highest_platform_milestone"]
+    brunch_milestone = sebanc["milestone"]
+    if not server["board_found"] or not server["version_records"]:
+        status = "source_unavailable"
+        reason = (
+            "ChromiumDash did not return a parseable reven serving-build record."
+        )
+    elif server_milestone is None or brunch_milestone is None:
+        status = "review_required"
+        reason = (
+            "Could not normalize both platform and Brunch milestones; "
+            "human reconciliation is required."
+        )
+    elif server_milestone == brunch_milestone:
+        status = "aligned"
+        reason = (
+            f"Observed serving-build milestone R{server_milestone} matches "
+            f"Brunch tag milestone r{brunch_milestone}; this is metadata "
+            "alignment, not board qualification."
+        )
+    else:
+        status = "review_required"
+        reason = (
+            f"Serving-build metadata reports up to R{server_milestone}, while "
+            f"the latest Brunch release tag is r{brunch_milestone}; inspect "
+            "channel/model records and compatibility before adopting either."
+        )
+    return {
+        "schema_version": 1,
+        "board": contract["board"],
+        "observed_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "official_overlay": overlay,
+        "chromiumos_serving_builds": server,
+        "sebanc_compatibility": sebanc,
+        "reconciliation": {
+            "status": status,
+            "reason": reason,
+            "automatic_promotion": False,
+        },
+        "policy": {
+            "metadata_only": False,
+            "upstream_code_executed": False,
+            "device_or_firmware_mutated": False,
+        },
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir", type=Path, default=Path("reven-overlay-intake")
+    )
+    args = parser.parse_args()
+    contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        overlay = fetch_official_overlay(contract, args.output_dir)
+        server = fetch_server_builds(contract)
+        sebanc = fetch_sebanc_release(contract)
+        report = build_report(contract, overlay, server, sebanc)
+    except (
+        OSError, ValueError, KeyError, urllib.error.URLError,
+        subprocess.SubprocessError, json.JSONDecodeError,
+    ) as error:
+        print(f"Reven overlay intake failed closed: {error}", file=sys.stderr)
+        return 2
+    (args.output_dir / "intake-report.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
