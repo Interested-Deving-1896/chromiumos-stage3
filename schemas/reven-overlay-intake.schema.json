@@ -36,7 +36,7 @@
     "sebanc_compatibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["repository", "tag", "published_at", "milestone", "asset_name", "asset_sha256"],
+      "required": ["repository", "source_repository", "source_commit", "source_commit_url", "tag", "published_at", "milestone", "asset_name", "asset_sha256"],
       "properties": {
         "repository": {"type": "string", "format": "uri"},
         "tag": {"type": "string"},
