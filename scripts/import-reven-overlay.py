@@ -67,7 +67,7 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
 def numeric_platform_milestone(records: list[dict]) -> int | None:
     milestones = []
     for record in records:
-        match = re.match(r"^R?(\d+)(?:\.|$)", record["version"], re.IGNORECASE)
+        match = re.match(r"^R?(\d+)(?:[.-]|$)", record["version"], re.IGNORECASE)
         if match:
             milestones.append(int(match.group(1)))
     return max(milestones) if milestones else None
