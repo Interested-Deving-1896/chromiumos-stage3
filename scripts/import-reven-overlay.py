@@ -55,7 +55,11 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
     records: list[dict] = []
     if isinstance(node, dict):
         if isinstance(node.get("version"), (str, int, float)):
-            records.append({"path": path, "version": str(node["version"])})
+            record = {"path": path, "version": str(node["version"])}
+            for field in ("board", "model", "channel", "device", "milestone"):
+                if field in node and isinstance(node[field], (str, int, float)):
+                    record[field] = str(node[field])
+            records.append(record)
         for key, value in node.items():
             records.extend(collect_version_records(value, f"{path}.{key}"))
     elif isinstance(node, list):
@@ -73,13 +77,33 @@ def numeric_platform_milestone(records: list[dict]) -> int | None:
     return max(milestones) if milestones else None
 
 
-def find_board_payload(payload: dict, board: str) -> dict | list | None:
-    builds = payload.get("builds", payload)
-    if not isinstance(builds, dict):
+def find_board_payload(payload, board: str):
+    """Find a board in both keyed maps and list-shaped ChromiumDash payloads."""
+    if isinstance(payload, dict):
+        for key, value in payload.items():
+            if key.lower() == board.lower() and isinstance(value, (dict, list)):
+                return value
+        if str(payload.get("board", "")).lower() == board.lower():
+            return payload
+        # ChromiumDash has used both keyed maps and arrays under wrapper keys.
+        for key in ("builds", "boards", "devices", "data"):
+            if key in payload:
+                found = find_board_payload(payload[key], board)
+                if found is not None:
+                    return found
         return None
-    for key, value in builds.items():
-        if key.lower() == board.lower() and isinstance(value, (dict, list)):
-            return value
+    if isinstance(payload, list):
+        matches = [
+            item for item in payload
+            if isinstance(item, dict)
+            and str(item.get("board", "")).lower() == board.lower()
+        ]
+        if matches:
+            return matches
+        for item in payload:
+            found = find_board_payload(item, board)
+            if found is not None:
+                return found
     return None
 
 
@@ -154,6 +178,8 @@ def fetch_server_builds(contract: dict) -> dict:
     records = collect_version_records(board) if board is not None else []
     return {
         "source": source["url"],
+        "payload_shape": type(payload).__name__,
+        "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
         "board_found": board is not None,
         "version_records": records,
         "highest_platform_milestone": numeric_platform_milestone(records),
@@ -261,6 +287,8 @@ def main() -> int:
         encoding="utf-8",
     )
     print(json.dumps(report, indent=2, sort_keys=True))
+    if report["reconciliation"]["status"] == "source_unavailable":
+        return 3
     return 0
 
 
