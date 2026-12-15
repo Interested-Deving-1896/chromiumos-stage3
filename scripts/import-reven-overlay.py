@@ -79,7 +79,7 @@ def collect_version_records(node, path: str = "$") -> list[dict]:
             for field in ("board", "model", "channel", "device", "milestone"):
                 if field in node and isinstance(node[field], (str, int, float)):
                     record[field] = str(node[field])
-            channel_match = re.search(r"\\.serving(Stable|Beta|Dev|Canary|Ltc|Ltr)$", path)
+            channel_match = re.search(r"\.serving(Stable|Beta|Dev|Canary|Ltc|Ltr)$", path)
             if channel_match and "channel" not in record:
                 record["channel"] = channel_match.group(1).lower()
             path_parts = path.split(".")
