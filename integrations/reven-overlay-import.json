@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "board": "reven",
+  "architecture": "amd64",
+  "official_overlay": {
+    "repository": "https://chromium.googlesource.com/chromiumos/overlays/board-overlays",
+    "ref": "refs/heads/main",
+    "path": "overlay-reven",
+    "role": "authoritative_board_overlay"
+  },
+  "chromiumos_serving_builds": {
+    "url": "https://chromiumdash.appspot.com/cros/fetch_serving_builds?deviceCategory=ChromeOS",
+    "board_key": "reven",
+    "role": "official_release_metadata_only"
+  },
+  "sebanc_compatibility": {
+    "source_repository": "https://github.com/sebanc/brunch",
+    "release_repository": "https://github.com/sebanc/brunch-unstable",
+    "release_api": "https://api.github.com/repos/sebanc/brunch-unstable/releases/latest",
+    "role": "downstream_compatibility_reference_only",
+    "merge_policy": "never_merge_framework_files_into_the_official_board_overlay"
+  },
+  "reconciliation": {
+    "mode": "report_only",
+    "require_immutable_source_commit": true,
+    "require_archive_sha256": true,
+    "compare_chromeos_milestone": true,
+    "automatic_promotion": false,
+    "automatic_build": false,
+    "automatic_release": false
+  },
+  "safety": {
+    "download_recovery_images": false,
+    "download_brunch_release_binaries": false,
+    "execute_upstream_ebuilds_or_scripts": false,
+    "device_operations": false,
+    "firmware_operations": false,
+    "verified_boot_signing": false,
+    "production_rollout": false
+  }
+}
