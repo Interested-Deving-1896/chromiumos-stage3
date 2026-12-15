@@ -1,4 +1,5 @@
 import importlib.util
+import re
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,16 @@ SPEC.loader.exec_module(MODULE)
 
 
 class RevenOverlayImportTests(unittest.TestCase):
+    def test_builder_pin_tracks_verified_flex_stable(self):
+        build_script = Path(__file__).resolve().parents[1] / "build.sh"
+        match = re.search(
+            r"^chromiumos_short_version=(R\\d+)$",
+            build_script.read_text(encoding="utf-8"),
+            re.MULTILINE,
+        )
+        self.assertIsNotNone(match)
+        self.assertEqual(match.group(1), "R158")
+
     def test_brunch_tag_milestone(self):
         self.assertEqual(
             MODULE.milestone_from_tag("r158-unstable-20261209"), 158
