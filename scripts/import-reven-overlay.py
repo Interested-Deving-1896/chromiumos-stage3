@@ -163,6 +163,7 @@ def fetch_server_builds(contract: dict) -> dict:
 def fetch_sebanc_release(contract: dict) -> dict:
     source = contract["sebanc_compatibility"]
     release = request_json(source["release_api"])
+    source_commit = request_json("https://api.github.com/repos/sebanc/brunch/commits/main")
     assets = release.get("assets", [])
     asset = next(
         (item for item in assets if item.get("name", "").endswith(".tar.gz")),
