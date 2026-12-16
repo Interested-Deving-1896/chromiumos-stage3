@@ -20,7 +20,9 @@
     "skia": {
       "repository": "https://skia.googlesource.com/skia",
       "announced_branch": "m160",
-      "ref_status": "namespace_not_yet_verified"
+      "ref_status": "verified",
+      "ref": "refs/heads/chrome/m160",
+      "current_branch_head": "76fcf8104f8e39bf7944f168436a7b195afbeea3"
     },
     "webrtc": {
       "repository": "https://webrtc.googlesource.com/src",
@@ -52,7 +54,10 @@
     "board_overlay_ref_status": "verified",
     "manifest_commit": "4e5335aa438698cfc8eb7fde94cd1c717819caf1",
     "board_overlay_commit": "d5193999d9b073fbb85336280160a6aedabf55a0",
-    "source_refs_verified_at": "2026-12-16T01:56:42Z"
+    "source_refs_verified_at": "2026-12-16T02:00:02Z",
+    "board_overlay_archive_bytes": 13566,
+    "board_overlay_archive_sha256": "e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241",
+    "board_overlay_regular_file_count": 43
   },
   "promotion_policy": {
     "default_build_baseline": "R158",
