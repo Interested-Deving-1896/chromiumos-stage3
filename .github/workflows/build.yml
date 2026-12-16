@@ -14,6 +14,12 @@ on:
     paths-ignore:
       - 'README.md'
       - 'BUILDING.md'
+  pull_request:
+    branches:
+      - 'incus-reven-release-contract'
+    paths-ignore:
+      - 'README.md'
+      - 'BUILDING.md'
 concurrency:
   group: environment-${{ github.ref }}
   cancel-in-progress: true
