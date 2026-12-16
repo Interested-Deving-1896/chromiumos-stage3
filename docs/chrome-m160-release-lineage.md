@@ -1,0 +1,61 @@
+# Chrome M160 release lineage and Stage3 qualification
+
+## Decision
+
+Record Chrome M160 as a separately qualified upstream line. Do **not** change the Stage3 default build baseline from R158 merely because the M160 branch exists or appears in the ChromeOS Flex Beta channel.
+
+The attached Chromium-dev announcement (Daniel Yip, 2026-12-01) identifies:
+
+| Component | Announced branch |
+| --- | --- |
+| Chromium | branch number `8195`, branched at main revision `1758256` |
+| V8 | `16.0` |
+| Skia | `m160` (`refs/heads/chrome/m160`) |
+| WebRTC | `8195` |
+
+The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b000dd859ae39996`. A public M160 tag `160.0.8195.4` records branch position `refs/branch-heads/8195@{#9}` and the same main revision. ChromeOS Flex Reven Beta was observed at browser `160.0.8195.17`, platform `16905.10.0`.
+
+## ChromeOS release-line relationship
+
+The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome branch number. Public source observations establish:
+
+- ChromiumOS manifest branch: `release-R160-16905.B`.
+- Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
+- The public WebRTC repository search did not return a matching `8195` ref at the observation time. The announcement's `8195` value remains recorded as an announced branch label, but no WebRTC ref or commit is fabricated; the matching DEPS-pinned WebRTC revision must be resolved from the Chromium M160 source tree before component-level lineage is complete.
+
+The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The read-only workflow downloaded the 13,566-byte `overlay-reven` archive, verified its 43 regular files and required overlay metadata, and recorded SHA-256 `e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241`.
+
+The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
+
+## Merge discipline
+
+The announcement's M160 merge process is preserved as policy:
+
+1. Land the CL on trunk/main and verify it works as intended.
+2. Wait until it has shipped in Canary or Dev for at least 24 hours and check for unintended side effects.
+3. Set the issue's `Merge-Request` field to `160`.
+4. Land the release-branch change only after approval.
+
+This repository records the process; it does not submit upstream CLs, set upstream issue fields, bypass approvals or perform upstream merges.
+
+## Qualification gates
+
+Before R160 can replace the R158 build baseline:
+
+- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (both are now verified). Resolve the DEPS-pinned WebRTC commit from the Chromium M160 source tree before declaring the component lineage complete.
+- Resolve the exact manifest commit and all required kernel/toolchain refs.
+- Verify the board's ebuilds, dependency closure, licenses and build environment.
+- Build packages and a full image on a suitably provisioned ChromiumOS runner.
+- Complete Incus/VM validation and physical-hardware validation separately.
+- Preserve verified boot, signed-kernel, GPT/partition, A/B update, rollback and recovery semantics.
+
+No recovery image or firmware binary is downloaded by this lineage record. No device, firmware, verified-boot key, release channel or production state is changed.
+
+## References
+
+- Chromium branch point/tag: https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.4
+- V8 16.0 branch: https://chromium.googlesource.com/v8/v8/+/refs/branch-heads/16.0
+- ChromeOS Flex Reven Beta and platform version: https://cros.tech/flex/
+- ChromeOS manifest refs: https://chromium.googlesource.com/chromiumos/manifest/+refs
+- ChromeOS kernel R160 6.12 branch: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/release-R160-16905.B-chromeos-6.12
+- ChromeOS board-overlays refs: https://chromium.googlesource.com/chromiumos/overlays/board-overlays/+refs
