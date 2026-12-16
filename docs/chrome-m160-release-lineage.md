@@ -21,7 +21,7 @@ The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome 
 
 - ChromiumOS manifest branch: `release-R160-16905.B`.
 - Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
-- The public board-overlays refs listing inspected during this intake did not expose a verified Reven R160 release ref. The exact board-overlay ref therefore remains **not yet verified**, not assumed absent and not substituted with the moving `main` ref.
+- The exact public Reven board-overlay ref is now verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The matching archive is being added to the read-only intake workflow so its content, size and SHA-256 can be pinned as a separate source artifact.
 
 The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
 
@@ -40,7 +40,7 @@ This repository records the process; it does not submit upstream CLs, set upstre
 
 Before R160 can replace the R158 build baseline:
 
-- Resolve and pin the exact public Reven R160 board-overlay ref and archive digest.
+- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (the ref commit is verified; archive digest capture is in progress).
 - Resolve the exact manifest commit and all required kernel/toolchain refs.
 - Verify the board's ebuilds, dependency closure, licenses and build environment.
 - Build packages and a full image on a suitably provisioned ChromiumOS runner.
