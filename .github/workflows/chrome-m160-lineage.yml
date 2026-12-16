@@ -123,8 +123,12 @@ jobs:
           print(json.dumps(report, indent=2))
           PY
           check_ref https://skia.googlesource.com/skia refs/heads/chrome/m160 "$skia_sha"
-          webrtc_matches="$(git ls-remote https://webrtc.googlesource.com/src 'refs/heads/*8195*' 'refs/branch-heads/*8195*' || true)"
-          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 release-branch refs:"; echo "$webrtc_matches"; else echo "::warning::No WebRTC heads/branch-heads ref matching 8195 was found; the DEPS-pinned revision remains unresolved."; fi
+          webrtc_commit="$(jq -r '.components.webrtc.commit' integrations/chrome-m160-lineage.json)"
+          mkdir -p "$RUNNER_TEMP/webrtc-pin-check"
+          git -C "$RUNNER_TEMP/webrtc-pin-check" init -q
+          git -C "$RUNNER_TEMP/webrtc-pin-check" fetch --depth=1 https://webrtc.googlesource.com/src "$webrtc_commit"
+          git -C "$RUNNER_TEMP/webrtc-pin-check" cat-file -e FETCH_HEAD^{commit}
+          echo "Verified Chromium M160 DEPS-pinned WebRTC commit $webrtc_commit"
       - name: Upload read-only Reven R160 overlay snapshot
         uses: actions/upload-artifact@v4
         with:
