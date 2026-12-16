@@ -97,10 +97,11 @@ jobs:
           Path(report_path).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
           PY
-          skia_matches="$(git ls-remote --heads https://skia.googlesource.com/skia '*m160*' || true)"
-          webrtc_matches="$(git ls-remote --heads https://webrtc.googlesource.com/src '*8195*' || true)"
-          if [[ -n "$skia_matches" ]]; then echo "Skia m160 refs:"; echo "$skia_matches"; else echo "::warning::Skia m160 namespace not resolved."; fi
-          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 refs:"; echo "$webrtc_matches"; else echo "::warning::WebRTC 8195 namespace not resolved."; fi
+          skia_sha="$(git ls-remote https://skia.googlesource.com/skia refs/heads/chrome/m160 | awk 'NR==1 {print $1}')"
+          if [[ -z "$skia_sha" ]]; then echo "Missing Skia refs/heads/chrome/m160." >&2; exit 1; fi
+          echo "Skia refs/heads/chrome/m160 $skia_sha"
+          webrtc_matches="$(git ls-remote https://webrtc.googlesource.com/src '*8195*' || true)"
+          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 candidate refs:"; echo "$webrtc_matches"; else echo "::warning::WebRTC 8195 ref namespace not resolved; no branch namespace is inferred."; fi
       - name: Upload read-only Reven R160 overlay snapshot
         uses: actions/upload-artifact@v4
         with:
