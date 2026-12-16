@@ -35,6 +35,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         self.assertFalse(policy["automatic_baseline_change"])
         self.assertTrue(policy["require_manifest_and_overlay_verification"])
         self.assertTrue(policy["require_full_build_and_board_qualification"])
+        self.assertEqual(cros["board_overlay_ref_status"], "verified")
+        self.assertEqual(cros["board_overlay_commit"], "d5193999d9b073fbb85336280160a6aedabf55a0")
 
     def test_merge_process_requires_review(self):
         steps = self.contract["merge_process"]
