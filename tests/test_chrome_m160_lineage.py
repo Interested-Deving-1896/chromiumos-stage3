@@ -19,7 +19,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         components = self.contract["components"]
         self.assertEqual(components["v8"]["branch"], "16.0")
         self.assertEqual(components["skia"]["announced_branch"], "m160")
-        self.assertEqual(components["skia"]["ref_status"], "namespace_not_yet_verified")
+        self.assertEqual(components["skia"]["ref"], "refs/heads/chrome/m160")
+        self.assertEqual(components["skia"]["ref_status"], "verified")
         self.assertEqual(components["webrtc"]["announced_branch"], "8195")
         self.assertEqual(components["webrtc"]["ref_status"], "namespace_not_yet_verified")
 
@@ -37,6 +38,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         self.assertTrue(policy["require_full_build_and_board_qualification"])
         self.assertEqual(cros["board_overlay_ref_status"], "verified")
         self.assertEqual(cros["board_overlay_commit"], "d5193999d9b073fbb85336280160a6aedabf55a0")
+        self.assertEqual(cros["board_overlay_archive_sha256"], "e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241")
+        self.assertEqual(cros["board_overlay_regular_file_count"], 43)
 
     def test_merge_process_requires_review(self):
         steps = self.contract["merge_process"]
