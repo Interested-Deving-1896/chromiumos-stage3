@@ -51,9 +51,62 @@ jobs:
           check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0
           check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B
           check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12
-          overlay_sha="$(git ls-remote https://chromium.googlesource.com/chromiumos/overlays/board-overlays refs/heads/release-R160-16905.B | awk 'NR==1 {print $1}')"
+          overlay_repo=https://chromium.googlesource.com/chromiumos/overlays/board-overlays
+          overlay_sha="$(git ls-remote "$overlay_repo" refs/heads/release-R160-16905.B | awk 'NR==1 {print $1}')"
           if [[ -z "$overlay_sha" ]]; then
-            echo "::warning::The public board-overlays repository does not currently expose the expected Reven R160 ref; keep R158 as the default baseline."
-          else
-            echo "Verified board-overlay release ref: $overlay_sha"
+            echo "Missing required Reven R160 board-overlay ref." >&2
+            exit 1
           fi
+          echo "Verified board-overlay release ref: $overlay_sha"
+          curl -fL --retry 3 --retry-all-errors --max-filesize 134217728 \
+            "$overlay_repo/+archive/$overlay_sha/overlay-reven.tar.gz" \
+            -o "$RUNNER_TEMP/overlay-reven-r160.tar.gz"
+          python3 - "$RUNNER_TEMP/overlay-reven-r160.tar.gz" "$RUNNER_TEMP/reven-r160-overlay-report.json" "$overlay_sha" <<'PY'
+          import hashlib
+          import json
+          import sys
+          import tarfile
+          from pathlib import Path, PurePosixPath
+
+          archive_path, report_path, commit = sys.argv[1:]
+          data = Path(archive_path).read_bytes()
+          if len(data) > 128 * 1024 * 1024:
+              raise SystemExit("overlay archive exceeds 128 MiB")
+          names = []
+          with tarfile.open(archive_path, "r:gz") as archive:
+              for member in archive.getmembers():
+                  name = PurePosixPath(member.name)
+                  if name.is_absolute() or ".." in name.parts:
+                      raise SystemExit(f"unsafe archive path: {member.name}")
+                  if member.isfile():
+                      names.append(str(name))
+          required = ("README.md", "toolchain.conf", "profiles/base/parent", "metadata/layout.conf")
+          missing = [suffix for suffix in required if not any(n == suffix or n.endswith("/" + suffix) for n in names)]
+          if missing:
+              raise SystemExit("overlay is missing required files: " + ", ".join(missing))
+          report = {
+              "board": "reven",
+              "release_branch": "release-R160-16905.B",
+              "overlay_commit": commit,
+              "archive_bytes": len(data),
+              "archive_sha256": hashlib.sha256(data).hexdigest(),
+              "regular_file_count": len(names),
+              "required_files_verified": list(required),
+              "qualification": "source_snapshot_verified_only",
+          }
+          Path(report_path).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
+          skia_matches="$(git ls-remote --heads https://skia.googlesource.com/skia '*m160*' || true)"
+          webrtc_matches="$(git ls-remote --heads https://webrtc.googlesource.com/src '*8195*' || true)"
+          if [[ -n "$skia_matches" ]]; then echo "Skia m160 refs:"; echo "$skia_matches"; else echo "::warning::Skia m160 namespace not resolved."; fi
+          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 refs:"; echo "$webrtc_matches"; else echo "::warning::WebRTC 8195 namespace not resolved."; fi
+      - name: Upload read-only Reven R160 overlay snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: reven-r160-overlay-snapshot
+          path: |
+            ${{ runner.temp }}/overlay-reven-r160.tar.gz
+            ${{ runner.temp }}/reven-r160-overlay-report.json
+          if-no-files-found: error
+          retention-days: 14
