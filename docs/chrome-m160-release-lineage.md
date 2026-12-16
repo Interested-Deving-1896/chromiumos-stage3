@@ -13,7 +13,7 @@ The attached Chromium-dev announcement (Daniel Yip, 2026-12-01) identifies:
 | Skia | `m160` (`refs/heads/chrome/m160`) |
 | WebRTC | `8195` |
 
-The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b000dd859ae39996`. A public M160 tag `160.0.8195.4` records branch position `refs/branch-heads/8195@{#9}` and the same main revision. ChromeOS Flex Reven Beta was observed at browser `160.0.8195.17`, platform `16905.10.0`.
+The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b000dd859ae39996`. A public M160 tag `160.0.8195.4` records branch position `refs/branch-heads/8195@{#9}` and the same main revision. ChromeOS Flex Reven Beta was observed at browser `160.0.8195.17`, platform `16905.10.0`. The M160 release tag used for the DEPS pin is `160.0.8195.4`.
 
 ## ChromeOS release-line relationship
 
@@ -21,7 +21,7 @@ The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome 
 
 - ChromiumOS manifest branch: `release-R160-16905.B`.
 - Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
-- The public WebRTC repository search did not return a matching `8195` ref at the observation time. The announcement's `8195` value remains recorded as an announced branch label, but no WebRTC ref or commit is fabricated; the matching DEPS-pinned WebRTC revision must be resolved from the Chromium M160 source tree before component-level lineage is complete.
+- The public WebRTC repository search did not return a matching `8195` release-branch ref. The Chromium M160 tag `160.0.8195.4` DEPS file nevertheless pins the actual WebRTC source to commit `af168e84bf68c2224eb4646cb142d0552276cf8e`; this commit is the reproducible dependency input, while `8195` remains the announcement's branch label rather than a fabricated WebRTC ref.
 
 The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. Two reads of the same immutable Gitiles commit produced different compressed archive byte streams (13,566 and 13,550 bytes), so the `.tar.gz` SHA-256 is treated as a transport observation, not a stable content identity. The workflow now computes a canonical SHA-256 over sorted file paths and file bytes, while retaining the 43-file and required-metadata checks.
 
@@ -42,7 +42,7 @@ This repository records the process; it does not submit upstream CLs, set upstre
 
 Before R160 can replace the R158 build baseline:
 
-- Pin the exact public Reven R160 board-overlay commit and canonical file-content digest; the commit is pinned and canonical digest generation is now in CI. Resolve the DEPS-pinned WebRTC commit from the Chromium M160 source tree before declaring the component lineage complete.
+- Pin the exact public Reven R160 board-overlay commit and canonical file-content digest; the commit is pinned and canonical digest generation is now in CI. Verify the DEPS-pinned WebRTC commit object in the public WebRTC repository before declaring the component lineage complete.
 - Resolve the exact manifest commit and all required kernel/toolchain refs.
 - Verify the board's ebuilds, dependency closure, licenses and build environment.
 - Build packages and a full image on a suitably provisioned ChromiumOS runner.
