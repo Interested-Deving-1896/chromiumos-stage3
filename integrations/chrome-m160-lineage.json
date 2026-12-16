@@ -58,7 +58,7 @@
     "board_overlay_ref_status": "verified",
     "manifest_commit": "4e5335aa438698cfc8eb7fde94cd1c717819caf1",
     "board_overlay_commit": "d5193999d9b073fbb85336280160a6aedabf55a0",
-    "source_refs_verified_at": "2026-12-16T02:00:02Z",
+    "source_refs_verified_at": "2026-12-16T02:05:44Z",
     "board_overlay_regular_file_count": 43,
     "board_overlay_transport_observations": [
       {
@@ -70,9 +70,16 @@
         "run_id": 49697814489,
         "bytes": 13550,
         "sha256": "243a0e7d5628230d6f8546940c1435188e381c918b019f4158577b11e39b1e60"
+      },
+      {
+        "run_id": 49698382506,
+        "bytes": 13573,
+        "sha256": "cf88ec0cf3b6320c5c00e95f9966bbaba5fda9f9b03f3304f19c1fdd1f85063f"
       }
     ],
-    "board_overlay_content_sha256_status": "pending_canonical_hash_run"
+    "board_overlay_content_sha256_status": "verified",
+    "board_overlay_content_sha256": "7826bd9dbc4d7b0d5af4bf142da4e1b22ccdc03b1242ea37d6854208739bd909",
+    "board_overlay_uncompressed_regular_file_bytes": 28981
   },
   "promotion_policy": {
     "default_build_baseline": "R158",
