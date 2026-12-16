@@ -20,10 +20,10 @@ The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b0
 The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome branch number. Public source observations establish:
 
 - ChromiumOS manifest branch: `release-R160-16905.B`.
-- Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
+- Kernel branches include `release-R160-16905.B-chromeos-6.12` at `51a9520383a716f58b3e403af5d91541d8372fbe` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
 - The public WebRTC repository search did not return a matching `8195` release-branch ref. The Chromium M160 tag `160.0.8195.4` DEPS file nevertheless pins the actual WebRTC source to commit `af168e84bf68c2224eb4646cb142d0552276cf8e`; this commit is the reproducible dependency input, while `8195` remains the announcement's branch label rather than a fabricated WebRTC ref.
 
-The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. Two reads of the same immutable Gitiles commit produced different compressed archive byte streams (13,566 and 13,550 bytes), so the `.tar.gz` SHA-256 is treated as a transport observation, not a stable content identity. The workflow now computes a canonical SHA-256 over sorted file paths and file bytes, while retaining the 43-file and required-metadata checks.
+The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. Two reads of the same immutable Gitiles commit produced different compressed archive byte streams (13,566 and 13,550 bytes), so the `.tar.gz` SHA-256 is treated as a transport observation, not a stable content identity. The workflow now computes a canonical SHA-256 over sorted file paths and file bytes, while retaining the 43-file and required-metadata checks. It verifies the exact DEPS-pinned WebRTC commit object rather than requiring a standalone `8195` release branch.
 
 The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
 
@@ -54,6 +54,8 @@ No recovery image or firmware binary is downloaded by this lineage record. No de
 ## References
 
 - Chromium branch point/tag: https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.4
+- Chromium M160 DEPS (WebRTC commit pin): https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.4/DEPS
+- Skia M160 branch: https://skia.googlesource.com/skia/+/refs/heads/chrome/m160
 - V8 16.0 branch: https://chromium.googlesource.com/v8/v8/+/refs/branch-heads/16.0
 - ChromeOS Flex Reven Beta and platform version: https://cros.tech/flex/
 - ChromeOS manifest refs: https://chromium.googlesource.com/chromiumos/manifest/+refs
