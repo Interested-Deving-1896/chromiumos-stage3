@@ -30,10 +30,10 @@ jobs:
           set -euo pipefail
           curl -fL --retry 3 --retry-all-errors https://chromiumdash.appspot.com/fetch_milestones -o "$RUNNER_TEMP/chromium-milestones.json"
           jq -e '
-            [ ((.milestones // .)[]? | objects | select((.milestone | tostring) == "161")) ] | length == 1
+            [ (.[]? | objects | select((.milestone | tostring) == "161")) ] | length == 1
           ' "$RUNNER_TEMP/chromium-milestones.json" >/dev/null
           jq -e --slurpfile contract integrations/chrome-m161-lineage.json '
-            (.[0].milestones // .[0]) as $milestones
+            .[0] as $milestones
             | $contract[0] as $expected
             | ($milestones[] | objects | select((.milestone | tostring) == "161")) as $actual
             | ($actual.chromium_branch | tostring) == $expected.announcement.branch_number
