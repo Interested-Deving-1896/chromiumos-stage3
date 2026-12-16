@@ -114,6 +114,13 @@ jobs:
           Path(report_path).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
           PY
+          expected_content_sha="$(jq -r '.chromeos_flex.board_overlay_content_sha256' integrations/chrome-m160-lineage.json)"
+          actual_content_sha="$(jq -r '.canonical_content_sha256' "$RUNNER_TEMP/reven-r160-overlay-report.json")"
+          if [[ "$actual_content_sha" != "$expected_content_sha" ]]; then
+            echo "Canonical overlay content drift: expected $expected_content_sha but found $actual_content_sha" >&2
+            exit 1
+          fi
+          echo "Verified canonical Reven R160 overlay content digest $actual_content_sha"
           check_ref https://skia.googlesource.com/skia refs/heads/chrome/m160 "$skia_sha"
           webrtc_commit="$(jq -r '.components.webrtc.commit' integrations/chrome-m160-lineage.json)"
           mkdir -p "$RUNNER_TEMP/webrtc-pin-check"
