@@ -61,5 +61,19 @@
     "announcement_attachment": true,
     "external_branch_dashboard": "https://chromiumdash.appspot.com/branches",
     "chromium_tag_reference": "https://chromium.googlesource.com/chromium/src/+/refs/tags/161.0.8219.8"
+  },
+  "chromium_dash_snapshot": {
+    "checked_at": "2026-12-16",
+    "milestone": 161,
+    "chromium_branch": "8219",
+    "chromium_main_branch_position": 1772400,
+    "chromium_main_branch_hash": "31a9cd53ecb2bf9c61e55562f011d87acd78abf3",
+    "v8_branch": "16.1",
+    "skia_branch": "m161",
+    "skia_commit": "0bcd40cafd14875fc46fa4ed788d48b28dd8e1ea",
+    "webrtc_branch": "8219",
+    "schedule_active": true,
+    "schedule_phase": "beta",
+    "merge_phase": "medium_priority"
   }
 }
