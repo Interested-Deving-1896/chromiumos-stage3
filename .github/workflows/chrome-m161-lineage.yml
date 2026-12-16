@@ -43,6 +43,8 @@ jobs:
               and ($actual.v8_branch | tostring) == $expected.announcement.v8_branch
               and ($actual.skia_branch | tostring | ascii_downcase) == ($expected.announcement.skia_branch | ascii_downcase)
               and ($actual.webrtc_branch | tostring) == $expected.announcement.webrtc_branch
+              and ($actual.skia_commit | tostring) == $expected.chromium_dash_snapshot.skia_commit
+              and ($actual.schedule_phase | tostring) == $expected.chromium_dash_snapshot.schedule_phase
           ' "$RUNNER_TEMP/chromium-milestones.json"
           echo "ChromiumDash M161 coordinates match the uploaded release announcement."
       - name: Verify public component refs exist
@@ -62,4 +64,10 @@ jobs:
           }
           check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8219
           check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.1
-          check_ref https://skia.googlesource.com/skia refs/heads/chrome/m161
+          skia_actual="$(git ls-remote https://skia.googlesource.com/skia refs/heads/chrome/m161 | awk 'NR==1 {print $1}')"
+          skia_expected="$(jq -r '.chromium_dash_snapshot.skia_commit' integrations/chrome-m161-lineage.json)"
+          if [[ "$skia_actual" != "$skia_expected" ]]; then
+            echo "Skia M161 branch head drift: expected $skia_expected but found $skia_actual" >&2
+            exit 1
+          fi
+          echo "Verified Skia M161 branch head $skia_actual"
