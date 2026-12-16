@@ -48,7 +48,7 @@ jobs:
             echo "$repo $ref $sha"
           }
           check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8195
-          check_ref https://chromium.googlesource.com/v8/v8 refs/heads/16.0
+          check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0
           check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B
           check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12
           overlay_sha="$(git ls-remote https://chromium.googlesource.com/chromiumos/overlays/board-overlays refs/heads/release-R160-16905.B | awk 'NR==1 {print $1}')"
