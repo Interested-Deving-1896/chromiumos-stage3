@@ -32,6 +32,8 @@ jobs:
           jq -e '
             [ (.[]? | objects | select((.milestone | tostring) == "161")) ] | length == 1
           ' "$RUNNER_TEMP/chromium-milestones.json" >/dev/null
+          echo "ChromiumDash M161 record:"
+          jq -c '.[] | objects | select((.milestone | tostring) == "161")' "$RUNNER_TEMP/chromium-milestones.json"
           jq -e --slurpfile contract integrations/chrome-m161-lineage.json '
             .[0] as $milestones
             | $contract[0] as $expected
