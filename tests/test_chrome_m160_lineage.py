@@ -13,7 +13,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         chrome = self.contract["chrome_branch"]
         self.assertEqual(chrome["branch_number"], "8195")
         self.assertEqual(chrome["branched_from_main_revision"], 1758256)
-        self.assertEqual(chrome["observed_release_tag"], "160.0.8195.17")
+        self.assertEqual(chrome["observed_release_tag"], "160.0.8195.4")
+        self.assertEqual(self.contract["chromeos_flex"]["chrome_version"], "160.0.8195.17")
 
     def test_component_branches_are_recorded_without_guessing_namespaces(self):
         components = self.contract["components"]
@@ -22,7 +23,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         self.assertEqual(components["skia"]["ref"], "refs/heads/chrome/m160")
         self.assertEqual(components["skia"]["ref_status"], "verified")
         self.assertEqual(components["webrtc"]["announced_branch"], "8195")
-        self.assertEqual(components["webrtc"]["ref_status"], "no_matching_public_ref_observed")
+        self.assertEqual(components["webrtc"]["ref_status"], "commit_pinned_by_chromium_deps")
+        self.assertEqual(components["webrtc"]["commit"], "af168e84bf68c2224eb4646cb142d0552276cf8e")
 
     def test_reven_beta_is_not_promoted_to_default(self):
         cros = self.contract["chromeos_flex"]
