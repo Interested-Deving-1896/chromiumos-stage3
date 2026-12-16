@@ -10,7 +10,7 @@ The attached Chromium-dev announcement (Daniel Yip, 2026-12-01) identifies:
 | --- | --- |
 | Chromium | branch number `8195`, branched at main revision `1758256` |
 | V8 | `16.0` |
-| Skia | `m160` |
+| Skia | `m160` (`refs/heads/chrome/m160`) |
 | WebRTC | `8195` |
 
 The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b000dd859ae39996`. A public M160 tag `160.0.8195.4` records branch position `refs/branch-heads/8195@{#9}` and the same main revision. ChromeOS Flex Reven Beta was observed at browser `160.0.8195.17`, platform `16905.10.0`.
@@ -21,7 +21,7 @@ The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome 
 
 - ChromiumOS manifest branch: `release-R160-16905.B`.
 - Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
-- The exact public Reven board-overlay ref is now verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The matching archive is being added to the read-only intake workflow so its content, size and SHA-256 can be pinned as a separate source artifact.
+- The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The read-only workflow downloaded the 13,566-byte `overlay-reven` archive, verified its 43 regular files and required overlay metadata, and recorded SHA-256 `e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241`.
 
 The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
 
@@ -40,7 +40,7 @@ This repository records the process; it does not submit upstream CLs, set upstre
 
 Before R160 can replace the R158 build baseline:
 
-- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (the ref commit is verified; archive digest capture is in progress).
+- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (both are now verified). Resolve the WebRTC 8195 branch namespace before declaring the component lineage complete.
 - Resolve the exact manifest commit and all required kernel/toolchain refs.
 - Verify the board's ebuilds, dependency closure, licenses and build environment.
 - Build packages and a full image on a suitably provisioned ChromiumOS runner.
