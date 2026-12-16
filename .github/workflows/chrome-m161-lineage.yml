@@ -36,9 +36,10 @@ jobs:
           jq -c '.[] | objects | select((.milestone | tostring) == "161")' "$RUNNER_TEMP/chromium-milestones.json"
           python3 - <<'PY'
           import json
+          import os
           from pathlib import Path
 
-          data = json.loads(Path("$RUNNER_TEMP/chromium-milestones.json").read_text())
+          data = json.loads((Path(os.environ["RUNNER_TEMP"]) / "chromium-milestones.json").read_text())
           contract = json.loads(Path("integrations/chrome-m161-lineage.json").read_text())
           matches = [item for item in data if isinstance(item, dict) and str(item.get("milestone")) == "161"]
           if len(matches) != 1:
