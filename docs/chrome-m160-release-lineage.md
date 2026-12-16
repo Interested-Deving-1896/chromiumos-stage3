@@ -23,7 +23,7 @@ The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome 
 - Kernel branches include `release-R160-16905.B-chromeos-6.12` at `51a9520383a716f58b3e403af5d91541d8372fbe` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
 - The public WebRTC repository search did not return a matching `8195` release-branch ref. The Chromium M160 tag `160.0.8195.4` DEPS file nevertheless pins the actual WebRTC source to commit `af168e84bf68c2224eb4646cb142d0552276cf8e`; this commit is the reproducible dependency input, while `8195` remains the announcement's branch label rather than a fabricated WebRTC ref.
 
-The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. Two reads of the same immutable Gitiles commit produced different compressed archive byte streams (13,566 and 13,550 bytes), so the `.tar.gz` SHA-256 is treated as a transport observation, not a stable content identity. The workflow now computes a canonical SHA-256 over sorted file paths and file bytes, while retaining the 43-file and required-metadata checks. It verifies the exact DEPS-pinned WebRTC commit object rather than requiring a standalone `8195` release branch.
+The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. Two reads of the same immutable Gitiles commit produced different compressed archive byte streams (13,566 and 13,550 bytes), so the `.tar.gz` SHA-256 is treated as a transport observation, not a stable content identity. The workflow now computes a canonical SHA-256 over sorted file paths and file bytes: `7826bd9dbc4d7b0d5af4bf142da4e1b22ccdc03b1242ea37d6854208739bd909` (28,981 uncompressed file bytes across 43 regular files). It verifies the exact DEPS-pinned WebRTC commit object `af168e84bf68c2224eb4646cb142d0552276cf8e` rather than requiring a standalone `8195` release branch.
 
 The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
 
@@ -42,7 +42,7 @@ This repository records the process; it does not submit upstream CLs, set upstre
 
 Before R160 can replace the R158 build baseline:
 
-- Pin the exact public Reven R160 board-overlay commit and canonical file-content digest; the commit is pinned and canonical digest generation is now in CI. Verify the DEPS-pinned WebRTC commit object in the public WebRTC repository before declaring the component lineage complete.
+- Pin the exact public Reven R160 board-overlay commit and canonical file-content digest; the commit is pinned and canonical digest generation is now in CI. The DEPS-pinned WebRTC commit object is verified by the CI workflow.
 - Resolve the exact manifest commit and all required kernel/toolchain refs.
 - Verify the board's ebuilds, dependency closure, licenses and build environment.
 - Build packages and a full image on a suitably provisioned ChromiumOS runner.
