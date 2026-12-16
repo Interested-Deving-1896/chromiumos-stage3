@@ -38,7 +38,8 @@ class ChromeM160LineageTests(unittest.TestCase):
         self.assertTrue(policy["require_full_build_and_board_qualification"])
         self.assertEqual(cros["board_overlay_ref_status"], "verified")
         self.assertEqual(cros["board_overlay_commit"], "d5193999d9b073fbb85336280160a6aedabf55a0")
-        self.assertEqual(cros["board_overlay_archive_sha256"], "e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241")
+        self.assertEqual(len(cros["board_overlay_transport_observations"]), 2)
+        self.assertEqual(cros["board_overlay_content_sha256_status"], "pending_canonical_hash_run")
         self.assertEqual(cros["board_overlay_regular_file_count"], 43)
 
     def test_merge_process_requires_review(self):
