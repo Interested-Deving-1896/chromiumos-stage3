@@ -15,7 +15,7 @@ The uploaded Chromium-dev announcement from Srinivas Sista, dated 2026-12-15, st
 
 The public Chromium M161 tag `161.0.8219.8` was observed at commit `4bbea1c12f30a8d2b5e7b16b6c23f350e8518777`, with branch position `refs/branch-heads/8219@{#30}`. Its branch metadata records the same main branch point `31a9cd53ecb2bf9c61e55562f011d87acd78abf3` at main revision `1772400`.
 
-The email's component values are recorded as announced. In particular, WebRTC `8219` is not silently converted into a verified Git ref or a commit pin. ChromiumDash and source ref checks are responsible for establishing the live mapping.
+The live ChromiumDash M161 record confirms the announcement's Chromium branch, main branch position/hash, V8 branch, Skia branch and WebRTC branch. It marks M161 active in beta and reports merge phase `medium_priority`. Its Skia commit snapshot is `0bcd40cafd14875fc46fa4ed788d48b28dd8e1ea`. The email's WebRTC value remains an announced branch label; this record does not invent a standalone WebRTC commit pin.
 
 ## ChromiumDash integration
 
