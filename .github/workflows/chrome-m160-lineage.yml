@@ -39,25 +39,31 @@ jobs:
           check_ref() {
             local repo="$1"
             local ref="$2"
-            local sha
-            sha="$(git ls-remote "$repo" "$ref" | awk 'NR==1 {print $1}')"
-            if [[ -z "$sha" ]]; then
+            local expected="$3"
+            local actual
+            actual="$(git ls-remote "$repo" "$ref" | awk 'NR==1 {print $1}')"
+            if [[ -z "$actual" ]]; then
               echo "Missing required upstream ref: $repo $ref" >&2
               return 1
             fi
-            echo "$repo $ref $sha"
+            if [[ "$actual" != "$expected" ]]; then
+              echo "Pinned ref drift: $repo $ref expected $expected but found $actual" >&2
+              return 1
+            fi
+            echo "$repo $ref $actual"
           }
-          check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8195
-          check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0
-          check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B
-          check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12
+          chrome_sha="$(jq -r '.chrome_branch.current_branch_head' integrations/chrome-m160-lineage.json)"
+          v8_sha="$(jq -r '.components.v8.current_branch_head' integrations/chrome-m160-lineage.json)"
+          manifest_sha="$(jq -r '.chromeos_flex.manifest_commit' integrations/chrome-m160-lineage.json)"
+          kernel_sha="$(jq -r '.chromeos_flex.kernel_refs_observed[] | select(.ref == "refs/heads/release-R160-16905.B-chromeos-6.12") | .commit' integrations/chrome-m160-lineage.json)"
+          skia_sha="$(jq -r '.components.skia.current_branch_head' integrations/chrome-m160-lineage.json)"
+          overlay_sha="$(jq -r '.chromeos_flex.board_overlay_commit' integrations/chrome-m160-lineage.json)"
+          check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8195 "$chrome_sha"
+          check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0 "$v8_sha"
+          check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B "$manifest_sha"
+          check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12 "$kernel_sha"
           overlay_repo=https://chromium.googlesource.com/chromiumos/overlays/board-overlays
-          overlay_sha="$(git ls-remote "$overlay_repo" refs/heads/release-R160-16905.B | awk 'NR==1 {print $1}')"
-          if [[ -z "$overlay_sha" ]]; then
-            echo "Missing required Reven R160 board-overlay ref." >&2
-            exit 1
-          fi
-          echo "Verified board-overlay release ref: $overlay_sha"
+          check_ref "$overlay_repo" refs/heads/release-R160-16905.B "$overlay_sha"
           curl -fL --retry 3 --retry-all-errors --max-filesize 134217728 \
             "$overlay_repo/+archive/$overlay_sha/overlay-reven.tar.gz" \
             -o "$RUNNER_TEMP/overlay-reven-r160.tar.gz"
@@ -71,15 +77,32 @@ jobs:
           archive_path, report_path, commit = sys.argv[1:]
           data = Path(archive_path).read_bytes()
           if len(data) > 128 * 1024 * 1024:
-              raise SystemExit("overlay archive exceeds 128 MiB")
+              raise SystemExit("overlay transport archive exceeds 128 MiB")
           names = []
+          canonical = hashlib.sha256()
+          uncompressed_bytes = 0
           with tarfile.open(archive_path, "r:gz") as archive:
-              for member in archive.getmembers():
+              members = sorted(archive.getmembers(), key=lambda item: item.name)
+              for member in members:
                   name = PurePosixPath(member.name)
                   if name.is_absolute() or ".." in name.parts:
                       raise SystemExit(f"unsafe archive path: {member.name}")
                   if member.isfile():
-                      names.append(str(name))
+                      uncompressed_bytes += member.size
+                      if uncompressed_bytes > 128 * 1024 * 1024:
+                          raise SystemExit("overlay uncompressed content exceeds 128 MiB")
+                      stream = archive.extractfile(member)
+                      if stream is None:
+                          raise SystemExit(f"could not read archive member: {member.name}")
+                      content = stream.read()
+                      encoded_name = name.as_posix().encode("utf-8")
+                      canonical.update(len(encoded_name).to_bytes(8, "big"))
+                      canonical.update(encoded_name)
+                      canonical.update(len(content).to_bytes(8, "big"))
+                      canonical.update(content)
+                      names.append(name.as_posix())
+          if len(names) != len(set(names)):
+              raise SystemExit("duplicate regular-file path in overlay archive")
           required = ("README.md", "toolchain.conf", "profiles/base/parent", "metadata/layout.conf")
           missing = [suffix for suffix in required if not any(n == suffix or n.endswith("/" + suffix) for n in names)]
           if missing:
@@ -88,8 +111,10 @@ jobs:
               "board": "reven",
               "release_branch": "release-R160-16905.B",
               "overlay_commit": commit,
-              "archive_bytes": len(data),
-              "archive_sha256": hashlib.sha256(data).hexdigest(),
+              "transport_archive_bytes": len(data),
+              "transport_archive_sha256": hashlib.sha256(data).hexdigest(),
+              "canonical_content_sha256": canonical.hexdigest(),
+              "uncompressed_regular_file_bytes": uncompressed_bytes,
               "regular_file_count": len(names),
               "required_files_verified": list(required),
               "qualification": "source_snapshot_verified_only",
@@ -97,11 +122,9 @@ jobs:
           Path(report_path).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
           PY
-          skia_sha="$(git ls-remote https://skia.googlesource.com/skia refs/heads/chrome/m160 | awk 'NR==1 {print $1}')"
-          if [[ -z "$skia_sha" ]]; then echo "Missing Skia refs/heads/chrome/m160." >&2; exit 1; fi
-          echo "Skia refs/heads/chrome/m160 $skia_sha"
-          webrtc_matches="$(git ls-remote https://webrtc.googlesource.com/src '*8195*' || true)"
-          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 candidate refs:"; echo "$webrtc_matches"; else echo "::warning::WebRTC 8195 ref namespace not resolved; no branch namespace is inferred."; fi
+          check_ref https://skia.googlesource.com/skia refs/heads/chrome/m160 "$skia_sha"
+          webrtc_matches="$(git ls-remote https://webrtc.googlesource.com/src 'refs/heads/*8195*' 'refs/branch-heads/*8195*' || true)"
+          if [[ -n "$webrtc_matches" ]]; then echo "WebRTC 8195 release-branch refs:"; echo "$webrtc_matches"; else echo "::warning::No WebRTC heads/branch-heads ref matching 8195 was found; the DEPS-pinned revision remains unresolved."; fi
       - name: Upload read-only Reven R160 overlay snapshot
         uses: actions/upload-artifact@v4
         with:
