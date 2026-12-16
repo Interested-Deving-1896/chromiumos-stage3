@@ -1,0 +1,59 @@
+name: Chrome M160 lineage validation
+
+on:
+  pull_request:
+    paths:
+      - "integrations/chrome-m160-lineage.json"
+      - "docs/chrome-m160-release-lineage.md"
+      - "tests/test_chrome_m160_lineage.py"
+      - ".github/workflows/chrome-m160-lineage.yml"
+  push:
+    branches:
+      - feat/chrome-m160-release-lineage
+    paths:
+      - "integrations/chrome-m160-lineage.json"
+      - "docs/chrome-m160-release-lineage.md"
+      - "tests/test_chrome_m160_lineage.py"
+      - ".github/workflows/chrome-m160-lineage.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate lineage contract JSON
+        run: python -m json.tool integrations/chrome-m160-lineage.json >/dev/null
+      - name: Run offline lineage tests
+        run: python -m unittest discover -s tests -p 'test_chrome_m160_lineage.py' -v
+      - name: Verify required public source refs
+        shell: bash
+        run: |
+          set -euo pipefail
+          check_ref() {
+            local repo="$1"
+            local ref="$2"
+            local sha
+            sha="$(git ls-remote "$repo" "$ref" | awk 'NR==1 {print $1}')"
+            if [[ -z "$sha" ]]; then
+              echo "Missing required upstream ref: $repo $ref" >&2
+              return 1
+            fi
+            echo "$repo $ref $sha"
+          }
+          check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8195
+          check_ref https://chromium.googlesource.com/v8/v8 refs/heads/16.0
+          check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B
+          check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12
+          overlay_sha="$(git ls-remote https://chromium.googlesource.com/chromiumos/overlays/board-overlays refs/heads/release-R160-16905.B | awk 'NR==1 {print $1}')"
+          if [[ -z "$overlay_sha" ]]; then
+            echo "::warning::The public board-overlays repository does not currently expose the expected Reven R160 ref; keep R158 as the default baseline."
+          else
+            echo "Verified board-overlay release ref: $overlay_sha"
+          fi
