@@ -7,14 +7,6 @@ on:
       - "docs/chrome-m160-release-lineage.md"
       - "tests/test_chrome_m160_lineage.py"
       - ".github/workflows/chrome-m160-lineage.yml"
-  push:
-    branches:
-      - feat/chrome-m160-release-lineage
-    paths:
-      - "integrations/chrome-m160-lineage.json"
-      - "docs/chrome-m160-release-lineage.md"
-      - "tests/test_chrome_m160_lineage.py"
-      - ".github/workflows/chrome-m160-lineage.yml"
 
 permissions:
   contents: read
