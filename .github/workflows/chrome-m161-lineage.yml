@@ -39,7 +39,7 @@ jobs:
             | $contract[0] as $expected
             | ($milestones[] | objects | select((.milestone | tostring) == "161")) as $actual
             | ($actual.chromium_branch | tostring) == $expected.announcement.branch_number
-              and ($actual.branch_position | tonumber) == $expected.announcement.branched_from_main_revision
+              and ($actual.chromium_main_branch_position | tonumber) == $expected.announcement.branched_from_main_revision
               and ($actual.v8_branch | tostring) == $expected.announcement.v8_branch
               and ($actual.skia_branch | tostring | ascii_downcase) == ($expected.announcement.skia_branch | ascii_downcase)
               and ($actual.webrtc_branch | tostring) == $expected.announcement.webrtc_branch
