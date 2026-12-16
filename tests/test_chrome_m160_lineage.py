@@ -22,7 +22,7 @@ class ChromeM160LineageTests(unittest.TestCase):
         self.assertEqual(components["skia"]["ref"], "refs/heads/chrome/m160")
         self.assertEqual(components["skia"]["ref_status"], "verified")
         self.assertEqual(components["webrtc"]["announced_branch"], "8195")
-        self.assertEqual(components["webrtc"]["ref_status"], "namespace_not_yet_verified")
+        self.assertEqual(components["webrtc"]["ref_status"], "no_matching_public_ref_observed")
 
     def test_reven_beta_is_not_promoted_to_default(self):
         cros = self.contract["chromeos_flex"]
