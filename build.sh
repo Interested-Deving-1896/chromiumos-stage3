@@ -54,9 +54,20 @@ rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/e
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
 setup_board --board=${chromiumos_board}
-# setup_board installs/configures the board's cross-toolchain; verify the wrapper only after it completes.
+# Explicitly reconcile the SDK's cross-toolchain set with the board's toolchain.conf.
+# setup_board initializes the board sysroot; cros_setup_toolchains ensures the
+# board-declared cross target is configured in the host SDK as well.
+sudo cros_setup_toolchains --include-boards=${chromiumos_board}
+# Capture the compiler wrapper layout before failing so future toolchain drift is diagnosable.
 if [[ ! -x /usr/bin/x86_64-cros-linux-gnu-cc.real ]]; then
-  echo "Required host compiler wrapper is still missing after setup_board and SDK bootstrap." >&2
+  echo "Expected cross-compiler real binary is missing after explicit board toolchain setup." >&2
+  echo "Board toolchain configuration:" >&2
+  cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
+  echo "Cross GCC selection:" >&2
+  gcc-config -c x86_64-cros-linux-gnu >&2 || true
+  echo "Candidate compiler executables:" >&2
+  command -v x86_64-cros-linux-gnu-gcc x86_64-cros-linux-gnu-cc x86_64-cros-linux-gnu-clang || true
+  ls -l /usr/bin/x86_64-cros-linux-gnu-* /usr/bin/cc.real 2>&1 | head -80 >&2 || true
   exit 1
 fi
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
