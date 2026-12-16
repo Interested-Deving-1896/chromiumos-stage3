@@ -52,7 +52,7 @@ No recovery image or firmware binary is downloaded by this lineage record. No de
 ## References
 
 - Chromium branch point/tag: https://chromium.googlesource.com/chromium/src/+/refs/tags/160.0.8195.4
-- V8 16.0 branch: https://chromium.googlesource.com/v8/v8/+/refs/heads/16.0
+- V8 16.0 branch: https://chromium.googlesource.com/v8/v8/+/refs/branch-heads/16.0
 - ChromeOS Flex Reven Beta and platform version: https://cros.tech/flex/
 - ChromeOS manifest refs: https://chromium.googlesource.com/chromiumos/manifest/+refs
 - ChromeOS kernel R160 6.12 branch: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/release-R160-16905.B-chromeos-6.12
