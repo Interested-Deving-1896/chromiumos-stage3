@@ -46,6 +46,14 @@ repo sync -j4
 
 cros_sdk <<'CHROMIUMOS_BUILD'
 set -e
+# Install the host SDK/toolchain before setting up or emerging the board sysroot.
+# ChromiumOS cross-compilation relies on host-side compiler wrappers; target sysroot
+# GCC cannot bootstrap those wrappers while it is itself being compiled.
+sudo emerge --getbinpkg --usepkgonly virtual/target-chromium-os-sdk
+if [[ ! -x /usr/bin/x86_64-cros-linux-gnu-cc.real ]]; then
+  echo "Required host compiler wrapper is still missing after installing virtual/target-chromium-os-sdk." >&2
+  exit 1
+fi
 rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/external/avb
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
