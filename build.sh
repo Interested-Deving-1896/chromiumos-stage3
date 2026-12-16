@@ -50,14 +50,15 @@ set -e
 # ChromiumOS cross-compilation relies on host-side compiler wrappers; target sysroot
 # GCC cannot bootstrap those wrappers while it is itself being compiled.
 sudo emerge --getbinpkg --usepkgonly virtual/target-chromium-os-sdk
-if [[ ! -x /usr/bin/x86_64-cros-linux-gnu-cc.real ]]; then
-  echo "Required host compiler wrapper is still missing after installing virtual/target-chromium-os-sdk." >&2
-  exit 1
-fi
 rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/external/avb
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
 setup_board --board=${chromiumos_board}
+# setup_board installs/configures the board's cross-toolchain; verify the wrapper only after it completes.
+if [[ ! -x /usr/bin/x86_64-cros-linux-gnu-cc.real ]]; then
+  echo "Required host compiler wrapper is still missing after setup_board and SDK bootstrap." >&2
+  exit 1
+fi
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.mask
 sudo sed -i -z 's@local targetenv@local targetenv\n\treturn@g' /mnt/host/source/src/third_party/chromiumos-overlay/profiles/base/profile.bashrc
