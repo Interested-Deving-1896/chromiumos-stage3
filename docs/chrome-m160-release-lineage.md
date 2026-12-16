@@ -21,7 +21,9 @@ The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome 
 
 - ChromiumOS manifest branch: `release-R160-16905.B`.
 - Kernel branches include `release-R160-16905.B-chromeos-6.12` at `fece7c19ed9cf307756a65e6163527750e3e5062` and `release-R160-16905.B-chromeos-6.1` at `092e343fec37d335e58e1c0459a1678e3010e8ac`.
-- The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The read-only workflow downloaded the 13,566-byte `overlay-reven` archive, verified its 43 regular files and required overlay metadata, and recorded SHA-256 `e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241`.
+- The public WebRTC repository search did not return a matching `8195` ref at the observation time. The announcement's `8195` value remains recorded as an announced branch label, but no WebRTC ref or commit is fabricated; the matching DEPS-pinned WebRTC revision must be resolved from the Chromium M160 source tree before component-level lineage is complete.
+
+The exact public Reven board-overlay ref is verified: `refs/heads/release-R160-16905.B` at commit `d5193999d9b073fbb85336280160a6aedabf55a0`. The read-only workflow downloaded the 13,566-byte `overlay-reven` archive, verified its 43 regular files and required overlay metadata, and recorded SHA-256 `e439762c2847251ba9a8b37fb0aa672a9b8f623c377bc4b3f9b5dfb7aed54241`.
 
 The existing R158 stable baseline remains unchanged until the matching Reven overlay/release ref, manifest lock, toolchain and package set are verified, and the complete board build and qualification gates pass.
 
@@ -40,7 +42,7 @@ This repository records the process; it does not submit upstream CLs, set upstre
 
 Before R160 can replace the R158 build baseline:
 
-- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (both are now verified). Resolve the WebRTC 8195 branch namespace before declaring the component lineage complete.
+- Pin and verify the exact public Reven R160 board-overlay ref and archive digest (both are now verified). Resolve the DEPS-pinned WebRTC commit from the Chromium M160 source tree before declaring the component lineage complete.
 - Resolve the exact manifest commit and all required kernel/toolchain refs.
 - Verify the board's ebuilds, dependency closure, licenses and build environment.
 - Build packages and a full image on a suitably provisioned ChromiumOS runner.
