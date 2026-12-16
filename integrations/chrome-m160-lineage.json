@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "milestone": 160,
+  "chrome_branch": {
+    "repository": "https://chromium.googlesource.com/chromium/src",
+    "ref": "refs/branch-heads/8195",
+    "branch_number": "8195",
+    "branched_from_main_revision": 1758256,
+    "branched_from_commit": "94a14563e62852609a2d09e2b000dd859ae39996",
+    "observed_release_tag": "160.0.8195.17"
+  },
+  "components": {
+    "v8": {
+      "repository": "https://chromium.googlesource.com/v8/v8",
+      "branch": "16.0",
+      "ref": "refs/branch-heads/16.0"
+    },
+    "skia": {
+      "repository": "https://skia.googlesource.com/skia",
+      "announced_branch": "m160",
+      "ref_status": "namespace_not_yet_verified"
+    },
+    "webrtc": {
+      "repository": "https://webrtc.googlesource.com/src",
+      "announced_branch": "8195",
+      "ref_status": "namespace_not_yet_verified"
+    }
+  },
+  "chromeos_flex": {
+    "board": "reven",
+    "channel": "beta",
+    "chrome_version": "160.0.8195.17",
+    "platform_version": "16905.10.0",
+    "release_branch": "release-R160-16905.B",
+    "manifest_repository": "https://chromium.googlesource.com/chromiumos/manifest",
+    "manifest_ref": "refs/heads/release-R160-16905.B",
+    "kernel_repository": "https://chromium.googlesource.com/chromiumos/third_party/kernel",
+    "kernel_refs_observed": [
+      {
+        "ref": "refs/heads/release-R160-16905.B-chromeos-6.12",
+        "commit": "fece7c19ed9cf307756a65e6163527750e3e5062"
+      },
+      {
+        "ref": "refs/heads/release-R160-16905.B-chromeos-6.1",
+        "commit": "092e343fec37d335e58e1c0459a1678e3010e8ac"
+      }
+    ],
+    "board_overlay_repository": "https://chromium.googlesource.com/chromiumos/overlays/board-overlays",
+    "board_overlay_ref": "refs/heads/release-R160-16905.B",
+    "board_overlay_ref_status": "not_yet_verified"
+  },
+  "promotion_policy": {
+    "default_build_baseline": "R158",
+    "m160_status": "beta_candidate_only",
+    "automatic_baseline_change": false,
+    "automatic_upstream_merge": false,
+    "require_manifest_and_overlay_verification": true,
+    "require_full_build_and_board_qualification": true
+  },
+  "merge_process": [
+    "Land the change on trunk/main and verify it works as intended.",
+    "Wait until the change has been in a Canary or Dev release for at least 24 hours and check for unintended side effects.",
+    "Set the issue Merge-Request field to 160.",
+    "Land the change only after approval."
+  ],
+  "source_provenance": {
+    "announcement": "Chromium-dev mailing-list email: [chromium-dev] M160 Branch is here!",
+    "sender": "Daniel Yip",
+    "date": "2026-12-01",
+    "provided_as_user_attachment": true
+  }
+}
