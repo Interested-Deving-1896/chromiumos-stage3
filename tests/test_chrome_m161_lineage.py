@@ -25,6 +25,12 @@ class ChromeM161LineageTests(unittest.TestCase):
         self.assertEqual(chrome["branched_from_commit"], "31a9cd53ecb2bf9c61e55562f011d87acd78abf3")
         self.assertEqual(chrome["observed_release_tag"], "161.0.8219.8")
         self.assertEqual(chrome["observed_branch_position"], 30)
+        dash = self.contract["chromium_dash_snapshot"]
+        self.assertEqual(dash["chromium_main_branch_position"], 1772400)
+        self.assertEqual(dash["chromium_main_branch_hash"], chrome["branched_from_commit"])
+        self.assertEqual(dash["skia_commit"], "0bcd40cafd14875fc46fa4ed788d48b28dd8e1ea")
+        self.assertTrue(dash["schedule_active"])
+        self.assertEqual(dash["schedule_phase"], "beta")
 
     def test_component_refs_do_not_invent_webrtc_mapping(self):
         components = self.contract["components"]
