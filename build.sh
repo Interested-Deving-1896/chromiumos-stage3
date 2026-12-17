@@ -77,9 +77,16 @@ if [[ ! -x "${cross_gcc_real}" || ! -x "${cross_cc_real}" ]]; then
   cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
   echo "Cross GCC selection:" >&2
   gcc-config -c "${cross_target}" >&2 || true
-  echo "Candidate compiler executables:" >&2
-  command -v "${cross_target}-gcc" "${cross_target}-cc" "${cross_target}-clang" || true
-  ls -l /usr/bin/${cross_target}-* /usr/bin/cc.real 2>&1 | head -80 >&2 || true
+  echo "Candidate compiler executables on PATH:" >&2
+  type -a "${cross_target}-gcc" "${cross_target}-gcc.real" "${cross_target}-cc" "${cross_target}-cc.real" "${cross_target}-clang" 2>&1 || true
+  echo "Cross-toolchain files in host and board roots:" >&2
+  find /usr /build/${chromiumos_board}/usr -maxdepth 7 \\( -name "*${cross_target}*" -o -name "gcc.real" -o -name "cc.real" \\) -print 2>/dev/null | head -160 >&2 || true
+  echo "Relevant compiler directories:" >&2
+  for compiler_dir in /usr/bin /usr/local/bin /usr/lib/gcc /usr/libexec /usr/x86_64-cros-linux-gnu /build/${chromiumos_board}/usr/bin /build/${chromiumos_board}/usr/lib; do
+    if [[ -e "${compiler_dir}" ]]; then ls -ld "${compiler_dir}" >&2; fi
+  done
+  echo "Toolchain package ownership and config:" >&2
+  emerge --info cross-x86_64-cros-linux-gnu 2>&1 | tail -60 >&2 || true
   exit 1
 fi
 "${cross_target}-cc" -dumpmachine
