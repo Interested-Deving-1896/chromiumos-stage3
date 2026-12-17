@@ -58,18 +58,31 @@ setup_board --board=${chromiumos_board}
 # setup_board initializes the board sysroot; cros_setup_toolchains ensures the
 # board-declared cross target is configured in the host SDK as well.
 sudo cros_setup_toolchains --include-boards=${chromiumos_board}
-# Capture the compiler wrapper layout before failing so future toolchain drift is diagnosable.
-if [[ ! -x /usr/bin/x86_64-cros-linux-gnu-cc.real ]]; then
-  echo "Expected cross-compiler real binary is missing after explicit board toolchain setup." >&2
+# GCC's sysroot wrapper derives its real compiler path from its invocation name:
+# when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
+# currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
+# but omits the compatibility alias. ChromiumOS's earlier GCC ebuild explicitly
+# created cc.real -> gcc.real for this reason (crbug.com/1090449). Recreate that
+# idempotent alias only when the canonical gcc.real target exists.
+cross_target=x86_64-cros-linux-gnu
+cross_gcc_real="/usr/bin/${cross_target}-gcc.real"
+cross_cc_real="/usr/bin/${cross_target}-cc.real"
+if [[ -x "${cross_gcc_real}" && ! -e "${cross_cc_real}" ]]; then
+  sudo ln -s "${cross_target}-gcc.real" "${cross_cc_real}"
+fi
+# Verify the exact wrapper contract used by sysroot_wrapper.hardened.ccache.
+if [[ ! -x "${cross_gcc_real}" || ! -x "${cross_cc_real}" ]]; then
+  echo "Cross GCC real compiler or its cc compatibility alias is unavailable." >&2
   echo "Board toolchain configuration:" >&2
   cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
   echo "Cross GCC selection:" >&2
-  gcc-config -c x86_64-cros-linux-gnu >&2 || true
+  gcc-config -c "${cross_target}" >&2 || true
   echo "Candidate compiler executables:" >&2
-  command -v x86_64-cros-linux-gnu-gcc x86_64-cros-linux-gnu-cc x86_64-cros-linux-gnu-clang || true
-  ls -l /usr/bin/x86_64-cros-linux-gnu-* /usr/bin/cc.real 2>&1 | head -80 >&2 || true
+  command -v "${cross_target}-gcc" "${cross_target}-cc" "${cross_target}-clang" || true
+  ls -l /usr/bin/${cross_target}-* /usr/bin/cc.real 2>&1 | head -80 >&2 || true
   exit 1
 fi
+"${cross_target}-cc" -dumpmachine
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.mask
 sudo sed -i -z 's@local targetenv@local targetenv\n\treturn@g' /mnt/host/source/src/third_party/chromiumos-overlay/profiles/base/profile.bashrc
