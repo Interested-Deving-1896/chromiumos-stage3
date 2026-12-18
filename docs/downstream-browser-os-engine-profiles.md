@@ -1,0 +1,57 @@
+# Downstream Browser and OS Engine Profiles
+
+## Decision
+
+Add a reusable downstream distribution-profile layer to the separately governed **Chromium-Core** and **ChromiumOS-Core** engines. Brave is the first reference family and defines the reusable four-profile template. Vanadium, Vivaldi and Edge use the same template.
+
+This registry is an architecture and intake contract. A profile is not evidence that its upstream source is open, forkable, licensed for redistribution, compatible with Stage3, secure, or build-qualified.
+
+## Profile inventory
+
+| Family | Browser OEM | Browser Community | OS OEM | OS Community |
+|---|---|---|---|---|
+| Brave | Brave Browser | Bravium Browser | BraveOS | BraviumOS |
+| Vanadium | Vanadium Browser | Vanadium Browser | VanadiumOS | VanadiumOS |
+| Vivaldi | Vivaldi Browser | Vivaldium Browser | VivaldiOS | VivaldiumOS |
+| Edge | Edge Browser | Edgium Browser | EdgeOS | EdgiumOS |
+
+The two Vanadium entries intentionally retain the requested display names; profile IDs and product-class metadata distinguish OEM and Community distributions.
+
+## Engine ownership
+
+- **Chromium-Core** owns browser source composition, Chromium DEPS and browser build inputs, browser customization layers, browser artifacts and browser release lineage.
+- **ChromiumOS-Core** owns the ChromiumOS manifest, overlays, platform components, kernel/board, image/update/recovery and OS release lineage.
+- An OS profile consumes only an explicitly pinned and independently qualified browser artifact. It does not inherit browser branch numbers, milestone identifiers, signing identities, update services or release authority.
+- FSA source updates remain reviewable PRs. BDFS stores immutable source/artifact provenance and qualification evidence. Neither system grants automatic promotion.
+
+## Brave reference template
+
+1. **Brave Browser — OEM Product** (`brave_browser_oem`): Chromium-Core browser profile with a Brave customization scope.
+2. **Bravium Browser — Community Product** (`bravium_browser_community`): community distribution in Chromium-Core. It is a distinct product identity, not permission to reuse Brave trademarks/assets or proprietary components.
+3. **BraveOS — OEM Product** (`braveos_oem`): ChromiumOS-Core OS distribution profile; it may consume only a qualified pinned browser artifact.
+4. **BraviumOS — Community Product** (`braviumos_community`): community OS distribution profile with the same independent OS authority and qualification gates.
+
+The existing Brave integration samples upstream brave/brave-core and the owned fork Interested-Deving-1896/brave-core, but explicitly leaves fork ancestry, patch inventory, license/security review and build qualification incomplete. This profile layer does not silently resolve those findings.
+
+## Subsequent families
+
+- **Vanadium:** both Browser product classes use the Vanadium name as requested; OS OEM and Community profiles remain separately identified. Source composition, patch ancestry, signing, update and distribution rights require independent review.
+- **Vivaldi/Vivaldium:** Vivaldi is the OEM identity; Vivaldium is the proposed community identity. Do not assume Vivaldi proprietary source, services, assets or trademarks are available for reuse. The community profile must use independently reviewable and redistributable inputs.
+- **Edge/Edgium:** Edge is the OEM identity; Edgium is the proposed community identity. Do not assume Microsoft Edge source, proprietary components, services, assets or trademarks are available for reuse. The community profile must use independently reviewable and redistributable inputs.
+
+## Required gates before build or distribution
+
+- Immutable source revision and complete dependency/DEPS lock.
+- Upstream ancestry and fork-only patch inventory where a fork is involved.
+- Per-component license and redistribution review.
+- Trademark, product-name, icon, artwork and brand-asset review.
+- Security, vulnerability, sandbox, privacy and update-channel review.
+- Reproducible build and artifact provenance/SBOM.
+- Independent browser and OS release qualification and approval.
+- For OS profiles: board, kernel, firmware, boot, recovery, update and device qualification remain separate. No profile name confers firmware-signing or device-write permission.
+
+## Current state and safety
+
+All 16 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
+
+OEM Product and Community Product are distribution/governance classifications only. They do not grant trademark rights, OEM certification, security status, upstream endorsement or redistribution permission.
