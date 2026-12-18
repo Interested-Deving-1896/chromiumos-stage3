@@ -2,7 +2,7 @@
 
 ## Decision
 
-Add a reusable downstream distribution-profile layer to the separately governed **Chromium-Core** and **ChromiumOS-Core** engines. Brave is the first reference family and defines the reusable four-profile template. Vanadium, Vivaldi and Edge use the same template.
+Add a reusable downstream distribution-profile layer to the separately governed **Chromium-Core** and **ChromiumOS-Core** engines. Brave is the first reference family and defines the reusable four-profile template. Vanadium, Vivaldi, Edge and the two KDE families (Falkon and AngelFish) use the same template.
 
 This registry is an architecture and intake contract. A profile is not evidence that its upstream source is open, forkable, licensed for redistribution, compatible with Stage3, secure, or build-qualified.
 
@@ -14,6 +14,8 @@ This registry is an architecture and intake contract. A profile is not evidence 
 | Vanadium | Vanadium Browser | Vanadium Browser | VanadiumOS | VanadiumOS |
 | Vivaldi | Vivaldi Browser | Vivaldium Browser | VivaldiOS | VivaldiumOS |
 | Edge | Edge Browser | Edgium Browser | EdgeOS | EdgiumOS |
+| KDE Falkon | Falkon Browser | Falkonium Browser | FalkonOS | FalkoniumOS |
+| KDE AngelFish | AngelFish Browser | AngelFishium Browser | AngelFishOS | AngelFishiumOS |
 
 The two Vanadium entries intentionally retain the requested display names; profile IDs and product-class metadata distinguish OEM and Community distributions.
 
@@ -39,6 +41,13 @@ The existing Brave integration samples upstream brave/brave-core and the owned f
 - **Vivaldi/Vivaldium:** Vivaldi is the OEM identity; Vivaldium is the proposed community identity. Do not assume Vivaldi proprietary source, services, assets or trademarks are available for reuse. The community profile must use independently reviewable and redistributable inputs.
 - **Edge/Edgium:** Edge is the OEM identity; Edgium is the proposed community identity. Do not assume Microsoft Edge source, proprietary components, services, assets or trademarks are available for reuse. The community profile must use independently reviewable and redistributable inputs.
 
+## KDE browser families
+
+- **Falkon:** Falkon Browser — OEM Product; Falkonium Browser — Community Product; FalkonOS — OEM Product; FalkoniumOS — Community Product. Falkon is a KDE/Qt WebEngine browser reference. The browser profile remains owned by Chromium-Core only as a downstream browser product contract; its Qt WebEngine/Chromium dependency must be pinned and qualified independently. ChromiumOS-Core owns the OS profiles and consumes only qualified pinned browser artifacts.
+- **AngelFish:** AngelFish Browser — OEM Product; AngelFishium Browser — Community Product; AngelFishOS — OEM Product; AngelFishiumOS — Community Product. AngelFish (Angelfish upstream project spelling) is treated as a KDE Kirigami/Qt Quick adaptive-browser UX and integration reference, not assumed to be a Chromium/Blink browser implementation. Its browser profile is an integration/product profile in Chromium-Core; engine compatibility, embedding boundaries and source scope require explicit audit before implementation.
+
+Falkonium and AngelFishium are proposed community product identities. They must be built only from independently reviewable, redistributable inputs; neither name grants upstream trademark, source, artwork or service rights.
+
 ## Required gates before build or distribution
 
 - Immutable source revision and complete dependency/DEPS lock.
@@ -52,6 +61,6 @@ The existing Brave integration samples upstream brave/brave-core and the owned f
 
 ## Current state and safety
 
-All 16 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
+All 24 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
 
 OEM Product and Community Product are distribution/governance classifications only. They do not grant trademark rights, OEM certification, security status, upstream endorsement or redistribution permission.
