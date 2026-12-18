@@ -54,10 +54,12 @@ rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/e
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
 setup_board --board=${chromiumos_board}
-# Explicitly reconcile the SDK's cross-toolchain set with the board's toolchain.conf.
-# setup_board initializes the board sysroot; cros_setup_toolchains ensures the
-# board-declared cross target is configured in the host SDK as well.
-sudo cros_setup_toolchains --include-boards=${chromiumos_board}
+# Reconfigure the SDK cross-toolchain profiles after board setup. The
+# ChromiumOS cros_setup_toolchains implementation skips active-profile
+# selection when installed package versions are unchanged unless --reconfig
+# is supplied; this explicitly refreshes crossdev config and reselects
+# the active GCC/binutils profiles for the board.
+sudo cros_setup_toolchains --reconfig --include-boards=${chromiumos_board}
 # GCC's sysroot wrapper derives its real compiler path from its invocation name:
 # when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
 # currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
