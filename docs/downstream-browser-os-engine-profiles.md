@@ -2,7 +2,7 @@
 
 ## Decision
 
-Add a reusable downstream distribution-profile layer to the separately governed **Chromium-Core** and **ChromiumOS-Core** engines. Brave is the first reference family and defines the reusable four-profile template. Vanadium, Vivaldi, Edge and the two KDE families (Falkon and AngelFish) use the same template.
+Add a reusable downstream distribution-profile layer to the separately governed **Chromium-Core** and **ChromiumOS-Core** engines. Brave is the first reference family and defines the reusable four-profile template. Vanadium, Vivaldi, Edge, the two KDE families (Falkon and AngelFish), Opera and OperaGX use the same template.
 
 This registry is an architecture and intake contract. A profile is not evidence that its upstream source is open, forkable, licensed for redistribution, compatible with Stage3, secure, or build-qualified.
 
@@ -16,6 +16,8 @@ This registry is an architecture and intake contract. A profile is not evidence 
 | Edge | Edge Browser | Edgium Browser | EdgeOS | EdgiumOS |
 | KDE Falkon | Falkon Browser | Falkonium Browser | FalkonOS | FalkoniumOS |
 | KDE AngelFish | AngelFish Browser | AngelFishium Browser | AngelFishOS | AngelFishiumOS |
+| Opera | Opera Browser | Operaium Browser | OperaOS | OperaiumOS |
+| OperaGX | OperaGX Browser | OperaGXium Browser | OperaGXOS | OperaGXiumOS |
 
 The two Vanadium entries intentionally retain the requested display names; profile IDs and product-class metadata distinguish OEM and Community distributions.
 
@@ -57,6 +59,15 @@ The separate KDE Union Browser contract records a bounded read-only source sampl
 
 The prior audit describes Falkon as a Qt Widgets / QtWebEngine Widgets desktop browser and Angelfish as a Kirigami / Qt Quick adaptive browser using QtWebEngine Quick. These are distinct QtWebEngine application lineages, not proof that either is implemented on Chromium's native Blink browser stack. Refresh current upstream/fork refs, dependency locks, complete source/license notices, security posture and build compatibility before assigning immutable revisions or enabling either profile. The existing KUB contract remains the detailed source of this read-only audit and browser integration boundary.
 
+## Opera browser families
+
+- **Opera:** Opera Browser — OEM Product; Operaium Browser — Community Product; OperaOS — OEM Product; OperaiumOS — Community Product.
+- **OperaGX:** OperaGX Browser — OEM Product; OperaGXium Browser — Community Product; OperaGXOS — OEM Product; OperaGXiumOS — Community Product.
+- Opera and Opera GX use Chromium/Blink technology, but their product source/customization layers are not treated as fully open source. The OEM profiles are intake contracts only: no proprietary Opera source, services, assets, binaries or trademarks are assumed available for source builds or redistribution.
+- Operaium and OperaGXium community profiles are separate Chromium-Core implementations. They may use Chromium and independently implemented, reviewable, redistributable features, but must not copy proprietary Opera/Opera GX code, services, assets or branding without documented permission.
+- The community OS profiles follow ChromiumOS-Core's independent manifest and release authority and consume only explicitly pinned, independently qualified browser artifacts. No Opera browser source or trademark rights are inherited by an OS profile.
+- Opera Software's own disclosures describe Opera browsers as incorporating Chromium technology and distinguish the company's proprietary product layers from open-source components. Source inventory, per-component licensing, patch provenance, trademark review and security/build qualification remain pending.
+
 ## Required gates before build or distribution
 
 - Immutable source revision and complete dependency/DEPS lock.
@@ -70,6 +81,6 @@ The prior audit describes Falkon as a Qt Widgets / QtWebEngine Widgets desktop b
 
 ## Current state and safety
 
-All 24 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
+All 32 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
 
 OEM Product and Community Product are distribution/governance classifications only. They do not grant trademark rights, OEM certification, security status, upstream endorsement or redistribution permission.
