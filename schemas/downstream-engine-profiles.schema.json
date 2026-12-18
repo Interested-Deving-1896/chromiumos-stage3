@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Downstream Browser and OS Engine Profiles",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "name",
+    "purpose",
+    "profile_template",
+    "core_engines",
+    "families",
+    "profiles",
+    "policy",
+    "qualification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "const": "downstream-browser-os-engine-profiles"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 20
+    },
+    "profile_template": {
+      "type": "object",
+      "required": [
+        "first_reference_family",
+        "template_order",
+        "required_gates",
+        "source_discovery_mode",
+        "promotion_mode"
+      ],
+      "properties": {
+        "first_reference_family": {
+          "const": "Brave"
+        },
+        "template_order": {
+          "const": [
+            "browser_oem",
+            "browser_community",
+            "os_oem",
+            "os_community"
+          ]
+        },
+        "required_gates": {
+          "type": "array",
+          "minItems": 7,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_discovery_mode": {
+          "const": "read_only"
+        },
+        "promotion_mode": {
+          "const": "reviewed_draft_pr_only"
+        }
+      },
+      "additionalProperties": false
+    },
+    "core_engines": {
+      "type": "object",
+      "required": [
+        "chromium_browser_core",
+        "chromiumos_core"
+      ],
+      "properties": {
+        "chromium_browser_core": {
+          "type": "object",
+          "required": [
+            "display_name",
+            "source_authority",
+            "owns",
+            "fsa_sync",
+            "bdfs_artifacts"
+          ],
+          "properties": {
+            "display_name": {
+              "const": "Chromium-Core"
+            },
+            "source_authority": {
+              "type": "string"
+            },
+            "owns": {
+              "type": "array",
+              "minItems": 3
+            },
+            "fsa_sync": {
+              "const": "reviewable_pr_only"
+            },
+            "bdfs_artifacts": {
+              "const": "immutable_provenance_gated"
+            }
+          }
+        },
+        "chromiumos_core": {
+          "type": "object",
+          "required": [
+            "display_name",
+            "source_authority",
+            "owns",
+            "browser_consumption",
+            "fsa_sync",
+            "bdfs_artifacts"
+          ],
+          "properties": {
+            "display_name": {
+              "const": "ChromiumOS-Core"
+            },
+            "source_authority": {
+              "type": "string"
+            },
+            "owns": {
+              "type": "array",
+              "minItems": 6
+            },
+            "browser_consumption": {
+              "const": "qualified_pinned_browser_artifact_only"
+            },
+            "fsa_sync": {
+              "const": "reviewable_pr_only"
+            },
+            "bdfs_artifacts": {
+              "const": "immutable_provenance_gated"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "families": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "template",
+          "profiles"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "brave",
+              "vanadium",
+              "vivaldi",
+              "edge",
+              "kde-falkon",
+              "kde-angelfish",
+              "opera",
+              "opera-gx"
+            ]
+          },
+          "template": {
+            "type": "boolean"
+          },
+          "profiles": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "brand",
+          "product_kind",
+          "product_class",
+          "distribution_id",
+          "engine",
+          "source_scope",
+          "source_status",
+          "source_revision",
+          "upstream_ancestry_verified",
+          "license_review",
+          "trademark_review",
+          "security_review",
+          "reproducible_build_qualification",
+          "release_authority",
+          "os_browser_dependency"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "product_kind": {
+            "enum": [
+              "browser",
+              "operating_system"
+            ]
+          },
+          "product_class": {
+            "enum": [
+              "OEM Product",
+              "Community Product"
+            ]
+          },
+          "distribution_id": {
+            "type": "string"
+          },
+          "engine": {
+            "enum": [
+              "Chromium-Core",
+              "ChromiumOS-Core"
+            ]
+          },
+          "source_scope": {
+            "type": "string"
+          },
+          "source_status": {
+            "const": "discovery_pending"
+          },
+          "source_revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "upstream_ancestry_verified": {
+            "const": false
+          },
+          "license_review": {
+            "const": "pending"
+          },
+          "trademark_review": {
+            "const": "pending"
+          },
+          "security_review": {
+            "const": "pending"
+          },
+          "reproducible_build_qualification": {
+            "const": "not_started"
+          },
+          "release_authority": {
+            "enum": [
+              "chromium_browser_release_lifecycle",
+              "chromiumos_release_lifecycle"
+            ]
+          },
+          "os_browser_dependency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "automatic_source_clone",
+        "automatic_build",
+        "automatic_install",
+        "automatic_merge",
+        "automatic_source_promotion",
+        "automatic_brand_asset_reuse",
+        "automatic_trademark_use",
+        "automatic_signing",
+        "automatic_firmware_flash",
+        "automatic_device_mutation",
+        "automatic_os_update_rollout",
+        "automatic_release_publication",
+        "require_immutable_source_revision",
+        "require_ancestry_and_patch_inventory",
+        "require_license_review",
+        "require_trademark_and_brand_asset_review",
+        "require_security_review",
+        "require_reproducible_build_qualification",
+        "require_independent_browser_and_os_release_authority"
+      ],
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "required": [
+        "all_profiles_qualified",
+        "brave_template_qualified",
+        "source_repositories_audited",
+        "license_and_trademark_audits_complete",
+        "security_audits_complete",
+        "builds_executed",
+        "images_built",
+        "device_testing_complete"
+      ],
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "additionalProperties": false
+}

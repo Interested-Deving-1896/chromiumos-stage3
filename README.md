@@ -8,6 +8,7 @@ ChromiumOS-stage3 is a ChromiumOS-focused source, build-integration and release-
 ## Architecture
 
 - [Brave Core integration](docs/brave-chromium-core-integration.md) defines separate **Chromium-Core** (browser) and **ChromiumOS-Core** (OS) profiles, with upstream/fork inventory, schema, validator and CI. Brave Core remains an optional browser customization layer; fork ancestry and patch provenance are not yet qualified.
+- [Downstream Browser and OS Engine Profiles](docs/downstream-browser-os-engine-profiles.md) registers 32 OEM/Community profiles across Brave/Bravium, Vanadium, Vivaldi/Vivaldium, Edge/Edgium, KDE Falkon/Falkonium, KDE AngelFish/AngelFishium, Opera/Operaium and OperaGX/OperaGXium. Brave is the first four-profile template; Chromium-Core and ChromiumOS-Core retain separate source and release authorities, and all profiles remain discovery-pending until source, license, trademark, security and reproducible-build gates pass.
 
 - [FSA Chromium source discovery and mirror refresh](docs/fsa-chromium-source-discovery-reclone.md) with [separate Chromium Browser/ChromiumOS source-management contract](integrations/fsa-chromium-source-management.json), schema, validator and tests. FSA inventory is read-only; shallow reclone/history rewrite remains disabled pending per-project provenance and explicit approval.
 
