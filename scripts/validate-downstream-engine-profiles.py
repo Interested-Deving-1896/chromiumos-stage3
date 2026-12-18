@@ -11,6 +11,8 @@ EXPECTED = {
  "edge": ["edge_browser_oem", "edgium_browser_community", "edgeos_oem", "edgiumos_community"],
  "kde-falkon": ["falkon_browser_oem", "falkonium_browser_community", "falkonos_oem", "falkoniumos_community"],
  "kde-angelfish": ["angelfish_browser_oem", "angelfishium_browser_community", "angelfishos_oem", "angelfishiumos_community"],
+ "opera": ["opera_browser_oem", "operaium_browser_community", "operaos_oem", "operaiumos_community"],
+ "opera-gx": ["operagx_browser_oem", "operagxium_browser_community", "operagxos_oem", "operagxiumos_community"],
 }
 EXPECTED_CLASSES = {
  "brave_browser_oem": ("Brave Browser", "browser", "OEM Product", "Chromium-Core"),
@@ -37,6 +39,14 @@ EXPECTED_CLASSES = {
  "angelfishium_browser_community": ("AngelFishium Browser", "browser", "Community Product", "Chromium-Core"),
  "angelfishos_oem": ("AngelFishOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
  "angelfishiumos_community": ("AngelFishiumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
+ "opera_browser_oem": ("Opera Browser", "browser", "OEM Product", "Chromium-Core"),
+ "operaium_browser_community": ("Operaium Browser", "browser", "Community Product", "Chromium-Core"),
+ "operaos_oem": ("OperaOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
+ "operaiumos_community": ("OperaiumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
+ "operagx_browser_oem": ("OperaGX Browser", "browser", "OEM Product", "Chromium-Core"),
+ "operagxium_browser_community": ("OperaGXium Browser", "browser", "Community Product", "Chromium-Core"),
+ "operagxos_oem": ("OperaGXOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
+ "operagxiumos_community": ("OperaGXiumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
 }
 FALSE_POLICIES = ("automatic_source_clone", "automatic_build", "automatic_install", "automatic_merge", "automatic_source_promotion", "automatic_brand_asset_reuse", "automatic_trademark_use", "automatic_signing", "automatic_firmware_flash", "automatic_device_mutation", "automatic_os_update_rollout", "automatic_release_publication")
 TRUE_POLICIES = ("require_immutable_source_revision", "require_ancestry_and_patch_inventory", "require_license_review", "require_trademark_and_brand_asset_review", "require_security_review", "require_reproducible_build_qualification", "require_independent_browser_and_os_release_authority")
@@ -80,7 +90,7 @@ def main():
  errors = validate(data)
  if errors: raise SystemExit("\n".join("ERROR: " + e for e in errors))
  print("Downstream Browser/OS Engine Profile contract: valid")
- print("24 profiles / 6 families / Brave reference template; Falkon and AngelFish are KDE families")
+ print("32 profiles / 8 families / Brave reference template; includes KDE, Opera and OperaGX families")
  print("Chromium-Core and ChromiumOS-Core release authorities remain independent")
  print("All source, legal, security and build qualification gates remain closed")
 if __name__ == "__main__": main()
