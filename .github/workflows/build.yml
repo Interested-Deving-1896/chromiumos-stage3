@@ -1,9 +1,22 @@
 name: Build ChromiumOS Stage3 using Github Actions
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish a GitHub Release after the build (default: false)"
+        required: false
+        default: false
+        type: boolean
   push:
     branches:
       - 'main'
+      - 'feat/reven-dual-source-overlay-import'
+    paths-ignore:
+      - 'README.md'
+      - 'BUILDING.md'
+  pull_request:
+    branches:
+      - 'incus-reven-release-contract'
     paths-ignore:
       - 'README.md'
       - 'BUILDING.md'
@@ -42,6 +55,7 @@ jobs:
           path: chromiumos_stage3_*.tar.gz
           if-no-files-found: error
   release:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
     name: Make a ChromiumOS Stage3 release
     permissions:
       contents: write

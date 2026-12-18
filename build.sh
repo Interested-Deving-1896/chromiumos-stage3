@@ -2,7 +2,7 @@
 
 set -e
 
-chromiumos_short_version=R144
+chromiumos_short_version=R158
 
 chromiumos_long_version=$(git ls-remote https://chromium.googlesource.com/chromiumos/third_party/kernel/ | grep "refs/heads/release-${chromiumos_short_version}" | head -1 | sed -e 's#.*\t##' -e 's#chromeos-.*##' | sort -u | cut -d'-' -f2,3)
 
@@ -46,17 +46,57 @@ repo sync -j4
 
 cros_sdk <<'CHROMIUMOS_BUILD'
 set -e
+# Install the host SDK/toolchain before setting up or emerging the board sysroot.
+# ChromiumOS cross-compilation relies on host-side compiler wrappers; target sysroot
+# GCC cannot bootstrap those wrappers while it is itself being compiled.
+sudo emerge --getbinpkg --usepkgonly virtual/target-chromium-os-sdk
 rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/external/avb
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
 setup_board --board=${chromiumos_board}
+# Reconfigure the toolchains in the Reven board sysroot, not the SDK host
+# root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
+# where gcc-config and the target compiler wrappers must be selected and present.
+# Chromite's --sysroot option applies package reconciliation and active GCC/
+# binutils profile selection to this exact root.
+board_root="/build/${chromiumos_board}"
+sudo cros_setup_toolchains --reconfig --include-boards=${chromiumos_board} --sysroot="${board_root}"
+# GCC's sysroot wrapper derives its real compiler path from its invocation name:
+# when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
+# currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
+# but omits the compatibility alias. ChromiumOS's earlier GCC ebuild explicitly
+# created cc.real -> gcc.real for this reason (crbug.com/1090449). Recreate that
+# idempotent alias inside the board root, and only when gcc.real exists.
+cross_target=x86_64-cros-linux-gnu
+cross_gcc_real="${board_root}/usr/bin/${cross_target}-gcc.real"
+cross_cc_real="${board_root}/usr/bin/${cross_target}-cc.real"
+if [[ -x "${cross_gcc_real}" && ! -e "${cross_cc_real}" ]]; then
+  sudo ln -s "${cross_target}-gcc.real" "${cross_cc_real}"
+fi
+# Verify the board-root profile and the exact compiler-wrapper contract used by
+# the later chrooted GCC bootstrap. Do not infer host-root state from this check.
+if [[ ! -x "${cross_gcc_real}" || ! -x "${cross_cc_real}" ]]; then
+  echo "Reven board-root GCC real compiler or cc compatibility alias is unavailable." >&2
+  echo "Board toolchain configuration:" >&2
+  cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
+  echo "Board-root GCC selection:" >&2
+  sudo env ROOT="${board_root}" gcc-config -c "${cross_target}" >&2 || true
+  echo "Board-root GCC/binutils profile files:" >&2
+  find "${board_root}/etc/env.d/gcc" "${board_root}/etc/env.d/binutils" -maxdepth 1 -type f -print -exec sed -n '1,80p' {} \\; 2>&1 || true
+  echo "Board-root target compiler candidates:" >&2
+  find "${board_root}/usr/bin" "${board_root}/usr/libexec" "${board_root}/usr/lib/gcc" -maxdepth 3 \\( -name "*${cross_target}*" -o -name "gcc.real" -o -name "cc.real" \\) -print 2>/dev/null | head -100 >&2 || true
+  echo "Target toolchain package set:" >&2
+  cros_setup_toolchains --show-packages "${cross_target}" >&2 || true
+  exit 1
+fi
+"${cross_cc_real}" -dumpmachine
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.mask
 sudo sed -i -z 's@local targetenv@local targetenv\n\treturn@g' /mnt/host/source/src/third_party/chromiumos-overlay/profiles/base/profile.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-apps/sed/sed.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-devel/bc/bc.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-apps/mawk/mawk.bashrc
-sudo sed -i -z 's@local sysroot_wrapper_file=host_wrapper@return\n\t\tlocal sysroot_wrapper_file=host_wrapper@g' /mnt/host/source/src/third_party/chromiumos-overlay/sys-devel/gcc/gcc-*.ebuild
+# Preserve the ChromiumOS GCC host-wrapper installation: it creates cc.real and the compiler wrapper links required by the build.
 sudo sed -i '/virtual\/perl-Math-BigInt/d' /mnt/host/source/src/third_party/portage-stable/dev-lang/perl/perl-*.ebuild
 echo -e '#!/bin/bash\nexec \$1' | sudo tee /mnt/host/source/src/platform2/common-mk/meson_test.py
 sudo sed -i '/sys-libs\/glibc/!d' /build/reven/etc/portage/profile/package.provided
