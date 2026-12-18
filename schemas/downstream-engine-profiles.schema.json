@@ -135,7 +135,7 @@
     "families": {
       "type": "array",
       "minItems": 4,
-      "maxItems": 4,
+      "maxItems": 6,
       "items": {
         "type": "object",
         "required": [
@@ -149,7 +149,9 @@
               "brave",
               "vanadium",
               "vivaldi",
-              "edge"
+              "edge",
+              "kde-falkon",
+              "kde-angelfish"
             ]
           },
           "template": {
@@ -170,8 +172,8 @@
     },
     "profiles": {
       "type": "array",
-      "minItems": 16,
-      "maxItems": 16,
+      "minItems": 24,
+      "maxItems": 24,
       "items": {
         "type": "object",
         "required": [
