@@ -54,44 +54,42 @@ rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/e
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
 setup_board --board=${chromiumos_board}
-# Reconfigure the SDK cross-toolchain profiles after board setup. The
-# ChromiumOS cros_setup_toolchains implementation skips active-profile
-# selection when installed package versions are unchanged unless --reconfig
-# is supplied; this explicitly refreshes crossdev config and reselects
-# the active GCC/binutils profiles for the board.
-sudo cros_setup_toolchains --reconfig --include-boards=${chromiumos_board}
+# Reconfigure the toolchains in the Reven board sysroot, not the SDK host
+# root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
+# where gcc-config and the target compiler wrappers must be selected and present.
+# Chromite's --sysroot option applies package reconciliation and active GCC/
+# binutils profile selection to this exact root.
+board_root="/build/${chromiumos_board}"
+sudo cros_setup_toolchains --reconfig --include-boards=${chromiumos_board} --sysroot="${board_root}"
 # GCC's sysroot wrapper derives its real compiler path from its invocation name:
 # when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
 # currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
 # but omits the compatibility alias. ChromiumOS's earlier GCC ebuild explicitly
 # created cc.real -> gcc.real for this reason (crbug.com/1090449). Recreate that
-# idempotent alias only when the canonical gcc.real target exists.
+# idempotent alias inside the board root, and only when gcc.real exists.
 cross_target=x86_64-cros-linux-gnu
-cross_gcc_real="/usr/bin/${cross_target}-gcc.real"
-cross_cc_real="/usr/bin/${cross_target}-cc.real"
+cross_gcc_real="${board_root}/usr/bin/${cross_target}-gcc.real"
+cross_cc_real="${board_root}/usr/bin/${cross_target}-cc.real"
 if [[ -x "${cross_gcc_real}" && ! -e "${cross_cc_real}" ]]; then
   sudo ln -s "${cross_target}-gcc.real" "${cross_cc_real}"
 fi
-# Verify the exact wrapper contract used by sysroot_wrapper.hardened.ccache.
+# Verify the board-root profile and the exact compiler-wrapper contract used by
+# the later chrooted GCC bootstrap. Do not infer host-root state from this check.
 if [[ ! -x "${cross_gcc_real}" || ! -x "${cross_cc_real}" ]]; then
-  echo "Cross GCC real compiler or its cc compatibility alias is unavailable." >&2
+  echo "Reven board-root GCC real compiler or cc compatibility alias is unavailable." >&2
   echo "Board toolchain configuration:" >&2
   cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
-  echo "Cross GCC selection:" >&2
-  gcc-config -c "${cross_target}" >&2 || true
-  echo "Candidate compiler executables on PATH:" >&2
-  type -a "${cross_target}-gcc" "${cross_target}-gcc.real" "${cross_target}-cc" "${cross_target}-cc.real" "${cross_target}-clang" 2>&1 || true
-  echo "Cross-toolchain files in host and board roots:" >&2
-  find /usr /build/${chromiumos_board}/usr -maxdepth 7 \\( -name "*${cross_target}*" -o -name "gcc.real" -o -name "cc.real" \\) -print 2>/dev/null | head -160 >&2 || true
-  echo "Relevant compiler directories:" >&2
-  for compiler_dir in /usr/bin /usr/local/bin /usr/lib/gcc /usr/libexec /usr/x86_64-cros-linux-gnu /build/${chromiumos_board}/usr/bin /build/${chromiumos_board}/usr/lib; do
-    if [[ -e "${compiler_dir}" ]]; then ls -ld "${compiler_dir}" >&2; fi
-  done
-  echo "Toolchain package ownership and config:" >&2
-  emerge --info cross-x86_64-cros-linux-gnu 2>&1 | tail -60 >&2 || true
+  echo "Board-root GCC selection:" >&2
+  sudo env ROOT="${board_root}" gcc-config -c "${cross_target}" >&2 || true
+  echo "Board-root GCC/binutils profile files:" >&2
+  find "${board_root}/etc/env.d/gcc" "${board_root}/etc/env.d/binutils" -maxdepth 1 -type f -print -exec sed -n '1,80p' {} \\; 2>&1 || true
+  echo "Board-root target compiler candidates:" >&2
+  find "${board_root}/usr/bin" "${board_root}/usr/libexec" "${board_root}/usr/lib/gcc" -maxdepth 3 \\( -name "*${cross_target}*" -o -name "gcc.real" -o -name "cc.real" \\) -print 2>/dev/null | head -100 >&2 || true
+  echo "Target toolchain package set:" >&2
+  cros_setup_toolchains --show-packages "${cross_target}" >&2 || true
   exit 1
 fi
-"${cross_target}-cc" -dumpmachine
+"${cross_cc_real}" -dumpmachine
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.mask
 sudo sed -i -z 's@local targetenv@local targetenv\n\treturn@g' /mnt/host/source/src/third_party/chromiumos-overlay/profiles/base/profile.bashrc
