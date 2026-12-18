@@ -134,8 +134,8 @@
     },
     "families": {
       "type": "array",
-      "minItems": 4,
-      "maxItems": 6,
+      "minItems": 8,
+      "maxItems": 8,
       "items": {
         "type": "object",
         "required": [
@@ -151,7 +151,9 @@
               "vivaldi",
               "edge",
               "kde-falkon",
-              "kde-angelfish"
+              "kde-angelfish",
+              "opera",
+              "opera-gx"
             ]
           },
           "template": {
@@ -172,8 +174,8 @@
     },
     "profiles": {
       "type": "array",
-      "minItems": 24,
-      "maxItems": 24,
+      "minItems": 32,
+      "maxItems": 32,
       "items": {
         "type": "object",
         "required": [
