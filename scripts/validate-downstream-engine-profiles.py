@@ -54,9 +54,9 @@ def validate(data):
  errors = []
  if data.get("name") != "downstream-browser-os-engine-profiles": errors.append("unexpected registry name")
  profiles = {p.get("id"): p for p in data.get("profiles", [])}
- if set(profiles) != set(EXPECTED_CLASSES): errors.append("profile IDs do not match the required 24-profile inventory")
+ if set(profiles) != set(EXPECTED_CLASSES): errors.append("profile IDs do not match the required 32-profile inventory")
  families = {f.get("id"): f for f in data.get("families", [])}
- if set(families) != set(EXPECTED): errors.append("family inventory must include Brave, Vanadium, Vivaldi, Edge and the two KDE families")
+ if set(families) != set(EXPECTED): errors.append("family inventory must include Brave, Vanadium, Vivaldi, Edge, both KDE families, Opera and OperaGX")
  for family, ids in EXPECTED.items():
   item = families.get(family, {})
   if item.get("profiles") != ids: errors.append(family + ": family profile mapping/order mismatch")
