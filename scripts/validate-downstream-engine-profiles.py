@@ -68,7 +68,7 @@ def validate(data):
 def main():
  data = json.loads(DATA_PATH.read_text())
  errors = validate(data)
- if errors: raise SystemExit("\\n".join("ERROR: " + e for e in errors))
+ if errors: raise SystemExit("\n".join("ERROR: " + e for e in errors))
  print("Downstream Browser/OS Engine Profile contract: valid")
  print("16 profiles / 4 families / Brave reference template")
  print("Chromium-Core and ChromiumOS-Core release authorities remain independent")
