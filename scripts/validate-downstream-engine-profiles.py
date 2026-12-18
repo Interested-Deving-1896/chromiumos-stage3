@@ -9,6 +9,8 @@ EXPECTED = {
  "vanadium": ["vanadium_browser_oem", "vanadium_browser_community", "vanadiumos_oem", "vanadiumos_community"],
  "vivaldi": ["vivaldi_browser_oem", "vivaldium_browser_community", "vivaldios_oem", "vivaldiumos_community"],
  "edge": ["edge_browser_oem", "edgium_browser_community", "edgeos_oem", "edgiumos_community"],
+ "kde-falkon": ["falkon_browser_oem", "falkonium_browser_community", "falkonos_oem", "falkoniumos_community"],
+ "kde-angelfish": ["angelfish_browser_oem", "angelfishium_browser_community", "angelfishos_oem", "angelfishiumos_community"],
 }
 EXPECTED_CLASSES = {
  "brave_browser_oem": ("Brave Browser", "browser", "OEM Product", "Chromium-Core"),
@@ -27,6 +29,14 @@ EXPECTED_CLASSES = {
  "edgium_browser_community": ("Edgium Browser", "browser", "Community Product", "Chromium-Core"),
  "edgeos_oem": ("EdgeOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
  "edgiumos_community": ("EdgiumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
+ "falkon_browser_oem": ("Falkon Browser", "browser", "OEM Product", "Chromium-Core"),
+ "falkonium_browser_community": ("Falkonium Browser", "browser", "Community Product", "Chromium-Core"),
+ "falkonos_oem": ("FalkonOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
+ "falkoniumos_community": ("FalkoniumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
+ "angelfish_browser_oem": ("AngelFish Browser", "browser", "OEM Product", "Chromium-Core"),
+ "angelfishium_browser_community": ("AngelFishium Browser", "browser", "Community Product", "Chromium-Core"),
+ "angelfishos_oem": ("AngelFishOS", "operating_system", "OEM Product", "ChromiumOS-Core"),
+ "angelfishiumos_community": ("AngelFishiumOS", "operating_system", "Community Product", "ChromiumOS-Core"),
 }
 FALSE_POLICIES = ("automatic_source_clone", "automatic_build", "automatic_install", "automatic_merge", "automatic_source_promotion", "automatic_brand_asset_reuse", "automatic_trademark_use", "automatic_signing", "automatic_firmware_flash", "automatic_device_mutation", "automatic_os_update_rollout", "automatic_release_publication")
 TRUE_POLICIES = ("require_immutable_source_revision", "require_ancestry_and_patch_inventory", "require_license_review", "require_trademark_and_brand_asset_review", "require_security_review", "require_reproducible_build_qualification", "require_independent_browser_and_os_release_authority")
@@ -34,9 +44,9 @@ def validate(data):
  errors = []
  if data.get("name") != "downstream-browser-os-engine-profiles": errors.append("unexpected registry name")
  profiles = {p.get("id"): p for p in data.get("profiles", [])}
- if set(profiles) != set(EXPECTED_CLASSES): errors.append("profile IDs do not match the required 16-profile inventory")
+ if set(profiles) != set(EXPECTED_CLASSES): errors.append("profile IDs do not match the required 24-profile inventory")
  families = {f.get("id"): f for f in data.get("families", [])}
- if set(families) != set(EXPECTED): errors.append("family inventory must be Brave, Vanadium, Vivaldi and Edge")
+ if set(families) != set(EXPECTED): errors.append("family inventory must include Brave, Vanadium, Vivaldi, Edge and the two KDE families")
  for family, ids in EXPECTED.items():
   item = families.get(family, {})
   if item.get("profiles") != ids: errors.append(family + ": family profile mapping/order mismatch")
@@ -70,7 +80,7 @@ def main():
  errors = validate(data)
  if errors: raise SystemExit("\n".join("ERROR: " + e for e in errors))
  print("Downstream Browser/OS Engine Profile contract: valid")
- print("16 profiles / 4 families / Brave reference template")
+ print("24 profiles / 6 families / Brave reference template; Falkon and AngelFish are KDE families")
  print("Chromium-Core and ChromiumOS-Core release authorities remain independent")
  print("All source, legal, security and build qualification gates remain closed")
 if __name__ == "__main__": main()
