@@ -48,6 +48,15 @@ The existing Brave integration samples upstream brave/brave-core and the owned f
 
 Falkonium and AngelFishium are proposed community product identities. They must be built only from independently reviewable, redistributable inputs; neither name grants upstream trademark, source, artwork or service rights.
 
+## Existing KDE source-audit evidence
+
+The separate KDE Union Browser contract records a bounded read-only source sample dated 2026-12-08:
+
+- **Falkon:** canonical [KDE/falkon](https://github.com/KDE/falkon); owned comparison fork [Interested-Deving-1896/falkon](https://github.com/Interested-Deving-1896/falkon). At the 2026-12-07 sampled commits, GitHub compare reported the fork tip as merge base and upstream 169 commits ahead, with the fork 0 commits ahead. The sample is not a current immutable source lock or a complete tree/license audit.
+- **Angelfish:** canonical [KDE/angelfish](https://github.com/KDE/angelfish); owned comparison fork [Interested-Deving-1896/angelfish](https://github.com/Interested-Deving-1896/angelfish). At the 2026-12-07 sampled commits, GitHub compare reported the fork tip as merge base and upstream 168 commits ahead, with the fork 0 commits ahead. The sample is not a current immutable source lock or a complete tree/license audit.
+
+The prior audit describes Falkon as a Qt Widgets / QtWebEngine Widgets desktop browser and Angelfish as a Kirigami / Qt Quick adaptive browser using QtWebEngine Quick. These are distinct QtWebEngine application lineages, not proof that either is implemented on Chromium's native Blink browser stack. Refresh current upstream/fork refs, dependency locks, complete source/license notices, security posture and build compatibility before assigning immutable revisions or enabling either profile. The existing KUB contract remains the detailed source of this read-only audit and browser integration boundary.
+
 ## Required gates before build or distribution
 
 - Immutable source revision and complete dependency/DEPS lock.
