@@ -1,0 +1,40 @@
+name: Validate downstream browser and OS engine profiles
+
+on:
+  pull_request:
+    paths:
+      - "docs/downstream-browser-os-engine-profiles.md"
+      - "integrations/downstream-engine-profiles.json"
+      - "schemas/downstream-engine-profiles.schema.json"
+      - "scripts/validate-downstream-engine-profiles.py"
+      - "tests/test_downstream_engine_profiles.py"
+      - ".github/workflows/validate-downstream-engine-profiles.yml"
+      - "README.md"
+  push:
+    branches: [main]
+    paths:
+      - "docs/downstream-browser-os-engine-profiles.md"
+      - "integrations/downstream-engine-profiles.json"
+      - "schemas/downstream-engine-profiles.schema.json"
+      - "scripts/validate-downstream-engine-profiles.py"
+      - "tests/test_downstream_engine_profiles.py"
+      - ".github/workflows/validate-downstream-engine-profiles.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: downstream-engine-profiles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # ratchet:actions/checkout@v7
+      - name: Validate downstream profile contract
+        run: python3 scripts/validate-downstream-engine-profiles.py
+      - name: Run focused profile tests
+        run: python3 -m unittest discover -s tests -p 'test_downstream_engine_profiles.py' -v
