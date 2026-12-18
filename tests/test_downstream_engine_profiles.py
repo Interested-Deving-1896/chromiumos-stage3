@@ -6,8 +6,8 @@ validator = importlib.util.module_from_spec(spec); spec.loader.exec_module(valid
 class DownstreamEngineProfileTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls): cls.data = json.loads((ROOT / 'integrations/downstream-engine-profiles.json').read_text())
- def test_complete_sixteen_profile_inventory(self):
-  self.assertEqual(validator.validate(self.data), []); self.assertEqual(len(self.data['profiles']), 16)
+ def test_complete_twenty_four_profile_inventory(self):
+  self.assertEqual(validator.validate(self.data), []); self.assertEqual(len(self.data['profiles']), 24)
  def test_brave_is_first_reference_template(self):
   families = {x['id']: x for x in self.data['families']}; self.assertTrue(families['brave']['template'])
   self.assertFalse(any(families[x]['template'] for x in ('vanadium', 'vivaldi', 'edge')))
