@@ -81,6 +81,6 @@ The prior audit describes Falkon as a Qt Widgets / QtWebEngine Widgets desktop b
 
 ## Current state and safety
 
-All 32 profiles are registered as `discovery_pending`; no source revisions are asserted. The four families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
+All 32 profiles are registered as `discovery_pending`; no source revisions are asserted. The registered families are architecture profiles, not completed integrations. No repositories are cloned, builds or package hooks executed, browsers installed, images built, releases published, keys used, devices changed, firmware flashed or updates rolled out by this contract.
 
 OEM Product and Community Product are distribution/governance classifications only. They do not grant trademark rights, OEM certification, security status, upstream endorsement or redistribution permission.
