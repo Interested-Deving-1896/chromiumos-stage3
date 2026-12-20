@@ -60,7 +60,21 @@ setup_board --board=${chromiumos_board}
 # Chromite's --sysroot option applies package reconciliation and active GCC/
 # binutils profile selection to this exact root.
 board_root="/build/${chromiumos_board}"
-sudo cros_setup_toolchains --reconfig --include-boards=${chromiumos_board} --sysroot="${board_root}"
+# Restrict reconciliation to board toolchains. Chromite's board setup path
+# uses --targets=boards with --include-boards; the default target set is the
+# SDK and includes host/SDK packages that do not belong in this board sysroot.
+# Confirm the requested root is the actual Reven sysroot before mutating it.
+resolved_board_root="$(readlink -f "${board_root}")"
+if [[ ! -d "${board_root}/etc/portage" || ! -L "${board_root}/etc/portage/make.profile" ]]; then
+  echo "Reven board sysroot/profile is not initialized: ${board_root}" >&2
+  ls -ld "${board_root}" "${board_root}/etc/portage" "${board_root}/etc/portage/make.profile" 2>&1 || true
+  exit 1
+fi
+if [[ "${resolved_board_root}" != "${board_root}" ]]; then
+  echo "Reven board sysroot resolves unexpectedly: ${board_root} -> ${resolved_board_root}" >&2
+  exit 1
+fi
+sudo cros_setup_toolchains --reconfig --targets=boards --include-boards=${chromiumos_board} --sysroot="${board_root}"
 # GCC's sysroot wrapper derives its real compiler path from its invocation name:
 # when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
 # currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
