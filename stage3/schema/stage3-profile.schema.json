@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chromiumos-stage3.dev/schemas/stage3-profile.schema.json",
+  "title": "Chromium Stage3 Pipeline Profile",
+  "description": "Pipeline identity and storage-adapter contract. It does not certify that BDFS can be mounted or that a build can complete.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "pipeline_id", "display_name", "source_authority", "stage3_root", "artifact_namespace", "storage", "execution"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "pipeline_id": { "enum": ["chromium-browser", "chromiumos"] },
+    "display_name": { "type": "string", "minLength": 1 },
+    "source_authority": { "type": "string", "minLength": 1 },
+    "stage3_root": { "type": "string", "pattern": "^/stage3/(chromium-browser|chromiumos)$" },
+    "artifact_namespace": { "type": "string", "pattern": "^artifacts/(chromium-browser|chromiumos)/$" },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["backend", "mountpoint", "upper", "lower", "write_scope"],
+      "properties": {
+        "backend": { "const": "bdfs-blend" },
+        "mountpoint": { "const": "/mnt/bdfs-stage3" },
+        "upper": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["filesystem", "subvolume", "writable"],
+          "properties": {
+            "filesystem": { "const": "btrfs" },
+            "subvolume": { "type": "string", "minLength": 1 },
+            "writable": { "const": true }
+          }
+        },
+        "lower": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["filesystem", "immutable", "digest_required"],
+          "properties": {
+            "filesystem": { "const": "dwarfs" },
+            "immutable": { "const": true },
+            "digest_required": { "const": true }
+          }
+        },
+        "write_scope": { "type": "string", "minLength": 1 }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "bdfs_runtime_required", "build_enabled", "host_mutation"],
+      "properties": {
+        "status": { "enum": ["contract-only", "runtime-qualified", "build-qualified"] },
+        "bdfs_runtime_required": { "const": true },
+        "build_enabled": { "const": false },
+        "host_mutation": { "const": false }
+      }
+    },
+    "consumes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    }
+  }
+}
