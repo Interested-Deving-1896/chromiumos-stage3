@@ -58,7 +58,57 @@ git clone -b android16-release https://android.googlesource.com/platform/externa
 # chromiumos:features/llvm parent before board setup completes. The explicit,
 # board-only toolchain reconciliation below runs after initialization against
 # /build/${chromiumos_board} instead.
-setup_board --board=${chromiumos_board} --skip-toolchain-update
+# Select the setup_board toolchain-refresh switch from this pinned Chromite CLI.
+# Auto mode prefers the newer spelling when available, then falls back to the
+# legacy spelling. An explicit selection is never silently substituted.
+toolchain_mode="${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}"
+case "${toolchain_mode}" in
+  auto|skip|no) ;;
+  *)
+    echo "Invalid CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE='${toolchain_mode}'; expected auto, skip, or no." >&2
+    exit 2
+    ;;
+esac
+setup_board_help="$(setup_board --help 2>&1 || true)"
+has_skip=0
+has_no=0
+if grep -Eq '(^|[[:space:],])--skip-toolchain-update([=[:space:],]|$)' <<< "${setup_board_help}"; then
+  has_skip=1
+fi
+if grep -Eq '(^|[[:space:],])--no-toolchain-update([=[:space:],]|$)' <<< "${setup_board_help}"; then
+  has_no=1
+fi
+case "${toolchain_mode}" in
+  auto)
+    if (( has_no )); then
+      setup_board_toolchain_flag=--no-toolchain-update
+    elif (( has_skip )); then
+      setup_board_toolchain_flag=--skip-toolchain-update
+    else
+      echo "setup_board exposes neither supported toolchain-refresh switch." >&2
+      printf '%s\\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    ;;
+  skip)
+    if (( ! has_skip )); then
+      echo "Requested --skip-toolchain-update, but this setup_board does not advertise it." >&2
+      printf '%s\\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    setup_board_toolchain_flag=--skip-toolchain-update
+    ;;
+  no)
+    if (( ! has_no )); then
+      echo "Requested --no-toolchain-update, but this setup_board does not advertise it." >&2
+      printf '%s\\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    setup_board_toolchain_flag=--no-toolchain-update
+    ;;
+esac
+echo "setup_board toolchain mode: ${toolchain_mode}; selected flag: ${setup_board_toolchain_flag}"
+setup_board --board="${chromiumos_board}" "${setup_board_toolchain_flag}"
 # Reconfigure the toolchains in the Reven board sysroot, not the SDK host
 # root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
 # where gcc-config and the target compiler wrappers must be selected and present.
