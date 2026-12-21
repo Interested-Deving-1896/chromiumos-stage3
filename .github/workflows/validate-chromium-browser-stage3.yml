@@ -18,6 +18,7 @@ on:
       - ".github/workflows/validate-chromium-browser-stage3.yml"
       - "docs/architecture/bdfs-stage3-dual-pipeline.md"
 
+# Contract-only validation; no BDFS mount or build execution is permitted here.
 permissions:
   contents: read
 
