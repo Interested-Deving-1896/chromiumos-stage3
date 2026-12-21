@@ -1,0 +1,35 @@
+name: Validate Chromium Browser Stage3 contract
+
+on:
+  pull_request:
+    paths:
+      - "stage3/**"
+      - "scripts/validate-stage3-profiles.py"
+      - "tests/test_stage3_profiles.py"
+      - ".github/workflows/validate-chromium-browser-stage3.yml"
+      - "docs/architecture/bdfs-stage3-dual-pipeline.md"
+  push:
+    branches:
+      - "feat/bdfs-blended-stage3-browser-os"
+    paths:
+      - "stage3/**"
+      - "scripts/validate-stage3-profiles.py"
+      - "tests/test_stage3_profiles.py"
+      - ".github/workflows/validate-chromium-browser-stage3.yml"
+      - "docs/architecture/bdfs-stage3-dual-pipeline.md"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-browser-stage3-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate shared Stage3 contracts
+        run: python3 scripts/validate-stage3-profiles.py
+      - name: Run Stage3 contract tests
+        run: python3 -m unittest tests/test_stage3_profiles.py
