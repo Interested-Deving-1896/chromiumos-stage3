@@ -53,7 +53,12 @@ sudo emerge --getbinpkg --usepkgonly virtual/target-chromium-os-sdk
 rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/external/avb
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
-setup_board --board=${chromiumos_board}
+# Initialize the Reven sysroot without setup_board's default SDK-wide toolchain refresh.
+# That refresh targets / (the SDK root) and currently fails on the SDK profile's
+# chromiumos:features/llvm parent before board setup completes. The explicit,
+# board-only toolchain reconciliation below runs after initialization against
+# /build/${chromiumos_board} instead.
+setup_board --board=${chromiumos_board} --skip-toolchain-update
 # Reconfigure the toolchains in the Reven board sysroot, not the SDK host
 # root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
 # where gcc-config and the target compiler wrappers must be selected and present.
