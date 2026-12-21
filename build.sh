@@ -86,7 +86,7 @@ case "${toolchain_mode}" in
       setup_board_toolchain_flag=--skip-toolchain-update
     else
       echo "setup_board exposes neither supported toolchain-refresh switch." >&2
-      printf '%s\\n' "${setup_board_help}" >&2
+      printf '%s\n' "${setup_board_help}" >&2
       exit 1
     fi
     ;;
