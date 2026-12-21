@@ -58,7 +58,7 @@ git clone -b android16-release https://android.googlesource.com/platform/externa
 # chromiumos:features/llvm parent before board setup completes. The explicit,
 # board-only toolchain reconciliation below runs after initialization against
 # /build/${chromiumos_board} instead.
-setup_board --board=${chromiumos_board} --skip-toolchain-update
+setup_board --board=${chromiumos_board} --no-toolchain-update
 # Reconfigure the toolchains in the Reven board sysroot, not the SDK host
 # root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
 # where gcc-config and the target compiler wrappers must be selected and present.
