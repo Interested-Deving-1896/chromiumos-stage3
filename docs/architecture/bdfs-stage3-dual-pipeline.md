@@ -17,6 +17,19 @@ BDFS documents a writable BTRFS upper layer and read-only DwarFS lower image lay
 
 The Stage3 adapter must consume BDFS as a storage namespace, not reinterpret it as a distribution package manager or replace ChromiumOS's native SDK/Chromite/Portage semantics.
 
+### Observed BDFS CLI contract and unresolved isolation detail
+
+The current BDFS CLI source documents this interface:
+
+- Kernel-capable path: `bdfs blend mount --btrfs-uuid <uuid> --dwarfs-uuid <uuid> --mountpoint <path>`.
+- The CLI first requests the kernel `bdfs_blend` path. It retries with the userspace backend only when the kernel request returns `ENODEV`; other errors fail closed.
+- Userspace fallback requires all three explicit paths: `--btrfs-mount <upper-subvolume-path>`, `--dwarfs-image <image-path>` and `--work-dir <path-on-the-upper-filesystem>`. The userspace path is based on DwarFS FUSE plus `fuse-overlayfs`.
+- Teardown is `bdfs blend umount --mountpoint <path>`; the daemon's userspace teardown must remove the overlay before the private DwarFS lower mount.
+
+These are source-inspected interface facts, not a claim that the Stage3 environment has mounted BDFS. In particular, the kernel mount CLI accepts partition UUIDs and a mountpoint, while the userspace request carries an explicit BTRFS upper path. The Stage3 profiles' separate upper-subvolume declarations therefore remain a desired isolation contract, not yet a proven mapping for both drivers. Before runtime admission, BDFS must demonstrate how two independent Stage3 upper subvolumes are selected and attached in the kernel path, or Stage3 must use a separately qualified per-pipeline userspace mount arrangement. Do not infer per-pipeline upper isolation from two profile JSON values alone.
+
+The BDFS source reference inspected for this contract is the repository's current CLI/kernel/daemon implementation, including `userspace/cli/bdfs_mount.c`, `include/uapi/bdfs_ioctl.h`, `userspace/daemon/bdfs_jobs.c` and `kernel/btrfs_dwarfs/bdfs_blend.c`. The runtime acceptance tests must exercise the actual selected driver and two concurrent, distinct upper paths.
+
 Three BDFS hierarchy boundaries remain distinct:
 
 1. Git repository/source hierarchy.
@@ -34,6 +47,8 @@ The initial contract reserves separate writable upper subvolumes:
 
 Each pipeline may mount the shared BDFS blend namespace, but it must not write into the other pipeline's subtree. Immutable DwarFS lower layers may provide pinned common source snapshots, toolchain inputs or build caches only after provenance and digest verification. A lower-layer object is never modified in place; changes create a new immutable object and a new reference.
 
+The two upper-subvolume declarations are not runtime-qualified until the adapter proves that the selected BDFS driver maps each pipeline to its intended BTRFS subvolume. If the selected driver cannot enforce that mapping, the adapter must reject admission rather than silently share one writable upper.
+
 Each pipeline emits artifacts under its own namespace:
 
 - `artifacts/chromium-browser/<source-revision>/<build-id>/`
@@ -46,8 +61,8 @@ The browser-to-OS handoff is an explicit artifact contract: ChromiumOS may consu
 The migration is staged:
 
 1. **Contract-only (this change):** define the shared namespace and both pipeline profiles; validate ownership and safety invariants in CI.
-2. **BDFS capability admission:** verify the BDFS kernel module, daemon, CLI and blend mount on a disposable supported Linux host; verify read/write/copy-up/whiteout/readdir behavior and mount teardown. Do not infer runtime availability from schema validity or documentation.
-3. **Disposable RootFS adapter:** create a temporary BTRFS upper and verified DwarFS lower images; mount the blend namespace at an explicit staging root; create the browser build environment and ChromiumOS SDK/chroot as separate consumers.
+2. **BDFS capability admission:** verify the BDFS kernel module, daemon, CLI and blend mount on a disposable supported Linux host; verify read/write/copy-up/whiteout/readdir behavior and mount teardown. Test two independent upper subvolumes concurrently, including a negative cross-write test. Do not infer runtime availability from schema validity or documentation.
+3. **Disposable RootFS adapter:** create a temporary BTRFS upper and verified DwarFS lower images; mount the blend namespace at explicit staging roots; create the browser build environment and ChromiumOS SDK/chroot as separate consumers. The adapter must pass explicit upper/lower/work paths for the userspace backend and must not treat a kernel mount as isolated until its subvolume mapping is demonstrated.
 4. **Chromium Browser Stage3 qualification:** pin browser source/DEPS/toolchain inputs, build and test in its own namespace, produce a provenance manifest and immutable artifact.
 5. **ChromiumOS Stage3 qualification:** pin manifest/overlay/kernel/board/toolchain inputs, build and test in its own namespace, produce OS artifacts and provenance.
 6. **Artifact handoff:** validate and consume a qualified browser artifact from ChromiumOS without sharing writable build state.
@@ -74,6 +89,7 @@ The existing builder currently includes direct profile/ebuild edits. Those are n
 - Both profiles validate against the Stage3 schema and cross-profile invariants.
 - The browser and OS roots, artifact namespaces and source authorities are distinct.
 - BTRFS is declared as the writable upper; DwarFS lower objects are immutable and digest-pinned.
+- The actual BDFS driver proves separate upper-subvolume isolation under concurrent use, including negative cross-write tests and clean teardown.
 - A disposable-host test proves BDFS mount behavior before either build pipeline uses it.
 - Each Stage3 can be created and qualified independently.
 - ChromiumOS consumes only an explicitly pinned and qualified Chromium Browser artifact.
