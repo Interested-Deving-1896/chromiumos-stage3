@@ -19,6 +19,8 @@ set -e
 
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 export TERM=xterm-256color
+# The bootstrap enters this script through env -i; embed the selected mode before that boundary.
+export CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE='${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}'
 
 echo 'nameserver 8.8.8.8' > /etc/resolv.conf
 
@@ -33,7 +35,7 @@ echo -e 'temp\ntemp' | passwd 'temp'
 echo 'temp      ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-wheel
 cd /home/temp
 
-sudo -u temp bash << 'CHROOT_USER'
+sudo -u temp env "CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE=${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}" bash << 'CHROOT_USER'
 set -e
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
