@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "pipeline_id": "chromiumos",
+  "display_name": "ChromiumOS Stage3",
+  "source_authority": "ChromiumOS manifest, overlays, board/platform sources and pinned kernel inputs",
+  "stage3_root": "/stage3/chromiumos",
+  "artifact_namespace": "artifacts/chromiumos/",
+  "storage": {
+    "backend": "bdfs-blend",
+    "mountpoint": "/mnt/bdfs-stage3",
+    "upper": {
+      "filesystem": "btrfs",
+      "subvolume": "stage3/chromiumos",
+      "writable": true
+    },
+    "lower": {
+      "filesystem": "dwarfs",
+      "immutable": true,
+      "digest_required": true
+    },
+    "write_scope": "/mnt/bdfs-stage3/stage3/chromiumos"
+  },
+  "execution": {
+    "status": "contract-only",
+    "bdfs_runtime_required": true,
+    "build_enabled": false,
+    "host_mutation": false
+  },
+  "consumes": [
+    "artifacts/chromium-browser/<source-revision>/<build-id>/"
+  ]
+}
