@@ -2,7 +2,7 @@
 
 set -e
 
-chromiumos_short_version=R144
+chromiumos_short_version=R158
 
 chromiumos_long_version=$(git ls-remote https://chromium.googlesource.com/chromiumos/third_party/kernel/ | grep "refs/heads/release-${chromiumos_short_version}" | head -1 | sed -e 's#.*\t##' -e 's#chromeos-.*##' | sort -u | cut -d'-' -f2,3)
 
@@ -19,6 +19,8 @@ set -e
 
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
 export TERM=xterm-256color
+# The bootstrap enters this script through env -i; embed the selected mode before that boundary.
+export CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE='${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}'
 
 echo 'nameserver 8.8.8.8' > /etc/resolv.conf
 
@@ -33,7 +35,7 @@ echo -e 'temp\ntemp' | passwd 'temp'
 echo 'temp      ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/90-wheel
 cd /home/temp
 
-sudo -u temp bash << 'CHROOT_USER'
+sudo -u temp env "CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE=${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}" bash << 'CHROOT_USER'
 set -e
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
@@ -44,19 +46,130 @@ export PATH=/home/temp/build_env/depot_tools:/usr/sbin:/usr/bin:/sbin:/bin
 repo init -u https://chromium.googlesource.com/chromiumos/manifest.git -b release-${chromiumos_long_version} -g minilayout < /dev/null
 repo sync -j4
 
-cros_sdk <<'CHROMIUMOS_BUILD'
+cros_sdk -- bash -s -- "${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}" <<'CHROMIUMOS_BUILD'
 set -e
+# Pass the selector as argv: cros_sdk sanitizes the SDK environment, so an
+# environment assignment on its command line is not a reliable transport.
+toolchain_mode="${1:-auto}"
+# Install the host SDK/toolchain before setting up or emerging the board sysroot.
+# ChromiumOS cross-compilation relies on host-side compiler wrappers; target sysroot
+# GCC cannot bootstrap those wrappers while it is itself being compiled.
+sudo emerge --getbinpkg --usepkgonly virtual/target-chromium-os-sdk
 rm -rf /mnt/host/source/src/platform/vboot_reference /mnt/host/source/src/aosp/external/avb
 git clone -b release-${chromiumos_long_version} https://chromium.googlesource.com/chromiumos/platform/vboot_reference /mnt/host/source/src/platform/vboot_reference
 git clone -b android16-release https://android.googlesource.com/platform/external/avb /mnt/host/source/src/aosp/external/avb
-setup_board --board=${chromiumos_board}
+# Initialize the Reven sysroot without setup_board's default SDK-wide toolchain refresh.
+# That refresh targets / (the SDK root) and currently fails on the SDK profile's
+# chromiumos:features/llvm parent before board setup completes. The explicit,
+# board-only toolchain reconciliation below runs after initialization against
+# /build/${chromiumos_board} instead.
+# Select the setup_board toolchain-refresh switch from this pinned Chromite CLI.
+# Auto mode prefers the newer spelling when available, then falls back to the
+# legacy spelling. An explicit selection is never silently substituted.
+case "${toolchain_mode}" in
+  auto|skip|no) ;;
+  *)
+    echo "Invalid CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE='${toolchain_mode}'; expected auto, skip, or no." >&2
+    exit 2
+    ;;
+esac
+setup_board_help="$(setup_board --help 2>&1 || true)"
+has_skip=0
+has_no=0
+if grep -Eq '(^|[[:space:],])--skip-toolchain-update([=[:space:],]|$)' <<< "${setup_board_help}"; then
+  has_skip=1
+fi
+if grep -Eq '(^|[[:space:],])--no-toolchain-update([=[:space:],]|$)' <<< "${setup_board_help}"; then
+  has_no=1
+fi
+case "${toolchain_mode}" in
+  auto)
+    if (( has_no )); then
+      setup_board_toolchain_flag=--no-toolchain-update
+    elif (( has_skip )); then
+      setup_board_toolchain_flag=--skip-toolchain-update
+    else
+      echo "setup_board exposes neither supported toolchain-refresh switch." >&2
+      printf '%s\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    ;;
+  skip)
+    if (( ! has_skip )); then
+      echo "Requested --skip-toolchain-update, but this setup_board does not advertise it." >&2
+      printf '%s\\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    setup_board_toolchain_flag=--skip-toolchain-update
+    ;;
+  no)
+    if (( ! has_no )); then
+      echo "Requested --no-toolchain-update, but this setup_board does not advertise it." >&2
+      printf '%s\\n' "${setup_board_help}" >&2
+      exit 1
+    fi
+    setup_board_toolchain_flag=--no-toolchain-update
+    ;;
+esac
+echo "setup_board toolchain mode: ${toolchain_mode}; selected flag: ${setup_board_toolchain_flag}"
+setup_board --board="${chromiumos_board}" "${setup_board_toolchain_flag}"
+# Reconfigure the toolchains in the Reven board sysroot, not the SDK host
+# root. The subsequent Stage3 GCC bootstrap runs inside /build/${chromiumos_board},
+# where gcc-config and the target compiler wrappers must be selected and present.
+# Chromite's --sysroot option applies package reconciliation and active GCC/
+# binutils profile selection to this exact root.
+board_root="/build/${chromiumos_board}"
+# Restrict reconciliation to board toolchains. Chromite's board setup path
+# uses --targets=boards with --include-boards; the default target set is the
+# SDK and includes host/SDK packages that do not belong in this board sysroot.
+# Confirm the requested root is the actual Reven sysroot before mutating it.
+resolved_board_root="$(readlink -f "${board_root}")"
+if [[ ! -d "${board_root}/etc/portage" || ! -L "${board_root}/etc/portage/make.profile" ]]; then
+  echo "Reven board sysroot/profile is not initialized: ${board_root}" >&2
+  ls -ld "${board_root}" "${board_root}/etc/portage" "${board_root}/etc/portage/make.profile" 2>&1 || true
+  exit 1
+fi
+if [[ "${resolved_board_root}" != "${board_root}" ]]; then
+  echo "Reven board sysroot resolves unexpectedly: ${board_root} -> ${resolved_board_root}" >&2
+  exit 1
+fi
+sudo cros_setup_toolchains --reconfig --targets=boards --include-boards=${chromiumos_board} --sysroot="${board_root}"
+# GCC's sysroot wrapper derives its real compiler path from its invocation name:
+# when invoked as <target>-cc it executes <target>-cc.real. The GCC 15 toolchain
+# currently installs <target>-gcc.real and makes <target>-cc an alias of gcc,
+# but omits the compatibility alias. ChromiumOS's earlier GCC ebuild explicitly
+# created cc.real -> gcc.real for this reason (crbug.com/1090449). Recreate that
+# idempotent alias inside the board root, and only when gcc.real exists.
+cross_target=x86_64-cros-linux-gnu
+cross_gcc_real="${board_root}/usr/bin/${cross_target}-gcc.real"
+cross_cc_real="${board_root}/usr/bin/${cross_target}-cc.real"
+if [[ -x "${cross_gcc_real}" && ! -e "${cross_cc_real}" ]]; then
+  sudo ln -s "${cross_target}-gcc.real" "${cross_cc_real}"
+fi
+# Verify the board-root profile and the exact compiler-wrapper contract used by
+# the later chrooted GCC bootstrap. Do not infer host-root state from this check.
+if [[ ! -x "${cross_gcc_real}" || ! -x "${cross_cc_real}" ]]; then
+  echo "Reven board-root GCC real compiler or cc compatibility alias is unavailable." >&2
+  echo "Board toolchain configuration:" >&2
+  cros_setup_toolchains --show-board-cfg=${chromiumos_board} >&2 || true
+  echo "Board-root GCC selection:" >&2
+  sudo env ROOT="${board_root}" gcc-config -c "${cross_target}" >&2 || true
+  echo "Board-root GCC/binutils profile files:" >&2
+  find "${board_root}/etc/env.d/gcc" "${board_root}/etc/env.d/binutils" -maxdepth 1 -type f -print -exec sed -n '1,80p' {} \\; 2>&1 || true
+  echo "Board-root target compiler candidates:" >&2
+  find "${board_root}/usr/bin" "${board_root}/usr/libexec" "${board_root}/usr/lib/gcc" -maxdepth 3 \\( -name "*${cross_target}*" -o -name "gcc.real" -o -name "cc.real" \\) -print 2>/dev/null | head -100 >&2 || true
+  echo "Target toolchain package set:" >&2
+  cros_setup_toolchains --show-packages "${cross_target}" >&2 || true
+  exit 1
+fi
+"${cross_cc_real}" -dumpmachine
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.provided
 sudo rm /mnt/host/source/src/third_party/chromiumos-overlay/profiles/targets/chromeos/package.mask
 sudo sed -i -z 's@local targetenv@local targetenv\n\treturn@g' /mnt/host/source/src/third_party/chromiumos-overlay/profiles/base/profile.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-apps/sed/sed.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-devel/bc/bc.bashrc
 sudo rm -f /mnt/host/source/src/third_party/chromiumos-overlay/sys-apps/mawk/mawk.bashrc
-sudo sed -i -z 's@local sysroot_wrapper_file=host_wrapper@return\n\t\tlocal sysroot_wrapper_file=host_wrapper@g' /mnt/host/source/src/third_party/chromiumos-overlay/sys-devel/gcc/gcc-*.ebuild
+# Preserve the ChromiumOS GCC host-wrapper installation: it creates cc.real and the compiler wrapper links required by the build.
 sudo sed -i '/virtual\/perl-Math-BigInt/d' /mnt/host/source/src/third_party/portage-stable/dev-lang/perl/perl-*.ebuild
 echo -e '#!/bin/bash\nexec \$1' | sudo tee /mnt/host/source/src/platform2/common-mk/meson_test.py
 sudo sed -i '/sys-libs\/glibc/!d' /build/reven/etc/portage/profile/package.provided

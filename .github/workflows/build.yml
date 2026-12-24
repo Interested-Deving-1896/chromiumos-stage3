@@ -1,9 +1,31 @@
 name: Build ChromiumOS Stage3 using Github Actions
 on:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish a GitHub Release after the build (default: false)"
+        required: false
+        default: false
+        type: boolean
+      setup_board_toolchain_mode:
+        description: "Select setup_board toolchain-refresh flag (auto detects supported CLI syntax)"
+        required: false
+        default: auto
+        type: choice
+        options:
+          - auto
+          - skip
+          - no
   push:
     branches:
       - 'main'
+      - 'feat/reven-dual-source-overlay-import'
+    paths-ignore:
+      - 'README.md'
+      - 'BUILDING.md'
+  pull_request:
+    branches:
+      - 'incus-reven-release-contract'
     paths-ignore:
       - 'README.md'
       - 'BUILDING.md'
@@ -34,7 +56,9 @@ jobs:
       - name: Checkout ChromiumOS Stage3 source code
         uses: actions/checkout@v4
       - name: Build ChromiumOS Stage3
-        run: sudo ./build.sh
+        env:
+          CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE: ${{ inputs.setup_board_toolchain_mode || 'auto' }}
+        run: sudo --preserve-env=CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE ./build.sh
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -42,6 +66,7 @@ jobs:
           path: chromiumos_stage3_*.tar.gz
           if-no-files-found: error
   release:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true)
     name: Make a ChromiumOS Stage3 release
     permissions:
       contents: write
