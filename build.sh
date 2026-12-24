@@ -46,8 +46,11 @@ export PATH=/home/temp/build_env/depot_tools:/usr/sbin:/usr/bin:/sbin:/bin
 repo init -u https://chromium.googlesource.com/chromiumos/manifest.git -b release-${chromiumos_long_version} -g minilayout < /dev/null
 repo sync -j4
 
-cros_sdk -- env "CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE=${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}" bash -s <<'CHROMIUMOS_BUILD'
+cros_sdk -- bash -s -- "${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}" <<'CHROMIUMOS_BUILD'
 set -e
+# Pass the selector as argv: cros_sdk sanitizes the SDK environment, so an
+# environment assignment on its command line is not a reliable transport.
+toolchain_mode="${1:-auto}"
 # Install the host SDK/toolchain before setting up or emerging the board sysroot.
 # ChromiumOS cross-compilation relies on host-side compiler wrappers; target sysroot
 # GCC cannot bootstrap those wrappers while it is itself being compiled.
@@ -63,7 +66,6 @@ git clone -b android16-release https://android.googlesource.com/platform/externa
 # Select the setup_board toolchain-refresh switch from this pinned Chromite CLI.
 # Auto mode prefers the newer spelling when available, then falls back to the
 # legacy spelling. An explicit selection is never silently substituted.
-toolchain_mode="${CHROMEOS_SETUP_BOARD_TOOLCHAIN_MODE:-auto}"
 case "${toolchain_mode}" in
   auto|skip|no) ;;
   *)
