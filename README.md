@@ -59,7 +59,7 @@ _Contributors pending._
 ## Origins
 
 <!-- AI:start:origins -->
-_Original project — no upstream fork._
+This downstream project is beginning a documented, review-gated intake of [`sebanc/chromiumos-stage3`](https://github.com/sebanc/chromiumos-stage3). See [the upstream intake and compatibility policy](docs/upstream/sebanc-chromiumos-stage3-intake.md). No upstream code has been imported by this documentation-only change.
 <!-- AI:end:origins -->
 
 ## Resources
