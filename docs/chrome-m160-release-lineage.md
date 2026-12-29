@@ -15,6 +15,8 @@ The attached Chromium-dev announcement (Daniel Yip, 2026-12-01) identifies:
 
 The Chromium branch point maps to public main commit `94a14563e62852609a2d09e2b000dd859ae39996`. A public M160 tag `160.0.8195.4` records branch position `refs/branch-heads/8195@{#9}` and the same main revision. ChromeOS Flex Reven Beta was observed at browser `160.0.8195.17`, platform `16905.10.0`. The M160 release tag used for the DEPS pin is `160.0.8195.4`.
 
+The `refs/branch-heads/8195` ref is a moving branch head, not an immutable identity. The lineage contract retains `current_branch_head` as the observed snapshot commit from the original audit; CI now verifies that this exact commit object remains fetchable and separately verifies that the public branch ref exists. CI deliberately does not require the live branch tip to equal the historical snapshot. This check establishes snapshot reproducibility and ref availability, not that the snapshot is the current tip or that the branch tip's ancestry has been fully traversed.
+
 ## ChromeOS release-line relationship
 
 The corresponding ChromeOS release line is `release-R160-16905.B`, not a Chrome branch number. Public source observations establish:
