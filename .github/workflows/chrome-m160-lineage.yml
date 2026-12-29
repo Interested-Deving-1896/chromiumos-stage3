@@ -67,14 +67,14 @@ jobs:
           kernel_sha="$(jq -r '.chromeos_flex.kernel_refs_observed[] | select(.ref == "refs/heads/release-R160-16905.B-chromeos-6.12") | .commit' integrations/chrome-m160-lineage.json)"
           skia_sha="$(jq -r '.components.skia.current_branch_head' integrations/chrome-m160-lineage.json)"
           overlay_sha="$(jq -r '.chromeos_flex.board_overlay_commit' integrations/chrome-m160-lineage.json)"
-          # Chromium and V8 branch-head refs are mutable. Verify the recorded
-          # historical snapshot objects independently from current ref existence.
+          # Chromium, V8, and ChromeOS board-overlay refs are mutable. Verify
+          # recorded historical snapshot objects independently from ref existence.
           check_mutable_branch_snapshot https://chromium.googlesource.com/chromium/src refs/branch-heads/8195 "$chrome_sha"
           check_mutable_branch_snapshot https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0 "$v8_sha"
           check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B "$manifest_sha"
           check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12 "$kernel_sha"
           overlay_repo=https://chromium.googlesource.com/chromiumos/overlays/board-overlays
-          check_ref "$overlay_repo" refs/heads/release-R160-16905.B "$overlay_sha"
+          check_mutable_branch_snapshot "$overlay_repo" refs/heads/release-R160-16905.B "$overlay_sha"
           curl -fL --retry 3 --retry-all-errors --max-filesize 134217728 \
             "$overlay_repo/+archive/$overlay_sha/overlay-reven.tar.gz" \
             -o "$RUNNER_TEMP/overlay-reven-r160.tar.gz"
