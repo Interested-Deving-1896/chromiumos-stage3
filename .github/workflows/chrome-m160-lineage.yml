@@ -44,28 +44,33 @@ jobs:
             fi
             echo "$repo $ref $actual"
           }
+          check_mutable_branch_snapshot() {
+            local repo="$1"
+            local ref="$2"
+            local expected="$3"
+            local actual
+            actual="$(git ls-remote "$repo" "$ref" | awk 'NR==1 {print $1}')"
+            if [[ -z "$actual" ]]; then
+              echo "Missing required upstream ref: $repo $ref" >&2
+              return 1
+            fi
+            local check_dir
+            check_dir="$(mktemp -d "$RUNNER_TEMP/branch-snapshot-check.XXXXXX")"
+            git -C "$check_dir" init -q
+            git -C "$check_dir" fetch --depth=1 "$repo" "$expected"
+            git -C "$check_dir" cat-file -e FETCH_HEAD^{commit}
+            echo "Verified immutable snapshot $expected; current $ref tip is $actual"
+          }
           chrome_sha="$(jq -r '.chrome_branch.current_branch_head' integrations/chrome-m160-lineage.json)"
           v8_sha="$(jq -r '.components.v8.current_branch_head' integrations/chrome-m160-lineage.json)"
           manifest_sha="$(jq -r '.chromeos_flex.manifest_commit' integrations/chrome-m160-lineage.json)"
           kernel_sha="$(jq -r '.chromeos_flex.kernel_refs_observed[] | select(.ref == "refs/heads/release-R160-16905.B-chromeos-6.12") | .commit' integrations/chrome-m160-lineage.json)"
           skia_sha="$(jq -r '.components.skia.current_branch_head' integrations/chrome-m160-lineage.json)"
           overlay_sha="$(jq -r '.chromeos_flex.board_overlay_commit' integrations/chrome-m160-lineage.json)"
-          # The branch-head ref is mutable. Keep the announcement-time commit as
-          # the immutable source pin, and independently verify that the public
-          # branch ref still exists; do not require its tip to remain unchanged.
-          chrome_repo=https://chromium.googlesource.com/chromium/src
-          chrome_ref=refs/branch-heads/8195
-          chrome_tip="$(git ls-remote "$chrome_repo" "$chrome_ref" | awk 'NR==1 {print $1}')"
-          if [[ -z "$chrome_tip" ]]; then
-            echo "Missing required upstream ref: $chrome_repo $chrome_ref" >&2
-            exit 1
-          fi
-          mkdir -p "$RUNNER_TEMP/chrome-m160-pin-check"
-          git -C "$RUNNER_TEMP/chrome-m160-pin-check" init -q
-          git -C "$RUNNER_TEMP/chrome-m160-pin-check" fetch --depth=1 "$chrome_repo" "$chrome_sha"
-          git -C "$RUNNER_TEMP/chrome-m160-pin-check" cat-file -e FETCH_HEAD^{commit}
-          echo "Verified immutable Chromium M160 snapshot $chrome_sha; current $chrome_ref tip is $chrome_tip"
-          check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0 "$v8_sha"
+          # Chromium and V8 branch-head refs are mutable. Verify the recorded
+          # historical snapshot objects independently from current ref existence.
+          check_mutable_branch_snapshot https://chromium.googlesource.com/chromium/src refs/branch-heads/8195 "$chrome_sha"
+          check_mutable_branch_snapshot https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.0 "$v8_sha"
           check_ref https://chromium.googlesource.com/chromiumos/manifest refs/heads/release-R160-16905.B "$manifest_sha"
           check_ref https://chromium.googlesource.com/chromiumos/third_party/kernel refs/heads/release-R160-16905.B-chromeos-6.12 "$kernel_sha"
           overlay_repo=https://chromium.googlesource.com/chromiumos/overlays/board-overlays
