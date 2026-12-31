@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "milestone": 161,
+  "announcement": {
+    "source": "Chromium-dev mailing-list email: [chromium-dev] M161 branch is here !",
+    "sender": "Srinivas Sista",
+    "date": "2026-12-15",
+    "branch_number": "8219",
+    "branched_from_main_revision": 1772400,
+    "v8_branch": "16.1",
+    "skia_branch": "m161",
+    "webrtc_branch": "8219",
+    "merge_request_milestone": 161
+  },
+  "chrome_branch": {
+    "repository": "https://chromium.googlesource.com/chromium/src",
+    "ref": "refs/branch-heads/8219",
+    "branched_from_commit": "31a9cd53ecb2bf9c61e55562f011d87acd78abf3",
+    "observed_release_tag": "161.0.8219.8",
+    "observed_release_tag_commit": "4bbea1c12f30a8d2b5e7b16b6c23f350e8518777",
+    "observed_branch_position": 30
+  },
+  "components": {
+    "v8": {
+      "repository": "https://chromium.googlesource.com/v8/v8",
+      "branch": "16.1",
+      "ref": "refs/branch-heads/16.1"
+    },
+    "skia": {
+      "repository": "https://skia.googlesource.com/skia",
+      "announced_branch": "m161",
+      "ref": "refs/heads/chrome/m161"
+    },
+    "webrtc": {
+      "repository": "https://webrtc.googlesource.com/src",
+      "announced_branch": "8219",
+      "ref_status": "announcement_label_only",
+      "note": "The email supplies the branch label. A standalone public ref or DEPS-pinned commit is not asserted by this contract."
+    }
+  },
+  "chromium_dash": {
+    "branches_url": "https://chromiumdash.appspot.com/branches",
+    "milestones_api": "https://chromiumdash.appspot.com/fetch_milestones",
+    "validation": "Compare milestone 161 branch coordinates and component branch names with the live ChromiumDash milestone record."
+  },
+  "merge_process": [
+    "Land the change on trunk/main and verify the CL is working as intended.",
+    "Wait for the CL to appear in a Canary or Dev release for at least 24 hours and verify there are no unintended side-effects.",
+    "Update the issue Merge-Request field with Merge-Request:161.",
+    "After approval, land the change."
+  ],
+  "promotion_policy": {
+    "default_build_baseline": "R158",
+    "m161_status": "release_lineage_recorded_not_build_qualified",
+    "automatic_baseline_change": false,
+    "automatic_upstream_merge": false,
+    "require_chromeos_manifest_and_board_overlay_verification": true,
+    "require_full_image_build_and_board_qualification": true
+  },
+  "source_provenance": {
+    "announcement_attachment": true,
+    "external_branch_dashboard": "https://chromiumdash.appspot.com/branches",
+    "chromium_tag_reference": "https://chromium.googlesource.com/chromium/src/+/refs/tags/161.0.8219.8"
+  },
+  "chromium_dash_snapshot": {
+    "checked_at": "2026-12-16",
+    "milestone": 161,
+    "chromium_branch": "8219",
+    "chromium_main_branch_position": 1772400,
+    "chromium_main_branch_hash": "31a9cd53ecb2bf9c61e55562f011d87acd78abf3",
+    "v8_branch": "16.1",
+    "skia_branch": "m161",
+    "skia_commit": "0bcd40cafd14875fc46fa4ed788d48b28dd8e1ea",
+    "webrtc_branch": "8219",
+    "schedule_active": true,
+    "schedule_phase": "beta",
+    "merge_phase": "medium_priority"
+  }
+}

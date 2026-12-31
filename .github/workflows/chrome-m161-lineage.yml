@@ -1,0 +1,88 @@
+name: Chrome M161 lineage validation
+
+on:
+  pull_request:
+    paths:
+      - "integrations/chrome-m161-lineage.json"
+      - "docs/chrome-m161-release-lineage.md"
+      - "tests/test_chrome_m161_lineage.py"
+      - ".github/workflows/chrome-m161-lineage.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate lineage contract JSON
+        run: python -m json.tool integrations/chrome-m161-lineage.json >/dev/null
+      - name: Run offline lineage tests
+        run: python -m unittest discover -s tests -p 'test_chrome_m161_lineage.py' -v
+      - name: Reconcile announcement with ChromiumDash
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-all-errors https://chromiumdash.appspot.com/fetch_milestones -o "$RUNNER_TEMP/chromium-milestones.json"
+          jq -e '
+            [ (.[]? | objects | select((.milestone | tostring) == "161")) ] | length == 1
+          ' "$RUNNER_TEMP/chromium-milestones.json" >/dev/null
+          echo "ChromiumDash M161 record:"
+          jq -c '.[] | objects | select((.milestone | tostring) == "161")' "$RUNNER_TEMP/chromium-milestones.json"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          data = json.loads((Path(os.environ["RUNNER_TEMP"]) / "chromium-milestones.json").read_text())
+          contract = json.loads(Path("integrations/chrome-m161-lineage.json").read_text())
+          matches = [item for item in data if isinstance(item, dict) and str(item.get("milestone")) == "161"]
+          if len(matches) != 1:
+              raise SystemExit(f"expected exactly one ChromiumDash M161 record, found {len(matches)}")
+          actual = matches[0]
+          expected = contract["announcement"]
+          fields = {
+              "chromium_branch": expected["branch_number"],
+              "chromium_main_branch_position": expected["branched_from_main_revision"],
+              "v8_branch": expected["v8_branch"],
+              "skia_branch": expected["skia_branch"],
+              "webrtc_branch": expected["webrtc_branch"],
+          }
+          mismatches = {
+              key: {"expected": value, "actual": actual.get(key)}
+              for key, value in fields.items()
+              if str(actual.get(key)) != str(value)
+          }
+          if mismatches:
+              raise SystemExit("ChromiumDash M161 coordinate mismatch: " + json.dumps(mismatches, sort_keys=True))
+          print("ChromiumDash M161 coordinates match the uploaded release announcement.")
+          print("Live phase:", actual.get("schedule_phase"), "| merge phase:", actual.get("merge_phase"))
+          PY
+      - name: Verify public component refs exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          check_ref() {
+            local repo="$1"
+            local ref="$2"
+            local actual
+            actual="$(git ls-remote "$repo" "$ref" | awk 'NR==1 {print $1}')"
+            if [[ -z "$actual" ]]; then
+              echo "Missing required upstream ref: $repo $ref" >&2
+              return 1
+            fi
+            echo "$repo $ref $actual"
+          }
+          check_ref https://chromium.googlesource.com/chromium/src refs/branch-heads/8219
+          check_ref https://chromium.googlesource.com/v8/v8 refs/branch-heads/16.1
+          skia_commit="$(jq -r '.chromium_dash_snapshot.skia_commit' integrations/chrome-m161-lineage.json)"
+          mkdir -p "$RUNNER_TEMP/skia-pin-check"
+          git -C "$RUNNER_TEMP/skia-pin-check" init -q
+          git -C "$RUNNER_TEMP/skia-pin-check" fetch --depth=1 https://skia.googlesource.com/skia "$skia_commit"
+          git -C "$RUNNER_TEMP/skia-pin-check" cat-file -e FETCH_HEAD^{commit}
+          echo "Verified ChromiumDash-observed Skia M161 commit $skia_commit"
