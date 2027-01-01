@@ -1,0 +1,57 @@
+name: Reven overlay dual-source intake
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/reven-overlay-intake.yml"
+      - "integrations/reven-overlay-import.json"
+      - "schemas/reven-overlay-intake.schema.json"
+      - "scripts/import-reven-overlay.py"
+      - "tests/test_reven_overlay_import.py"
+      - "docs/reven-board-overlay-import.md"
+  push:
+    branches:
+      - feat/reven-dual-source-overlay-import
+    paths:
+      - ".github/workflows/reven-overlay-intake.yml"
+      - "integrations/reven-overlay-import.json"
+      - "schemas/reven-overlay-intake.schema.json"
+      - "scripts/import-reven-overlay.py"
+      - "tests/test_reven_overlay_import.py"
+      - "docs/reven-board-overlay-import.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reven-overlay-intake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate contract JSON
+        run: python -m json.tool integrations/reven-overlay-import.json >/dev/null
+      - name: Validate report schema JSON
+        run: python -m json.tool schemas/reven-overlay-intake.schema.json >/dev/null
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -p 'test_reven_overlay_import.py' -v
+      - name: Fetch and reconcile public sources (read-only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/import-reven-overlay.py --output-dir artifacts/reven-overlay-intake
+      - name: Upload intake report and official overlay snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reven-overlay-intake-${{ github.sha }}
+          path: artifacts/reven-overlay-intake/
+          if-no-files-found: warn
+          retention-days: 14

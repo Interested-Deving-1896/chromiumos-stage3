@@ -20,7 +20,7 @@ cd chromiumos-stage3
 sudo ./build.sh
 ```
 
-The build takes several hours. On success, the builder creates an archive named
+The current default source baseline is **R158**: ChromeOS Flex Stable M158 (`16868.39.0`). Its public release manifest and Reven board-overlay branch are `release-R158-16868.B`. The dual-source intake and branch checks support this source selection; a full R158 image build has not yet been run or hardware-qualified. The build takes several hours. On success, the builder creates an archive named
 `chromiumos_stage3_r<version>_<YYYYMMDD>.tar.gz` in the repository directory.
 
 ## Incus-image-server release asset
